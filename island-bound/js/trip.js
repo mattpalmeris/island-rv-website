@@ -6,13 +6,7 @@
   var PLACES = window.PLACES, LEGS = window.LEGS, KEY = 'island-bound-trip', OLD = 'go-up-island-trip', root = document.querySelector('[data-trip-map]'), map = root.vanMap;
   var $ = function (id) { return document.getElementById(id); }, calm = matchMedia('(prefers-reduced-motion: reduce)');
   var STARTS = ['nanaimo', 'victoria', 'comox-valley'];
-  // Ready-made trips: edit, add or remove. Each stop is [place id, nights].
-  var IDEAS = [
-    { name: 'Surf and rainforest', start: 'nanaimo', photo: 'photos/tofino-cox-bay.webp', alt: 'Turquoise surf along Cox Bay near Tofino', stops: [['sproat-lake', 1], ['tofino', 3], ['ucluelet', 1], ['parksville', 1]] },
-    { name: 'South Island loop', start: 'nanaimo', photo: 'photos/sooke-mystic-beach.webp', alt: 'Mystic Beach near Sooke', stops: [['lake-cowichan', 2], ['port-renfrew', 2], ['sooke', 1], ['victoria', 2]] },
-    { name: 'North for the whales', start: 'nanaimo', photo: 'photos/telegraph-cove-boardwalk.webp', alt: 'The boardwalk at Telegraph Cove', stops: [['comox-valley', 2], ['telegraph-cove', 3], ['campbell-river', 2]] },
-    { name: 'The whole Island', start: 'victoria', photo: 'photos/port-hardy-san-josef-bay.webp', alt: 'White sand at San Josef Bay, Cape Scott', stops: [['victoria', 2], ['lake-cowichan', 1], ['tofino', 3], ['strathcona', 2], ['port-hardy', 2], ['telegraph-cove', 2], ['parksville', 2]] }
-  ];
+  var IDEAS = window.IDEAS;
 
   var trip = { start: 'nanaimo', date: '', back: true, stops: [] }, undo = null, ride = -1;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
@@ -83,7 +77,7 @@
         '<div class="after"><button class="btn main" id="ride" data-act="ride">Ride the whole trip</button><a class="btn" href="#rent">Need an RV?</a><button class="btn" id="copy" data-act="copy">Copy itinerary</button>' + (window.top === window.self ? '<button class="btn" id="link" data-act="link">Copy link</button><button class="btn" id="print" data-act="print">Print</button>' : '') + (undo ? '<button class="btn" id="undo" data-act="undo">Undo</button>' : '') + '<button class="btn" id="clear" data-act="clear">Clear trip</button></div>';
     }
     var f = focus && $(focus); if (f && !f.disabled) f.focus({ preventScroll: true });
-    paint(); if ($('rentBox')) rent();
+    paint(); if ($('rentBox')) rent(); document.dispatchEvent(new CustomEvent('trip:change'));
   }
   function change(fn, keep) { undo = copyOf(); fn(); save(); draw(keep); }
 
@@ -178,9 +172,12 @@
   var KINDS = window.CAMP_KINDS, on = {}; Object.keys(KINDS).forEach(function (k) { on[k] = true; });
   $('near').innerHTML = '<option value="">Anywhere on the Island</option>' + PLACES.map(function (p) { return '<option value="' + p.id + '">' + esc(p.name) + '</option>'; }).join('');
   $('kinds').insertAdjacentHTML('beforeend', Object.keys(KINDS).map(function (k) { return '<label for="k-' + k + '"><input type="checkbox" id="k-' + k + '" data-kind="' + k + '" checked><i style="background:' + KINDS[k].color + '"></i>' + KINDS[k].name + '</label>'; }).join(''));
+  var saved = {}, SAVED = 'island-bound-saved'; try { (JSON.parse(localStorage.getItem(SAVED)) || []).forEach(function (n) { saved[n] = 1; }); } catch (e) { /* nothing saved */ }
+  function hearts() { var n = Object.keys(saved).length; $('savedText').textContent = 'Only my saved places' + (n ? ' (' + n + ')' : ''); }
+  hearts();
   function wanted(c, p) {
     var q = $('q').value.trim().toLowerCase(), near = $('near').value;
-    return on[c.kind] && (!near || p.id === near) && (!q || c.name.toLowerCase().indexOf(q) >= 0) && (!$('tentOnly').checked || c.tentOnly || c.tents) &&
+    return on[c.kind] && (!near || p.id === near) && (!q || c.name.toLowerCase().indexOf(q) >= 0) && (!$('savedOnly').checked || saved[c.name]) && (!$('tentOnly').checked || c.tentOnly || c.tents) &&
       (!$('reach').checked || (!c.closed && c.access !== '4x4' && ($('tentOnly').checked || (RV.get().type ? RV.fit(c).k !== 'no' : !c.tentOnly))));
   }
   function list() {
@@ -188,7 +185,7 @@
     $('campList').innerHTML = PLACES.map(function (p) {
       var rows = p.camps.map(function (c, i) { return wanted(c, p) ? { c: c, i: i } : null; }).filter(Boolean); if (!rows.length) return ''; n += rows.length;
       return '<details' + (narrow ? ' open' : '') + '><summary><b>' + esc(p.name) + '</b> <span>' + plural(rows.length, 'campground') + '</span></summary><ul>' + rows.map(function (r) {
-        var c = r.c; return '<li><div><h3><a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.name) + '</a></h3><p class="kind"><i style="background:' + KINDS[c.kind].color + '"></i>' + KINDS[c.kind].name + (c.sites ? ', ' + plural(c.sites, /^(Ruckle|Montague)/.test(c.name) ? 'drive-in site' : 'site') : '') + (c.tents && RV.get().type !== 'tent' ? ', including ' + esc(c.tents.charAt(0).toLowerCase() + c.tents.slice(1)) : '') + (c.more ? '' : c.hookups ? '. ' + esc(c.hookups) : '') + '</p>' + fitLine(c) + '<p>' + esc(RV.get().type === 'tent' ? c.note.replace(/ ?(Check the longest RV or trailer it takes|Road access is listed for motorhomes. Check your length|Ask whether it suits your RV)\./, '') : c.note) + '</p>' + (c.delivers ? '<p class="bring"><a href="' + esc(window.partnerLink(window.PARTNERS[0].delivers, 'delivery')) + '" target="_blank" rel="noopener">Island RV can deliver a trailer here</a></p>' : '') + '</div><div class="acts"><button class="btn" data-add-camp="' + esc(c.name) + '" data-area="' + p.id + '">Add to trip</button>' + (c.lngLat ? '<button class="btn" data-spot="' + r.i + '" data-area="' + p.id + '">On the map</button>' : '') + '</div></li>';
+        var c = r.c; return '<li><div><h3><a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.name) + '</a></h3><p class="kind"><i style="background:' + KINDS[c.kind].color + '"></i>' + KINDS[c.kind].name + (c.sites ? ', ' + plural(c.sites, /^(Ruckle|Montague)/.test(c.name) ? 'drive-in site' : 'site') : '') + (c.tents && RV.get().type !== 'tent' ? ', including ' + esc(c.tents.charAt(0).toLowerCase() + c.tents.slice(1)) : '') + (c.more ? '' : c.hookups ? '. ' + esc(c.hookups) : '') + '</p>' + fitLine(c) + '<p>' + esc(RV.get().type === 'tent' ? c.note.replace(/ ?(Check the longest RV or trailer it takes|Road access is listed for motorhomes. Check your length|Ask whether it suits your RV)\./, '') : c.note) + '</p>' + (c.delivers ? '<p class="bring"><a href="' + esc(window.partnerLink(window.PARTNERS[0].delivers, 'delivery')) + '" target="_blank" rel="noopener">Island RV can deliver a trailer here</a></p>' : '') + '</div><div class="acts"><button class="btn" data-add-camp="' + esc(c.name) + '" data-area="' + p.id + '">Add to trip</button>' + (c.lngLat ? '<button class="btn" data-spot="' + r.i + '" data-area="' + p.id + '">On the map</button>' : '') + '<button class="btn heart" data-save="' + esc(c.name) + '" aria-pressed="' + !!saved[c.name] + '">' + (saved[c.name] ? 'Saved' : 'Save') + '</button></div></li>';
       }).join('') + '</ul></details>';
     }).join('');
     $('found').textContent = n ? plural(n, 'campground') : 'No campgrounds match. Try clearing the search or a filter.';
@@ -204,6 +201,12 @@
         stop.camp = a.dataset.addCamp;
       });
       a.textContent = 'Added to your trip'; $('say').textContent = a.dataset.addCamp + ' added to your trip.';
+    }
+    var h = e.target.closest('[data-save]');
+    if (h) {
+      var name = h.dataset.save; if (saved[name]) delete saved[name]; else saved[name] = 1;
+      try { localStorage.setItem(SAVED, JSON.stringify(Object.keys(saved))); } catch (x) { /* private window */ }
+      h.setAttribute('aria-pressed', !!saved[name]); h.textContent = saved[name] ? 'Saved' : 'Save'; hearts();
     }
     if (s && map.camp) { end(); $('map').scrollIntoView(); map.camp(s.dataset.area, +s.dataset.spot); }
   });
@@ -248,6 +251,13 @@
     change(function () { trip = clean({ start: d.start, date: trip.date, stops: d.stops.map(function (s) { return { id: s[0], nights: s[1] }; }) }); });
     map.start(trip.start); $('plan').scrollIntoView();
   });
+
+  // For extras.js
+  window.TRIP = {
+    get: copyOf, link: function () { return location.href.split('#')[0] + '#' + code(trip); },
+    load: function (t) { change(function () { t.date = trip.date; trip = clean(t); }); map.start(trip.start); },
+    add: function (id) { if (!stopFor(id)) change(function () { trip.stops.push({ id: id, nights: 2, camp: '', todo: [] }); }); }
+  };
 
   /* ----- Start ----- */
   try { trip = clean(JSON.parse(localStorage.getItem(KEY) || localStorage.getItem(OLD))); } catch (e) { /* nothing saved */ }

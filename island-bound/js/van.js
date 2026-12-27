@@ -8,7 +8,7 @@
 
   var PAINT = {
     upper: 0xf7f6f2,   // white upper body
-    lower: 0xa63c1e,   // arbutus-red lower body
+    lower: (window.LOOK || {}).bark || '#a63c1e', // lower body, same as --bark in site.css
     glass: 0x10171c,
     trim: 0x1b1d1f,
     chrome: 0xe9edf0
@@ -47,6 +47,7 @@
   function build(THREE) {
     var van = new THREE.Group();
     var mat = {
+      lower: new THREE.MeshStandardMaterial({ color: PAINT.lower, roughness: .38, metalness: .05, side: THREE.DoubleSide }),
       body: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .38, metalness: .05, side: THREE.DoubleSide }),
       white: new THREE.MeshStandardMaterial({ color: PAINT.upper, roughness: .38, metalness: .05, side: THREE.DoubleSide }),
       glass: new THREE.MeshStandardMaterial({ color: PAINT.glass, roughness: .08, metalness: .35, side: THREE.DoubleSide }),
@@ -86,7 +87,7 @@
       g.setIndex(idx); g.computeVertexNormals();
       return g;
     }
-    add(loft([.30, .36, .42, .56, .70, .80, .92, 1.02], PAINT.lower), mat.body);
+    add(loft([.30, .36, .42, .56, .70, .80, .92, 1.02], 0xffffff), mat.lower);
     add(loft([1.02, 1.05, 1.16, 1.26, 1.4, 1.6, 1.8, 1.95, 2.02, 2.08, 2.13, 2.18, 2.22, 2.25, 2.275, 2.29], PAINT.upper), mat.body);
     var lid = new THREE.Shape(); ring(2.29).forEach(function (p, i) { i ? lid.lineTo(p[0], p[1]) : lid.moveTo(p[0], p[1]); });
     var lidMesh = add(new THREE.ShapeGeometry(lid), mat.white); lidMesh.rotation.x = Math.PI / 2; lidMesh.position.y = 2.289;
@@ -156,9 +157,12 @@
 
     // Name on the roof, since the map mostly sees the van from above
     var cv = document.createElement('canvas'); cv.width = 1024; cv.height = 256;
-    var cx = cv.getContext('2d'); cx.fillStyle = '#a63c1e'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
-    cx.font = '800 176px Cabin, "Segoe UI", Arial, sans-serif'; cx.fillText('ISLAND BOUND', 512, 136, 980);
-    var tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    var cx = cv.getContext('2d'); cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    cx.font = '800 176px Cabin, "Segoe UI", Arial, sans-serif'; 
+    var tex;
+    van.paint = function (c) { mat.lower.color.set(c); cx.clearRect(0, 0, 1024, 256); cx.fillStyle = c; cx.fillText('ISLAND BOUND', 512, 136, 980); if (tex) tex.needsUpdate = true; };
+    van.paint(PAINT.lower);
+    tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
     var roof = add(new THREE.PlaneGeometry(2.5, .625), new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: .5, polygonOffset: true, polygonOffsetFactor: -2 }));
     roof.rotation.x = -Math.PI / 2; roof.position.set(-1.1, 2.302, 0);
 
@@ -217,6 +221,7 @@
         cam.position.set(0, Math.cos(p) * d, Math.sin(p) * d); cam.lookAt(0, 0, 0);
         renderer.render(scene, cam);
       },
+      paint: function (c) { van.paint(c); },
       dispose: function () { renderer.dispose(); }
     };
   };

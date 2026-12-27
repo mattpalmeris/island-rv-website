@@ -1,14 +1,11 @@
 /* The map. Everything is scoped under .irvm so it can't affect,
  * or be affected by, the rest of the site. */
 .irvm {
-  --ink: #202224;
   --muted: #565d63;
   --line: #dfe3e6;
-  --wash: #f3f5f7;
   --amber: #e5ac5a;
   --brass: #765a1f;
   --teal: #0b5f5c;
-  --sea: #86cbe6;
   --radius: 18px;
   --ease: cubic-bezier(.22, .8, .24, 1);
   box-sizing: border-box;

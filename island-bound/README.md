@@ -1,12 +1,16 @@
 # Island Bound
 
-A static trip-planning site for Vancouver Island. No build step: upload the folder to any web host, or serve it with GitHub Pages.
+A static trip-planning site for Vancouver Island. Upload the folder to any web host, or serve it with GitHub Pages. After changing places, campsites, dump stations or trips, run `node tools/build.js` to rebuild the guides and sitemap.
 
 - `js/places.js`: destinations, campgrounds, things to do, photos and their credits
 - `js/campsites.js`: provincial, recreation and Mosaic campsites, with their sources and the date checked
 - `js/rv.js`: which RVs fit which campground (`FIT`), and the dump stations (`DUMPS`)
 - `js/partners.js`: Island RV and any other sponsored rental companies
-- `js/trip.js`: the itinerary, and the ready-made trips (`IDEAS`, near the top)
+- `js/trip.js`: the itinerary, the campground finder and saved places
+- `js/ideas.js`: the ready-made trips
+- `js/extras.js`: the trip builder, checklist, countdown, calendar and offline support (`sw.js`)
+- `tools/build.js`: writes `guides/`, `sitemap.xml` and `robots.txt`. The web address is `BASE`, at the top
+- `share/`: the pictures shown when a page is shared
 - `js/routes.js`, `js/legs.js`: the roads, and the drive between any two places
 - `js/map.js`, `js/van.js`: the map and the 3D van, adapted from Hudson Palmer's map for the Island RV website
 - `logo/`: `main` (name on the road), `wide` (header, van side), `icon` (browser and app)

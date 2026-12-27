@@ -12,7 +12,7 @@
   var GLYPHS = 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf';
   var ELEVATION = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/';
   var OFFLINE = null; // { land, lakes } when the live map tiles can't be reached: a simpler map is drawn instead
-  var SEA = '#a5d8e6'; // same as --sea in site.css
+  var LOOK = window.LOOK || {}, SEA = LOOK.sea || '#a5d8e6', LAND = LOOK.land || '#b9cf9c', ROUTE = LOOK.route || '#c2421c'; // SEA is the same as --sea in site.css
   // From strait.js. The line runs down the straits, then the shape closes far out over the Pacific.
   var ACROSS = window.STRAIT ? [STRAIT.concat([[-140, 47], [-140, 40], [-100, 40], [-100, 60], [-140, 60], [-140, 51.6], STRAIT[0]])] : null;
   ACROSS = ACROSS ? { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: ACROSS } } : { type: 'FeatureCollection', features: [] };
@@ -121,8 +121,8 @@
       terrain: { source: 'land', exaggeration: 1.7 },
       sky: { 'sky-color': SEA, 'horizon-color': SEA, 'fog-color': SEA, 'fog-ground-blend': .75, 'horizon-fog-blend': .6, 'sky-horizon-blend': .8, 'atmosphere-blend': 0 },
       layers: [
-        { id: 'ground', type: 'background', paint: { 'background-color': '#e4e6cd' } },
-        { id: 'woods', type: 'fill', source: 'osm', 'source-layer': 'landcover', filter: ['==', ['get', 'class'], 'wood'], paint: { 'fill-color': '#b5cf98', 'fill-opacity': .8 } },
+        { id: 'ground', type: 'background', paint: { 'background-color': LOOK.ground || '#e4e6cd' } },
+        { id: 'woods', type: 'fill', source: 'osm', 'source-layer': 'landcover', filter: ['==', ['get', 'class'], 'wood'], paint: { 'fill-color': LOOK.woods || '#b5cf98', 'fill-opacity': .8 } },
         { id: 'grass', type: 'fill', source: 'osm', 'source-layer': 'landcover', filter: ['==', ['get', 'class'], 'grass'], paint: { 'fill-color': '#d3dfae', 'fill-opacity': .7 } },
         { id: 'parks', type: 'fill', source: 'osm', 'source-layer': 'park', paint: { 'fill-color': '#8fbf7c', 'fill-opacity': .42 } },
         { id: 'towns', type: 'fill', source: 'osm', 'source-layer': 'landuse', filter: ['==', ['get', 'class'], 'residential'], paint: { 'fill-color': '#ece4d3', 'fill-opacity': .8 } },
@@ -155,7 +155,7 @@
     layers[0].paint['background-color'] = SEA;
     layers.splice(1, 0,
       { id: 'shore', type: 'line', source: 'island', paint: { 'line-color': '#e9f6f9', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 4, 11, 14] } },
-      { id: 'island', type: 'fill', source: 'island', paint: { 'fill-color': '#b9cf9c' } },
+      { id: 'island', type: 'fill', source: 'island', paint: { 'fill-color': LAND } },
       { id: 'lakes', type: 'fill', source: 'lakes', paint: { 'fill-color': SEA } },
       line('mainroads-edge', '#b98b35', 3.2), line('mainroads', '#f8d27c', 1.9));
     return { version: 8, sky: full.sky, layers: layers, sources: {
@@ -167,8 +167,8 @@
   function trail(t) {
     t = clamp(t, 0, 1);
     if (t <= 0) return ['step', ['line-progress'], '#a9b3b1', 1, '#a9b3b1'];
-    if (t >= 1) return ['step', ['line-progress'], '#c2421c', 1, '#c2421c'];
-    return ['step', ['line-progress'], '#c2421c', t, '#a9b3b1'];
+    if (t >= 1) return ['step', ['line-progress'], ROUTE, 1, ROUTE];
+    return ['step', ['line-progress'], ROUTE, t, '#a9b3b1'];
   }
 
   /* Elevation tiles include the sea floor. Flatten it to sea level so the ocean sits flat.
@@ -220,7 +220,7 @@
     root.classList.add('irvm');
     root.innerHTML =
       '<div class="irvm-head"><h1 class="irvm-title">Where will the road take you?</h1>' +
-      '<p class="irvm-lede">Pick a place and ride along. When you get there, choose a campground and add it to your trip.</p></div>' +
+      '<p class="irvm-lede">Plan your Vancouver Island RV trip. Pick a place, ride along, then choose a campground and add it.</p></div>' +
       '<div class="irvm-frame"><div class="irvm-panel"></div><div class="irvm-stage"><div class="irvm-map"></div><div class="irvm-van is-out"><canvas aria-hidden="true"></canvas><span class="irvm-km"></span></div><p class="irvm-status">Loading the map…</p><p class="irvm-plain" hidden>Simplified map: live terrain and roads can’t load on this page</p></div></div>' +
       '<p class="irvm-sr" aria-live="polite"></p>';
     var $ = function (s) { return root.querySelector(s); };
@@ -660,6 +660,12 @@
         stop(); if (current) home(false); trip++;
         if (calm.matches) map.jumpTo({ center: find(id).camps[i].lngLat, zoom: 10 }); else map.flyTo({ center: find(id).camps[i].lngLat, zoom: 10, pitch: 45, offset: [0, -.32 * stage.clientHeight], duration: 1600, essential: true });
         card(id, i); setTimeout(function () { if (!current) { pose.route = null; vanEl.classList.remove('is-out'); placeVan(); } }, 330);
+      };
+      // Repaint for another colour scheme without reloading. See js/looks.js
+      root.vanMap.look = function (l) {
+        ROUTE = l.route; if (van && van.paint) { van.paint(l.bark); placeVan(); }
+        [['water', 'fill-color', l.sea], ['across', 'fill-color', l.sea], ['lakes', 'fill-color', l.sea], ['island', 'fill-color', l.land], ['ground', 'background-color', OFFLINE ? l.sea : l.ground], ['woods', 'fill-color', l.woods]].forEach(function (x) { if (map.getLayer(x[0])) map.setPaintProperty(x[0], x[1], x[2]); });
+        if (map.setSky && !OFFLINE) map.setSky({ 'sky-color': l.sea, 'horizon-color': l.sea, 'fog-color': l.sea, 'fog-ground-blend': .75, 'horizon-fog-blend': .6, 'sky-horizon-blend': .8, 'atmosphere-blend': 0 });
       };
       root.vanMap.filter = function (show) { root.campFilter = show; map.getSource('camps').setData(dots(show)); if (popup) popup.remove(); };
     }

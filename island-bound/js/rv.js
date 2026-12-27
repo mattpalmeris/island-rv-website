@@ -14,6 +14,7 @@
     'Gosling Lake': 'small', 'Gosling Lake North': 'small', 'Dogwood Bay': 'small', 'Burnt Beach': 'small', 'Big Bay': 'small', 'Smelt Bay Park': 'small',
     'Arden Creek': 'none', 'Stella Bay': 'none', 'McCreight Lake': 'none', 'Brittany Bay': 'none'
   };
+  window.RV_FIT = FIT;
   var SMALL = 21, KEY = 'island-bound-rv'; // "small" isn't defined by the province. 21 ft is our cut-off: vans, truck campers and the shortest trailers.
 
   /* Dump stations. ok: confirmed on the operator's own page in December 2026. The rest are older reports from RVers. */

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mattpalmeris.github.io/island-rv-website/island-bound/sitemap.xml
