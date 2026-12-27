@@ -243,3 +243,28 @@
 @media (prefers-reduced-motion: reduce) {
   .irvm *, .irvm *::before, .irvm *::after, .irvm ::details-content { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* Regions in the list of areas */
+.irvm .irvm-region { padding: 16px 20px 0; color: #f0c069; font-size: 15px; font-weight: 700; line-height: 1.3; }
+.irvm-region + .irvm-list { padding-top: 4px !important; }
+
+/* Which kinds of campsite to show, on the map */
+.irvm-filter { position: absolute; bottom: 10px; left: 10px; z-index: 6; max-width: calc(100% - 76px); color: var(--ink); background: #fff; border-radius: 10px; box-shadow: 0 1px 5px rgba(20, 40, 45, .35); font-size: 14px; transition: opacity .25s ease; }
+.irvm-filter summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; font-weight: 700; cursor: pointer; list-style: none; border-radius: 10px; }
+.irvm-filter summary::-webkit-details-marker { display: none; }
+.irvm-filter summary::after { content: ""; width: 7px; height: 7px; margin: -4px 2px 0 auto; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.irvm-filter summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.irvm-filter[open] summary::after { margin-top: -4px; transform: rotate(45deg); }
+.irvm-stage:has(.irvm-plain:not([hidden])) .irvm-filter { bottom: 60px; }
+.irvm-filter > div { max-height: min(345px, 50vh); padding: 0 14px 10px; overflow-y: auto; }
+.irvm-filter fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.irvm-filter legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.irvm-filter label { display: flex; align-items: center; gap: 9px; min-height: 36px; line-height: 1.25; cursor: pointer; }
+.irvm-filter input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--teal); }
+.irvm-filter label i { flex: none; width: 12px; height: 12px; border-radius: 50%; }
+.irvm-filter label i.ring { background: #fff; border: 3px solid #0b6fc2; }
+.irvm-filter .irvm-reach { max-width: 215px; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+.irvm .irvm-filter button { min-height: 40px; color: var(--teal); font-size: 14px; font-weight: 700; text-decoration: underline; }
+.irvm.is-driving .irvm-filter { opacity: 0; pointer-events: none; visibility: hidden; }
+.irvm .irvm-hid { margin: 4px 0 8px; color: var(--muted); font-size: 14px; }
+.irvm.no-parks .irvm-camps [data-kind="parks"], .irvm.no-national .irvm-camps [data-kind="national"], .irvm.no-rec .irvm-camps [data-kind="rec"], .irvm.no-mosaic .irvm-camps [data-kind="mosaic"], .irvm.no-other .irvm-camps [data-kind="other"] { display: none; }

@@ -1,5 +1,5 @@
 /* Works out the drive between any two places.
- * routes.js holds 13 drives that all begin in Lantzville. Two of them share the road until they split,
+ * routes.js holds the drives that all begin in Lantzville. Two of them share the road until they split,
  * so the drive from A to B is: back along A's road to the split, then out along B's.
  * Distances and times are estimates.
  */
@@ -18,16 +18,15 @@
     var fix = km / cum[cum.length - 1];
     roads[id] = { name: name, pts: pts, cum: cum.map(function (d) { return d * fix; }), km: km, pace: min / km };
   }
-  window.PLACES.forEach(function (p) { add(p.id, p.name, decode(window.ROUTES[p.id]), p.km, p.min); });
+  window.PLACES.forEach(function (p) { if (window.ROUTES[p.id]) add(p.id, p.name, decode(window.ROUTES[p.id]), p.km, p.min); });
 
   // Nanaimo is on the road south, so its drive is the first part of the one to Victoria
   var south = roads.victoria, town = [-123.98031, 49.16607], n = 0;
   south.pts.forEach(function (q, i) { if (far(q, town) < far(south.pts[n], town)) n = i; });
   add('nanaimo', 'Nanaimo', south.pts.slice(0, n + 1), south.cum[n], south.cum[n] * south.pace);
 
-  /* Highway 14 between French Beach and Port Renfrew is on none of the 13 drives.
-   * This line is hand-placed and rough. Swap in a real one from a routing service when you can. */
-  var HWY14 = { km: 54, min: 60, pts: [[-123.955, 48.4], [-124.0, 48.411], [-124.052, 48.4225], [-124.1, 48.439], [-124.17, 48.463], [-124.235, 48.489], [-124.29, 48.511], [-124.35, 48.534], [-124.395, 48.549], [-124.415, 48.557]] };
+  // Highway 14 between French Beach and Port Renfrew is on none of the drives above
+  var HWY14 = { km: window.HWY14[0], min: window.HWY14[1], pts: decode(window.HWY14[2]) };
 
   // Where on a line is the point nearest to q? [distance, segment, fraction]
   function near(pts, q) {
@@ -40,6 +39,17 @@
     }
     return best;
   }
+  // Branches leave their main drive where the two lines part
+  Object.keys(window.BRANCHES).forEach(function (id) {
+    var b = window.BRANCHES[id], main = roads[b[0]], tail = decode(b[3]), i = 0, hit = near(main.pts, tail[0]), h, gone = 0, k;
+    while (i + 1 < tail.length && (h = near(main.pts, tail[i + 1]))[0] < .25) { hit = h; i++; }
+    for (k = 1; k <= i; k++) gone += far(tail[k], tail[k - 1]);
+    var len = gone; for (k = i + 1; k < tail.length; k++) len += far(tail[k], tail[k - 1]);
+    var on = main.cum[hit[1]] + (main.cum[hit[1] + 1] - main.cum[hit[1]]) * hit[2], left = 1 - gone / len;
+    add(id, window.PLACES.filter(function (p) { return p.id === id; })[0].name, main.pts.slice(0, hit[1] + 1).concat(tail.slice(i)), on + b[1] * left, on * main.pace + b[2] * left);
+  });
+  window.PLACES.forEach(function (p) { p.km = Math.round(roads[p.id].km); p.min = Math.round(roads[p.id].km * roads[p.id].pace); });
+
   function tree(a, b) {
     var A = roads[a], B = roads[b], i = A.pts.length - 1, hit;
     for (; i > 0; i--) { hit = near(B.pts, A.pts[i]); if (hit[0] < .25) break; }

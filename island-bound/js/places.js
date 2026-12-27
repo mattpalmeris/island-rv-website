@@ -391,5 +391,133 @@ window.PLACES = [
       { src: "photos/port-hardy-san-josef-river.webp", caption: "San Josef River", alt: "Calm river winding past a sandy bank and forested hill at Cape Scott", by: "David Stanley", license: "CC BY 2.0", page: "https://commons.wikimedia.org/wiki/File:San_Josef_River_(28733407233).jpg" },
       { src: "photos/port-hardy-sea-stacks.webp", caption: "Sea stacks, Cape Scott", alt: "Black and white view of tree-topped sea stacks at Cape Scott", by: "Tim Gage", license: "CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:Sea_Stacks,_Cape_Scott_(9550796987).jpg" }
     ]
+  },
+  {
+    id: "nanaimo",
+    bubble: "photos/small/nanaimo.webp",
+    name: "Nanaimo",
+    tagline: "Harbour city, close to the ferries",
+    blurb: "Where most trips begin. Camp by the ocean or a lake, walk the harbourfront, and hop a small ferry to a car-free island park.",
+    km: 14,
+    min: 13,
+    lngLat: [-123.98031, 49.16607],
+    side: "r",
+    camps: [
+      { name: "Living Forest Oceanside Campground and RV Park", hookups: "Full hookups", at: "Nanaimo", note: "On the ocean by the Nanaimo River estuary. Full, partial and no-service sites, open all year.", url: "https://www.livingforest.com/" },
+      { name: "Westwood Lake Campgrounds", hookups: "Full hookups", at: "Nanaimo", note: "Beside Westwood Lake, with serviced RV sites and tent camping.", url: "https://www.westwoodlakecampgrounds.com/" },
+      { name: "Brannen Lake RV Park and Campsite", hookups: "Full hookups", at: "North Nanaimo", note: "A sandy beach on Brannen Lake, next to a farm. Open May to mid-October.", url: "https://www.supernaturalbc.com/listings/brannen-lake-rv-park-and-campsite-4552800" },
+      { name: "Mountainaire Campground and RV Park", hookups: "Full hookups, Power + water", at: "South of Nanaimo", note: "Open and wooded sites near the Nanaimo River, with 30 and 50 amp power.", url: "https://mountainairervpark.com/" },
+      { name: "Rondalyn Resort", hookups: "Full hookups", at: "Near Ladysmith", note: "On Haslam Creek, with a pool and room for big rigs. Open all year.", url: "https://parkbridge.com/en/resort/resort-detail/rondalyn" }
+    ],
+    todo: [
+      "Take the foot ferry to Saysutshun (Newcastle Island)",
+      "Walk the harbourfront to the Bastion",
+      "Swim at Westwood Lake",
+      "Hike to the top of Mount Benson",
+      "Try a Nanaimo bar where they were named"
+    ],
+    photos: [
+      { src: "photos/nanaimo-harbour.webp", caption: "Nanaimo Harbour", alt: "Boats moored in Nanaimo Harbour with the city and hills behind", by: "galina75", license: "CC BY 2.0", page: "https://commons.wikimedia.org/wiki/File:Nanaimo_harbour.jpg" }
+    ]
+  },
+  {
+    id: "gulf-islands",
+    bubble: "photos/small/gulf-islands.webp",
+    name: "Gulf Islands",
+    tagline: "Quiet islands, one short ferry away",
+    blurb: "Small farms, artists and calm water. Salt Spring has the most to do, Galiano and Pender are quieter, and Gabriola is 20 minutes from Nanaimo.",
+    km: 1,
+    min: 1,
+    lngLat: [-123.38211, 48.77231],
+    side: "r",
+    note: "Every island needs a ferry. The drive shown goes to Salt Spring by the Crofton ferry, and leaves out the wait.",
+    camps: [
+      { name: "Ruckle Park", hookups: "No hookups", at: "Salt Spring Island", note: "Grassy tent sites above the water, and a few drive-in sites. Ferries go right past.", url: "https://bcparks.ca/ruckle-park/" },
+      { name: "Cedar Beach Resort", hookups: "Full hookups", at: "Salt Spring Island", note: "RV sites with 30 amp power near St. Mary Lake.", url: "https://saltspring-accommodations.com/rv-and-campsites/" },
+      { name: "Montague Harbour Marine Park", hookups: "No hookups", at: "Galiano Island", note: "Shell beaches and sunsets, with drive-in and walk-in sites.", url: "https://bcparks.ca/montague-harbour-marine-park/" },
+      { name: "Prior Centennial Campground", hookups: "No hookups", at: "Pender Island", note: "A small forest campground in the national park. Open mid-May to September.", url: "https://parks.canada.ca/pn-np/bc/gulf/activ/camping/campinglavantpays-frontcountrycamping" },
+      { name: "Descanso Bay Regional Park", hookups: "", at: "Gabriola Island", note: "By the ocean, about 1.5 km from the ferry. Book up to four months ahead.", url: "https://rdn.bc.ca/camping-at-descanso-bay" }
+    ],
+    todo: [
+      "Browse the Saturday Market in Ganges",
+      "Drive up Mount Maxwell for the view",
+      "See the Malaspina Galleries on Gabriola",
+      "Walk the shell beaches at Montague Harbour",
+      "Paddle the calm water between the islands"
+    ],
+    photos: [
+      { src: "photos/gulf-islands-ruckle.webp", caption: "The view from Ruckle Park", alt: "A BC Ferries ship passing the rocky shore of Ruckle Park on Salt Spring Island", by: "Michal Klajban", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:View_from_Ruckle_Campground_towards_North_Pender_Island,_Saltspring_Island,_Canada_05.jpg" }
+    ]
+  },
+  {
+    id: "bamfield",
+    bubble: "photos/small/bamfield.webp",
+    name: "Bamfield",
+    tagline: "A boardwalk village on Barkley Sound",
+    blurb: "The quiet side of the west coast. Half the village is reached by water, and the beach at Pachena Bay is wide, sandy and rarely busy.",
+    km: 1,
+    min: 1,
+    lngLat: [-125.11447, 48.79312],
+    side: "l",
+    note: "The road from Port Alberni was sealed in 2023, but it’s still a working logging road.",
+    camps: [
+      { name: "Pachena Bay Campground", hookups: "", at: "Anacla", note: "Behind the beach, beside the start of the West Coast Trail. Run by the Huu-ay-aht First Nations. Ask about RV sites.", url: "https://www.pachenabaycampground.ca" },
+      { name: "Eileen Scott Centennial Park", hookups: "No hookups listed", at: "Bamfield", note: "A small community campground by the boat launch, with fire pits and showers by donation.", url: "https://bamfieldparks.com/facilities/campground/" }
+    ],
+    todo: [
+      "Walk the sand at Pachena Bay",
+      "Hike to the Pachena Point Lighthouse",
+      "Stroll the boardwalk in West Bamfield",
+      "Hike to Brady’s Beach",
+      "Kayak or fish in Barkley Sound"
+    ],
+    photos: [
+      { src: "photos/bamfield-inlet.webp", caption: "Bamfield Inlet", alt: "Docks and boats on calm Bamfield Inlet with forest on both sides", by: "Grungaloo", license: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Bamfield_Inlet.jpg" }
+    ]
+  },
+  {
+    id: "gold-river",
+    bubble: "photos/small/gold-river.webp",
+    name: "Gold River",
+    tagline: "Nootka Sound, mountains and caves",
+    blurb: "Past Strathcona Park the highway drops to the sea. Fish and paddle Nootka Sound, or keep going on gravel to Tahsis.",
+    km: 1,
+    min: 1,
+    lngLat: [-126.0513, 49.7815],
+    side: "l",
+    camps: [
+      { name: "Gold River Municipal Campground", hookups: "No hookups", at: "Gold River", note: "On the river, about 5 km from the village, with pit toilets and fire pits.", url: "https://www.destinationgoldriver.ca/camping-picnics" },
+      { name: "Muchalat Lake", hookups: "No hookups", at: "North of Gold River", note: "A lakeside recreation site with a beach, dock and boat launch.", url: "https://www.sitesandtrailsbc.ca/resource/REC0258" },
+      { name: "Cougar Creek", hookups: "No hookups", at: "Nootka Sound", note: "A popular fishing campground on Tlupana Inlet, reached by gravel road.", url: "https://www.sitesandtrailsbc.ca/resource/REC0471" }
+    ],
+    todo: [
+      "Take the working freight boat into Nootka Sound",
+      "See the Upana Caves",
+      "Drive the Tree to Sea road to Tahsis",
+      "Fish or paddle in Muchalat Inlet",
+      "Swim at Muchalat Lake"
+    ],
+    photos: [
+      { src: "photos/gold-river-muchalat-inlet.webp", caption: "Muchalat Inlet", alt: "Fishing boats at a dock on Muchalat Inlet below steep green mountains", by: "Wasrts", license: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:Muchalat_Inlet_Nootka_Sound.JPG" }
+    ]
   }
 ];
+
+/* Areas grouped the way people here talk about the Island. New areas go at the end of PLACES,
+ * because links to shared trips count on the order. */
+window.REGIONS = [
+  { id: "central", name: "Central Island", areas: ["nanaimo", "parksville", "sproat-lake", "comox-valley"] },
+  { id: "south", name: "South Island", areas: ["victoria", "sooke", "port-renfrew", "lake-cowichan"] },
+  { id: "gulf", name: "Gulf Islands", areas: ["gulf-islands"] },
+  { id: "west", name: "West Coast", areas: ["tofino", "ucluelet", "bamfield"] },
+  { id: "north", name: "North Island", areas: ["campbell-river", "strathcona", "gold-river", "telegraph-cove", "port-hardy"] }
+];
+/* The areas as <option>s under their regions. picked is the id to select. */
+window.areaOptions = function (picked) {
+  return window.REGIONS.map(function (r) {
+    return '<optgroup label="' + r.name + '">' + r.areas.map(function (id) {
+      var p = window.PLACES.filter(function (x) { return x.id === id; })[0];
+      return '<option value="' + id + '"' + (id === picked ? ' selected' : '') + '>' + p.name + '</option>';
+    }).join('') + '</optgroup>';
+  }).join('');
+};

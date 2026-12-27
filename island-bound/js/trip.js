@@ -5,7 +5,7 @@
   'use strict';
   var PLACES = window.PLACES, LEGS = window.LEGS, KEY = 'island-bound-trip', OLD = 'go-up-island-trip', root = document.querySelector('[data-trip-map]'), map = root.vanMap;
   var $ = function (id) { return document.getElementById(id); }, calm = matchMedia('(prefers-reduced-motion: reduce)');
-  var STARTS = ['nanaimo', 'victoria', 'comox-valley'];
+  var STARTS = PLACES.map(function (p) { return p.id; }), OLDS = { n: 'nanaimo', v: 'victoria', c: 'comox-valley' };
   var IDEAS = window.IDEAS;
 
   var trip = { start: 'nanaimo', date: '', back: true, stops: [] }, undo = null, ride = -1;
@@ -24,11 +24,14 @@
   function hours(min) { var m = Math.round(min / 5) * 5, h = Math.floor(m / 60); m %= 60; return (h ? h + ' h' : '') + (h && m ? ' ' : '') + (m || !h ? m + ' min' : ''); }
   function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
 
-  /* A trip in a link: #trip-n1-d3a1 is start, back, then a letter for each place and its nights */
-  function code(t) { return 'trip-' + t.start[0] + (t.back ? 1 : 0) + '-' + t.stops.map(function (s) { return String.fromCharCode(97 + PLACES.indexOf(find(s.id))) + s.nights; }).join(''); }
+  /* A trip in a link: #trip-n1-d3a1 is start, back, then a letter for each place and its nights.
+   * The start is n, v or c for the first three we had, or s and the place's letter for any other. */
+  function letter(id) { return String.fromCharCode(97 + PLACES.indexOf(find(id))); }
+  function startCode(id) { return Object.keys(OLDS).filter(function (k) { return OLDS[k] === id; })[0] || 's' + letter(id); }
+  function code(t) { return 'trip-' + startCode(t.start) + (t.back ? 1 : 0) + '-' + t.stops.map(function (s) { return letter(s.id) + s.nights; }).join(''); }
   function read(hash) {
-    var m = /^#?trip-([nvc])([01])-((?:[a-z]\d{1,2})+)$/.exec(hash); if (!m) return null;
-    return clean({ start: STARTS.filter(function (s) { return s[0] === m[1]; })[0], back: m[2] === '1', stops: m[3].match(/[a-z]\d+/g).map(function (x) { var p = PLACES[x.charCodeAt(0) - 97]; return p && { id: p.id, nights: +x.slice(1) }; }) });
+    var m = /^#?trip-([nvc]|s[a-z])([01])-((?:[a-z]\d{1,2})+)$/.exec(hash); if (!m) return null;
+    return clean({ start: OLDS[m[1]] || (PLACES[m[1].charCodeAt(1) - 97] || {}).id, back: m[2] === '1', stops: m[3].match(/[a-z]\d+/g).map(function (x) { var p = PLACES[x.charCodeAt(0) - 97]; return p && { id: p.id, nights: +x.slice(1) }; }) });
   }
 
   function legs(t) {
@@ -59,7 +62,7 @@
   function draw(keep) {
     var n = trip.stops.length, t = totals(trip), l = legs(trip), from = 0, focus = keep || (document.activeElement && document.activeElement.id);
     $('count').textContent = n; $('count').hidden = !n;
-    $('tools').innerHTML = '<label class="field" for="start">Starting from<select id="start">' + STARTS.map(function (s) { return '<option value="' + s + '"' + (s === trip.start ? ' selected' : '') + '>' + esc(LEGS.name(s)) + '</option>'; }).join('') + '</select></label><label class="field" for="date">First day<input type="date" id="date" value="' + trip.date + '"></label>';
+    $('tools').innerHTML = '<label class="field" for="start">Starting from<select id="start">' + window.areaOptions(trip.start) + '</select></label><label class="field" for="date">First day<input type="date" id="date" value="' + trip.date + '"></label>';
     if (!n) {
       $('stops').innerHTML = '<div class="none"><p>No stops yet. Pick a place on the map and choose “Add to my trip”, or start from one of the ideas below.</p>' + (undo ? '<button class="btn" id="undo" data-act="undo">Undo</button>' : '<a class="btn main" href="#map" style="text-decoration:none">Go to the map</a>') + '</div>';
     } else {
@@ -170,29 +173,30 @@
 
   /* ----- Find a campground ----- */
   var KINDS = window.CAMP_KINDS, on = {}; Object.keys(KINDS).forEach(function (k) { on[k] = true; });
-  $('near').innerHTML = '<option value="">Anywhere on the Island</option>' + PLACES.map(function (p) { return '<option value="' + p.id + '">' + esc(p.name) + '</option>'; }).join('');
+  $('near').innerHTML = '<option value="">Anywhere on the Island</option><optgroup label="Whole region">' + window.REGIONS.filter(function (r) { return r.areas.length > 1; }).map(function (r) { return '<option value="r-' + r.id + '">All of ' + (/Island$/.test(r.name) ? '' : 'the ') + esc(r.name) + '</option>'; }).join('') + '</optgroup>' + window.areaOptions();
   $('kinds').insertAdjacentHTML('beforeend', Object.keys(KINDS).map(function (k) { return '<label for="k-' + k + '"><input type="checkbox" id="k-' + k + '" data-kind="' + k + '" checked><i style="background:' + KINDS[k].color + '"></i>' + KINDS[k].name + '</label>'; }).join(''));
   var saved = {}, SAVED = 'island-bound-saved'; try { (JSON.parse(localStorage.getItem(SAVED)) || []).forEach(function (n) { saved[n] = 1; }); } catch (e) { /* nothing saved */ }
   function hearts() { var n = Object.keys(saved).length; $('savedText').textContent = 'Only my saved places' + (n ? ' (' + n + ')' : ''); }
   hearts();
+  function inRegion(r, id) { return window.REGIONS.some(function (x) { return 'r-' + x.id === r && x.areas.indexOf(id) >= 0; }); }
   function wanted(c, p) {
     var q = $('q').value.trim().toLowerCase(), near = $('near').value;
-    return on[c.kind] && (!near || p.id === near) && (!q || c.name.toLowerCase().indexOf(q) >= 0) && (!$('savedOnly').checked || saved[c.name]) && (!$('tentOnly').checked || c.tentOnly || c.tents) &&
+    return on[c.kind] && (!near || p.id === near || inRegion(near, p.id)) && (!q || c.name.toLowerCase().indexOf(q) >= 0) && (!$('savedOnly').checked || saved[c.name]) && (!$('tentOnly').checked || c.tentOnly || c.tents) &&
       (!$('reach').checked || (!c.closed && c.access !== '4x4' && ($('tentOnly').checked || (RV.get().type ? RV.fit(c).k !== 'no' : !c.tentOnly))));
   }
   function list() {
     var n = 0, narrow = $('q').value.trim() || $('near').value;
-    $('campList').innerHTML = PLACES.map(function (p) {
+    $('campList').innerHTML = [].concat.apply([], window.REGIONS.map(function (r) { return r.areas.map(find); })).map(function (p) {
       var rows = p.camps.map(function (c, i) { return wanted(c, p) ? { c: c, i: i } : null; }).filter(Boolean); if (!rows.length) return ''; n += rows.length;
       return '<details' + (narrow ? ' open' : '') + '><summary><b>' + esc(p.name) + '</b> <span>' + plural(rows.length, 'campground') + '</span></summary><ul>' + rows.map(function (r) {
         var c = r.c; return '<li><div><h3><a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.name) + '</a></h3><p class="kind"><i style="background:' + KINDS[c.kind].color + '"></i>' + KINDS[c.kind].name + (c.sites ? ', ' + plural(c.sites, /^(Ruckle|Montague)/.test(c.name) ? 'drive-in site' : 'site') : '') + (c.tents && RV.get().type !== 'tent' ? (/^(Ruckle|Montague)/.test(c.name) ? ', plus ' : ', including ') + esc(c.tents.charAt(0).toLowerCase() + c.tents.slice(1)) : '') + (c.more ? '' : c.hookups ? '. ' + esc(c.hookups) : '') + '</p>' + fitLine(c) + '<p>' + esc(RV.get().type === 'tent' ? c.note.replace(/ ?(Check the longest RV or trailer it takes|Road access is listed for motorhomes. Check your length|Ask whether it suits your RV)\./, '') : c.note) + '</p>' + (c.delivers ? '<p class="bring"><a href="' + esc(window.partnerLink(window.PARTNERS[0].delivers, 'delivery')) + '" target="_blank" rel="noopener">Island RV can deliver a trailer here</a></p>' : '') + '</div><div class="acts"><button class="btn" data-add-camp="' + esc(c.name) + '" data-area="' + p.id + '">Add to trip</button>' + (c.lngLat ? '<button class="btn" data-spot="' + r.i + '" data-area="' + p.id + '">On the map</button>' : '') + '<button class="btn heart" data-save="' + esc(c.name) + '" aria-pressed="' + !!saved[c.name] + '">' + (saved[c.name] ? 'Saved' : 'Save') + '</button></div></li>';
       }).join('') + '</ul></details>';
     }).join('');
     $('found').textContent = n ? plural(n, 'campground') : 'No campgrounds match. Try clearing the search or a filter.';
-    root.campFilter = wanted; if (map.filter) map.filter(wanted);
+    root.campFilter = wanted; if (map.filter) map.filter(wanted); showFilter();
   }
   // The search box also fires change when it loses focus. Skip that one, or the list is redrawn under a tap.
-  ['input', 'change'].forEach(function (ev) { $('camps').addEventListener(ev, function (e) { if ((ev === 'input') !== (e.target.id === 'q')) return; if (e.target.dataset.kind) on[e.target.dataset.kind] = e.target.checked; list(); }); });
+  ['input', 'change'].forEach(function (ev) { $('camps').addEventListener(ev, function (e) { if ((ev === 'input') !== (e.target.id === 'q')) return; if (e.target.dataset.kind) setKind(e.target.dataset.kind, e.target.checked); list(); }); });
   document.addEventListener('click', function (e) {
     var a = e.target.closest('[data-add-camp]'), s = e.target.closest('[data-spot]');
     if (a) {
@@ -211,7 +215,31 @@
     if (s && map.camp) { end(); $('map').scrollIntoView(); map.camp(s.dataset.area, +s.dataset.spot); }
   });
   $('kinds').insertAdjacentHTML('beforeend', '<label for="k-dumps"><input type="checkbox" id="k-dumps" checked><i class="ring"></i>Dump stations</label>');
-  $('k-dumps').addEventListener('change', function (e) { e.stopPropagation(); if (map.dumps) map.dumps(e.target.checked); });
+  function setDumps(yes) { $('k-dumps').checked = $('m-dumps').checked = yes; root.dumpsOff = !yes; if (map.dumps) map.dumps(yes); showFilter(); }
+  $('k-dumps').addEventListener('change', function (e) { e.stopPropagation(); setDumps(e.target.checked); });
+
+  /* The same switches on the map itself. They also hide campgrounds in the panel beside it. */
+  function setKind(k, yes) { on[k] = yes; $('k-' + k).checked = $('m-' + k).checked = yes; root.classList.toggle('no-' + k, !yes); }
+  function showFilter() {
+    var kinds = Object.keys(KINDS), off = kinds.filter(function (k) { return !on[k]; }), box = $('mapFilter'); if (!$('m-dumps')) return;
+    var n = off.length + ($('m-dumps').checked ? 0 : 1), more = root.querySelector('.irvm-more'), hid = root.querySelector('.irvm-hid');
+    box.querySelector('summary').textContent = n ? 'Filter sites (' + n + ' hidden)' : 'Filter sites'; $('m-all').hidden = !n;
+    $('m-reach').checked = $('reach').checked; $('m-reachText').textContent = $('reachText').textContent;
+    if (more) { var left = [].filter.call(more.querySelectorAll('li'), function (li) { return on[li.dataset.kind]; }).length; more.hidden = !left; more.querySelector('summary').textContent = left + ' more nearby' + (off.length ? '' : ': parks and forest sites'); }
+    if (hid) { hid.hidden = !off.length; hid.textContent = 'Hidden by your map filter: ' + off.map(function (k) { return KINDS[k].name; }).join(', ') + '.'; }
+  }
+  $('mapFilter').lastElementChild.innerHTML = '<fieldset><legend>Show on the map</legend>' + Object.keys(KINDS).map(function (k) { return '<label for="m-' + k + '"><input type="checkbox" id="m-' + k + '" data-kind="' + k + '" checked><i style="background:' + KINDS[k].color + '"></i>' + KINDS[k].name + '</label>'; }).join('') +
+    '<label for="m-dumps"><input type="checkbox" id="m-dumps" checked><i class="ring"></i>Dump stations</label></fieldset><label class="irvm-reach" for="m-reach"><input type="checkbox" id="m-reach"><span id="m-reachText"></span></label><button type="button" id="m-all" hidden>Show every type</button>';
+  $('mapFilter').addEventListener('change', function (e) {
+    e.stopPropagation(); var t = e.target;
+    if (t.id === 'm-dumps') return setDumps(t.checked);
+    if (t.id === 'm-reach') $('reach').checked = t.checked;
+    if (t.dataset.kind) setKind(t.dataset.kind, t.checked);
+    list();
+  });
+  $('m-all').addEventListener('click', function () { Object.keys(KINDS).forEach(function (k) { setKind(k, true); }); setDumps(true); list(); $('mapFilter').querySelector('summary').focus(); });
+  root.addEventListener('map:view', showFilter);
+
 
   var TYPICAL = { van: 20, motorhome: 25, trailer: 27 };
   function showRv() { var v = RV.get(); $('rvType').value = v.type; $('rvLen').value = v.len || ''; $('rvLenBox').hidden = v.type === 'tent'; $('rvLen').disabled = !v.type; $('reachText').textContent = v.type === 'tent' ? 'Hide closed and 4x4 sites' : v.type ? 'Hide sites that won’t fit, and closed ones' : 'Hide tent-only, 4x4 and closed sites'; }

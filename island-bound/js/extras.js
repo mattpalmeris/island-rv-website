@@ -9,12 +9,12 @@
 
   /* ----- Build me a trip ----- */
   var TASTES = {
-    surf: ['Ocean beaches and surf', ['tofino', 'ucluelet', 'parksville', 'sooke', 'port-renfrew', 'port-hardy']],
-    lakes: ['Warm lakes and swimming', ['lake-cowichan', 'sproat-lake', 'strathcona', 'parksville', 'comox-valley']],
-    wild: ['Whales, bears and salmon', ['telegraph-cove', 'campbell-river', 'tofino', 'port-hardy', 'sproat-lake']],
-    kids: ['Easy days with kids', ['parksville', 'comox-valley', 'lake-cowichan', 'victoria', 'campbell-river']],
-    trees: ['Big trees and hiking', ['port-renfrew', 'sproat-lake', 'tofino', 'strathcona', 'sooke', 'campbell-river']],
-    towns: ['Towns, food and gardens', ['victoria', 'lake-cowichan', 'comox-valley', 'tofino', 'parksville']]
+    surf: ['Ocean beaches and surf', ['tofino', 'ucluelet', 'parksville', 'sooke', 'port-renfrew', 'bamfield', 'port-hardy']],
+    lakes: ['Warm lakes and swimming', ['lake-cowichan', 'sproat-lake', 'strathcona', 'nanaimo', 'parksville', 'comox-valley']],
+    wild: ['Whales, bears and salmon', ['telegraph-cove', 'campbell-river', 'tofino', 'bamfield', 'port-hardy', 'gold-river', 'sproat-lake']],
+    kids: ['Easy days with kids', ['parksville', 'comox-valley', 'lake-cowichan', 'nanaimo', 'victoria', 'campbell-river']],
+    trees: ['Big trees and hiking', ['port-renfrew', 'sproat-lake', 'tofino', 'strathcona', 'sooke', 'gold-river', 'campbell-river']],
+    towns: ['Towns, food and gardens', ['victoria', 'gulf-islands', 'lake-cowichan', 'comox-valley', 'tofino', 'nanaimo']]
   };
   function order(start, ids) { // the shortest loop, trying every order (5 stops at most)
     var best = null;
@@ -27,11 +27,13 @@
   }
   function build(start, taste, nights) {
     var want = nights < 3 ? 1 : nights < 5 ? 2 : nights < 8 ? 3 : nights < 12 ? 4 : 5, list = TASTES[taste][1], reach = nights < 3 ? 170 : nights < 5 ? 260 : 999;
+    list = list.filter(function (id) { return id !== start || nights < 3; }); // see somewhere new
     var ids = list.filter(function (id) { return LEGS.get(start, id).km <= reach; }); if (!ids.length) ids = list.slice().sort(function (a, b) { return LEGS.get(start, a).km - LEGS.get(start, b).km; });
     ids = ids.slice(0, want); var fav = ids.slice(), each = ids.map(function () { return Math.floor(nights / ids.length); });
     for (var i = 0, extra = nights - each[0] * ids.length; i < extra; i++) each[i]++; // spare nights go to the best match
     return { start: start, stops: order(start, ids).map(function (id) { return { id: id, nights: each[fav.indexOf(id)] }; }) };
   }
+  $('buildStart').innerHTML = window.areaOptions('nanaimo');
   $('buildTaste').innerHTML = Object.keys(TASTES).map(function (k) { return '<option value="' + k + '">' + TASTES[k][0] + '</option>'; }).join('');
   $('builder').addEventListener('submit', function (e) {
     e.preventDefault();

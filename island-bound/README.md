@@ -16,7 +16,7 @@ A static trip-planning site for Vancouver Island. Upload the folder to any web h
 - `logo/`: `main` (name on the road), `wide` (header, van side), `icon` (browser and app)
 - `css/site.css`: colours and layout
 
-To do before launch: replace the hand-placed Highway 14 line (French Beach to Port Renfrew) in `js/legs.js` with a real route.
+Areas are grouped by `window.REGIONS` at the end of `js/places.js`. Add new areas at the end of `PLACES`, because shared trip links count on the order.
 
 The live map uses OpenFreeMap tiles and AWS Terrain Tiles. If they can't be reached, a simpler map in `data/` is drawn.
 Photos need their credits kept: see `by` and `license` in `js/places.js`. Map data © OpenStreetMap contributors (ODbL).

@@ -19,7 +19,7 @@
   var HQ = [0, 0]; // where the van sets off from
   var BASE = (document.currentScript && document.currentScript.src || '').replace(/js\/[^/]*$/, '');
 
-  var places = window.PLACES, LEGS = window.LEGS, STARTS = ['nanaimo', 'victoria', 'comox-valley'];
+  var places = window.PLACES, LEGS = window.LEGS, STARTS = places.map(function (p) { return p.id; });
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ---------- Small helpers ---------- */
@@ -215,13 +215,13 @@
     var ready = false, waiting = null; // a trip can be picked before the map has loaded
     var map = null, van = null, frame = 0, trip = 0, current = null;
     var pose = { route: null, t: 0, km: 1, parked: 0, tilt: 0, lean: 0, when: 0, drawn: '' }, vanSize = .42, vanGoal = .42;
-    var pins = {}, routes = {}, packed = {}, start = STARTS[0], from = start, view = null, settling = false, tidyTimer = 0, hqEl = null, hqMark = null, HOME = location.href.split('#')[0];
+    var pins = {}, routes = {}, packed = {}, start = 'nanaimo', from = start, view = null, settling = false, tidyTimer = 0, hqEl = null, hqMark = null, HOME = location.href.split('#')[0];
 
     root.classList.add('irvm');
     root.innerHTML =
       '<div class="irvm-head"><h1 class="irvm-title">Vancouver Island, one stop at a time</h1>' +
       '<p class="irvm-lede">Plan your Vancouver Island RV trip. Pick a place, ride along, then choose a campground and add it.</p></div>' +
-      '<div class="irvm-frame"><div class="irvm-panel"></div><div class="irvm-stage"><div class="irvm-map"></div><div class="irvm-van is-out"><canvas aria-hidden="true"></canvas><span class="irvm-km"></span></div><p class="irvm-status">Loading the map…</p><p class="irvm-plain" hidden>Simplified map: live terrain and roads can’t load on this page</p></div></div>' +
+      '<div class="irvm-frame"><div class="irvm-panel"></div><div class="irvm-stage"><div class="irvm-map"></div><div class="irvm-van is-out"><canvas aria-hidden="true"></canvas><span class="irvm-km"></span></div><details class="irvm-filter" id="mapFilter"><summary>Filter sites</summary><div></div></details><p class="irvm-status">Loading the map…</p><p class="irvm-plain" hidden>Simplified map: live terrain and roads can’t load on this page</p></div></div>' +
       '<p class="irvm-sr" aria-live="polite"></p>';
     var $ = function (s) { return root.querySelector(s); };
     var panel = $('.irvm-panel'), stage = $('.irvm-stage'), vanEl = $('.irvm-van'), kmEl = $('.irvm-km'), say = $('.irvm-sr'), status = $('.irvm-status');
@@ -260,6 +260,7 @@
       }); });
       var taken = [[m.width - 56, 0, m.width, 124]];
       function add(el, l, t, r, b) { var q = el.getBoundingClientRect(); taken.push([q.left - m.left - l, q.top - m.top - t, q.right - m.left + r, q.bottom - m.top + b]); }
+      var box = $('.irvm-filter'); if (box.offsetWidth) add(box, 4, 4, 4, 4);
       if (hqEl) add(hqEl, pose.route ? 2 : 66, pose.route ? 2 : 16, 2, pose.route ? 2 : 14);
       if (pose.route) { var v = vanEl.getBoundingClientRect(); taken.push([v.left - m.left - 48, v.top - m.top - 56, v.left - m.left + 48, v.top - m.top + 26]); }
       list.forEach(function (a) {
@@ -351,15 +352,16 @@
       }).join('<br>') + '</p></details>';
     }
     function showList() {
-      var sorted = places.slice().sort(function (a, b) { return a.min - b.min; });
-      swap('<div class="irvm-listhead"><h2>Camping areas</h2><p><label for="trip-start">Nearest first, starting from</label> <select id="trip-start">' + STARTS.map(function (s) { return '<option value="' + s + '"' + (s === start ? ' selected' : '') + '>' + esc(LEGS.name(s)) + '</option>'; }).join('') + '</select></p></div><ul class="irvm-list">' + sorted.map(function (p) {
+      var rows = function (r) { return places.filter(function (p) { return r.areas.indexOf(p.id) >= 0; }).sort(function (a, b) { return a.min - b.min; }); };
+      var regions = window.REGIONS.map(function (r) { return { name: r.name, list: rows(r) }; }).sort(function (a, b) { return a.list[0].min - b.list[0].min; });
+      swap('<div class="irvm-listhead"><h2>Camping areas</h2><p><label for="trip-start">Nearest first, starting from</label> <select id="trip-start">' + window.areaOptions(start) + '</select></p></div>' + regions.map(function (r) { return '<h3 class="irvm-region">' + esc(r.name) + '</h3><ul class="irvm-list">' + r.list.map(function (p) {
         return '<li><button type="button" class="irvm-item" data-go="' + esc(p.id) + '"><span><b>' + esc(p.name) + '</b><span>' + esc(p.tagline) + '</span></span><span class="irvm-dist">' + (p.km ? '<b>' + p.km + ' km</b>' + driveTime(p.min) : 'You’re here') + '</span></button></li>';
-      }).join('') + '</ul>' + credits(places.map(function (p) { return [p.name, p.photos[0]]; }), 'Map photo credits'));
+      }).join('') + '</ul>'; }).join('') + credits(places.map(function (p) { return [p.name, p.photos[0]]; }), 'Map photo credits'));
     }
     function showDrive(p) {
       swap('<div class="irvm-drivebody"><p>' + esc(LEGS.name(p.from)) + ' to</p><h3>' + esc(p.name) + '</h3><p class="irvm-odo"><b>0</b> of ' + p.km + ' km</p><div class="irvm-track"><i></i></div><button type="button" class="irvm-btn irvm-btn-line" data-do="skip">Skip the drive</button><p class="irvm-blurb">' + esc(p.blurb) + '</p></div>');
     }
-    function campList(list) { return '<ul class="irvm-camps">' + list.map(function (c) { return '<li>' + (c.url ? '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.name) + '</a>' : '<b>' + esc(c.name) + '</b>') + (c.hookups ? '<p class="irvm-camp-at"><span>' + esc(c.hookups) + '</span>' + (c.at ? '<span>' + esc(c.at) + '</span>' : '') + '</p>' : '') + '<p class="fit" data-fit="' + esc(c.name) + '"></p><p>' + esc(c.note) + '</p>' + (c.delivers ? '<p class="bring"><a data-deliver target="_blank" rel="noopener">Island RV can deliver a trailer here</a></p>' : '') + '<button type="button" class="pick" data-camp="' + esc(c.name) + '" aria-pressed="false">Stay here</button></li>'; }).join('') + '</ul>'; }
+    function campList(list) { return '<ul class="irvm-camps">' + list.map(function (c) { return '<li data-kind="' + c.kind + '">' + (c.url ? '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.name) + '</a>' : '<b>' + esc(c.name) + '</b>') + (c.hookups ? '<p class="irvm-camp-at"><span>' + esc(c.hookups) + '</span>' + (c.at ? '<span>' + esc(c.at) + '</span>' : '') + '</p>' : '') + '<p class="fit" data-fit="' + esc(c.name) + '"></p><p>' + esc(c.note) + '</p>' + (c.delivers ? '<p class="bring"><a data-deliver target="_blank" rel="noopener">Island RV can deliver a trailer here</a></p>' : '') + '<button type="button" class="pick" data-camp="' + esc(c.name) + '" aria-pressed="false">Stay here</button></li>'; }).join('') + '</ul>'; }
     function more(p) {
       var list = p.camps.filter(function (c) { return c.more; }); if (!list.length) return '';
       return '<details class="irvm-more"><summary>' + list.length + ' more nearby: parks and forest sites</summary>' + campList(list) + '</details>';
@@ -370,7 +372,7 @@
         '<div class="irvm-body"><h3 tabindex="-1">' + esc(p.name) + '</h3><p class="irvm-meta">' + (p.km ? p.km + ' km from ' + esc(LEGS.name(p.from)) + ', about ' + driveTime(p.min) : 'Your trip starts here') + '</p>' + carousel(p) +
         '<div class="irvm-cta"><button type="button" class="irvm-btn irvm-btn-main" data-trip="add">Add to my trip</button></div><p class="irvm-blurb">' + esc(p.blurb) + '</p>' +
         (p.note ? '<p class="irvm-note">' + esc(p.note) + '</p>' : '') +
-        '<h4>Where to camp</h4>' + campList(p.camps.filter(function (c) { return !c.more; })) + more(p) +
+        '<h4>Where to camp</h4><p class="irvm-hid" hidden></p>' + campList(p.camps.filter(function (c) { return !c.more; })) + more(p) +
         '<h4>Things to do</h4><ul class="irvm-todo">' + p.todo.map(function (t) { return '<li><button type="button" data-todo="' + esc(t) + '" aria-pressed="false">' + esc(t) + '</button></li>'; }).join('') + '</ul>' +
         credits(p.photos.map(function (f) { return [f.caption || f.alt, f]; }), 'Photo credits') + '</div>');
       startCarousel(view.querySelector('.irvm-car'));
@@ -656,6 +658,7 @@
       map.addSource('dumps', { type: 'geojson', data: { type: 'FeatureCollection', features: okDumps.map(function (d, i) { return { type: 'Feature', properties: { i: i }, geometry: { type: 'Point', coordinates: d.lngLat } }; }) } });
       map.addLayer({ id: 'dumps', type: 'circle', source: 'dumps', paint: { 'circle-color': '#fff', 'circle-stroke-color': '#0b6fc2', 'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 2.4, 9, 5, 12, 7], 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 6, 2, 9, 4], 'circle-translate': [0, 9] } });
       root.vanMap.dumps = function (on) { map.setLayoutProperty('dumps', 'visibility', on ? 'visible' : 'none'); };
+      if (root.dumpsOff) root.vanMap.dumps(false); // switched off before the map loaded
       root.vanMap.camp = function (id, i) {
         stop(); if (current) home(false); trip++;
         if (calm.matches) map.jumpTo({ center: find(id).camps[i].lngLat, zoom: 10 }); else map.flyTo({ center: find(id).camps[i].lngLat, zoom: 10, pitch: 45, offset: [0, -.32 * stage.clientHeight], duration: 1600, essential: true });

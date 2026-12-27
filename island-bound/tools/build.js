@@ -3,7 +3,7 @@
  * Moving to a new web address? Change BASE, run it, then resubmit sitemap.xml in Google Search Console. */
 'use strict';
 const BASE = 'https://mattpalmeris.github.io/island-rv-website/island-bound/', CHECKED = '27 December 2026', DATE = '2026-12-27';
-const V = '5'; // raise this when css, js or logos change, so browsers fetch the new ones
+const V = '6'; // raise this when css, js or logos change, so browsers fetch the new ones
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 global.window = {}; global.localStorage = { getItem: () => null, setItem: () => {} };
 ['places', 'campsites', 'ideas', 'rv', 'partners', 'routes', 'legs'].forEach(f => require(path.join(ROOT, 'js', f + '.js')));
@@ -30,9 +30,13 @@ const KNOW = {
   'sooke': 'Highway 14 gets narrow and winding past Sooke. Fuel up in town, because there’s little between here and Port Renfrew.',
   'port-renfrew': 'Botanical Beach is only worth it at low tide, so plan your day around the tide table. Cell service is poor, and it’s smart to arrive with fuel.',
   'telegraph-cove': 'The orca season runs roughly from early summer to early fall. The village is tiny, so buy groceries in Port McNeill or Campbell River.',
+  'nanaimo': 'Ferries from the mainland land at Departure Bay and Duke Point, both in town, so this is a natural first or last night. The Nanaimo Lakes sites are behind a gate that’s open 8 am to 8 pm, so don’t arrive late.',
+  'gulf-islands': 'You need a ferry for every island. For Salt Spring, use Crofton if you’re coming from the north, or Swartz Bay if you’re coming from Victoria. Our drive times use Crofton and leave out the wait. There are few campsites, so book before you get on the boat.',
+  'bamfield': 'The road from Port Alberni got a chip-seal surface in 2023, but it’s still an active industrial road with a 60 km/h limit. Drive with your lights on, give trucks room, and fill up in Port Alberni first.',
+  'gold-river': 'The road is paved as far as Gold River. Past the village, the routes to Tahsis and the inlet campgrounds are mostly gravel, so check your rental agreement and fill up before you go.',
   'port-hardy': 'San Josef Bay and Cape Scott are out past the end of the pavement, on active logging roads. Check your rental agreement first: many don’t allow gravel roads.'
 };
-const HEAD = { 'strathcona': 'Strathcona Park', 'comox-valley': 'the Comox Valley' };
+const HEAD = { 'strathcona': 'Strathcona Park', 'comox-valley': 'the Comox Valley', 'gulf-islands': 'the Gulf Islands' };
 const called = p => HEAD[p.id] || p.name;
 
 const nav = `<header class="top">

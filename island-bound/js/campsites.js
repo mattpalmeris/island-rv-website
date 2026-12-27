@@ -23,8 +23,8 @@
     parks: [
       ['Bamberton Park', 'victoria', -123.52678, 48.60592, 53, 'car', 'bamberton-park'],
       ['Goldstream Park', 'victoria', -123.55508, 48.47185, 150, 'car', 'goldstream-park'],
-      ['Ruckle Park', 'victoria', -123.38522, 48.78465, 8, 'car', 'ruckle-park', 'On Salt Spring Island, so you need a ferry.'],
-      ['Montague Harbour Marine Park', 'victoria', -123.40434, 48.9001, 16, 'car', 'montague-harbour-marine-park', 'On Galiano Island, so you need a ferry.'],
+      ['Ruckle Park', 'gulf-islands', -123.38522, 48.78465, 8, 'car', 'ruckle-park', 'On Salt Spring Island, so you need a ferry.'],
+      ['Montague Harbour Marine Park', 'gulf-islands', -123.40434, 48.9001, 16, 'car', 'montague-harbour-marine-park', 'On Galiano Island, so you need a ferry.'],
       ['French Beach Park', 'sooke', -123.94263, 48.39273, 69, 'car', 'french-beach-park'],
       ['Juan de Fuca Park', 'sooke', -124.25393, 48.48058, 99, 'car', 'juan-de-fuca-park', 'Vehicle camping is only in part of this long park. Check which campground you’re booking.'],
       ['Stoltz Pool', 'lake-cowichan', -123.91743, 48.78025, 39, 'car', 'cowichan-river-park'],
@@ -45,10 +45,10 @@
       ['Smelt Bay Park', 'campbell-river', -124.99333, 50.03157, 24, 'car', 'smelt-bay-park', 'On Cortes Island, so you need two ferries.'],
       ['Buttle Lake, Strathcona Provincial Park', 'strathcona', -125.62766, 49.83277, 85, 'car', 'strathcona-park'],
       ['Ralph River, Strathcona Provincial Park', 'strathcona', null, null, 75, 'car', 'strathcona-park', 'About 35 km south of Buttle Lake campground.'],
-      ['Saysutshun (Newcastle Island)', 'parksville', -123.93483, 49.19021, 18, 'ferry', 'saysutshun-newcastle-island-marine-park', 'A 10 minute foot ferry from downtown Nanaimo. Showers and flush toilets.'],
-      ['Pirates Cove Marine Park', 'parksville', -123.72594, 49.0959, 6, 'boat', 'pirates-cove-marine-park', 'Tent pads above the south beach, off Nanaimo.'],
-      ['Wallace Island Marine Park', 'victoria', -123.55158, 48.94247, 20, 'boat', 'wallace-island-marine-park', 'Three camping areas between Salt Spring and Galiano.'],
-      ['Dionisio Point Park', 'victoria', -123.57406, 49.00737, 30, 'boat', 'dionisio-point-park', 'At the north end of Galiano Island.'],
+      ['Saysutshun (Newcastle Island)', 'nanaimo', -123.93483, 49.19021, 18, 'ferry', 'saysutshun-newcastle-island-marine-park', 'A 10 minute foot ferry from downtown Nanaimo. Showers and flush toilets.'],
+      ['Pirates Cove Marine Park', 'nanaimo', -123.72594, 49.0959, 6, 'boat', 'pirates-cove-marine-park', 'Tent pads above the south beach, off Nanaimo.'],
+      ['Wallace Island Marine Park', 'gulf-islands', -123.55158, 48.94247, 20, 'boat', 'wallace-island-marine-park', 'Three camping areas between Salt Spring and Galiano.'],
+      ['Dionisio Point Park', 'gulf-islands', -123.57406, 49.00737, 30, 'boat', 'dionisio-point-park', 'At the north end of Galiano Island.'],
       ['Discovery Island Marine Park', 'victoria', -123.23674, 48.42404, null, 'boat', 'discovery-island-marine-park', 'Open field camping, off Oak Bay.'],
       ['Juan de Fuca Marine Trail', 'port-renfrew', null, null, null, 'hike', 'juan-de-fuca-park', 'Beach and forest campgrounds along the trail, including Mystic, Bear, Chin and Sombrio beaches. You need a permit.'],
       ['Carmanah Walbran Park', 'lake-cowichan', -124.63118, 48.65354, null, 'hike', 'carmanah-walbran-park', 'Giant spruce, a long way down logging roads. You need a permit.'],
@@ -61,8 +61,8 @@
       ['Bedwell Lake, Strathcona Park', 'strathcona', -125.59472, 49.49278, null, 'hike', 'strathcona-park', 'Bedwell and Baby Bedwell lakes. You need a permit.'],
       ['Elk River Trail, Strathcona Park', 'strathcona', null, null, null, 'hike', 'strathcona-park', 'Backcountry camps along the trail. You need a permit.'],
       ['Buttle Lake boat-in camps, Strathcona Park', 'strathcona', null, null, 18, 'boat', 'strathcona-park', 'Four camps with tent pads: Titus, Wolf River, Phillips Creek and Rainbow Island. You need a permit.'],
-      ['Bligh Island Marine Park', 'strathcona', -126.55263, 49.6332, null, 'boat', 'bligh-island-marine-park', 'Camping at Charlie’s Beach in Nootka Sound.'],
-      ['Nuchatlitz Park', 'strathcona', -126.95785, 49.81019, null, 'boat', 'nuchatlitz-park', 'Small island camps off Nootka Island.'],
+      ['Bligh Island Marine Park', 'gold-river', -126.55263, 49.6332, null, 'boat', 'bligh-island-marine-park', 'Camping at Charlie’s Beach in Nootka Sound.'],
+      ['Nuchatlitz Park', 'gold-river', -126.95785, 49.81019, null, 'boat', 'nuchatlitz-park', 'Small island camps off Nootka Island.'],
       ['Rugged Point Marine Park', 'telegraph-cove', -127.24219, 49.96283, 4, 'boat', 'rugged-point-marine-park', 'Four tent pads and a cooking shelter near Kyuquot.'],
       ['Broughton Archipelago Park', 'telegraph-cove', -126.7017, 50.6854, null, 'boat', 'broughton-archipelago-park', 'Kayak camps on small islands, most with room for one or two tents. Bring all your water.'],
       ['Eric Lake, Cape Scott Park', 'port-hardy', -128.26861, 50.70167, 11, 'hike', 'cape-scott-park', 'Tent pads on the Cape Scott trail. There’s a fee from May to September.'],
@@ -71,16 +71,16 @@
     ],
     national: [
       ['SMONEĆTEN Campground', 'victoria', -123.42545, 48.67316, 49, 'car', 'gulf/activ/camping/campinglavantpays-frontcountrycamping', 'Near the Swartz Bay ferry. Open mid-May to September.'],
-      ['Prior Centennial Campground', 'victoria', -123.27293, 48.76692, 17, 'car', 'gulf/activ/camping/campinglavantpays-frontcountrycamping', 'On Pender Island, so you need a ferry. Open mid-May to September.'],
+      ['Prior Centennial Campground', 'gulf-islands', -123.27293, 48.76692, 17, 'car', 'gulf/activ/camping/campinglavantpays-frontcountrycamping', 'On Pender Island, so you need a ferry. Open mid-May to September.'],
       ['Sidney Spit', 'victoria', -123.3299, 48.63547, 29, 'ferry', 'gulf/activ/camping/campinglavantpays-frontcountrycamping', 'A summer foot ferry runs from Sidney. Book ahead, and bring water.'],
-      ['Shingle Bay', 'victoria', -123.31095, 48.78411, null, 'walk', 'gulf/activ/camping/campinglarrierepays-backcountrycamping', 'On Pender Island, down a steep path from the parking area.'],
-      ['Narvaez Bay', 'victoria', -123.09874, 48.7742, 7, 'hike', 'gulf/activ/camping/campinglarrierepays-backcountrycamping', 'On Saturna Island, 1.7 km from the trailhead.'],
+      ['Shingle Bay', 'gulf-islands', -123.31095, 48.78411, null, 'walk', 'gulf/activ/camping/campinglarrierepays-backcountrycamping', 'On Pender Island, down a steep path from the parking area.'],
+      ['Narvaez Bay', 'gulf-islands', -123.09874, 48.7742, 7, 'hike', 'gulf/activ/camping/campinglarrierepays-backcountrycamping', 'On Saturna Island, 1.7 km from the trailhead.'],
       ['D’Arcy Island', 'victoria', -123.27366, 48.56748, 7, 'boat', 'gulf/activ/camping/campinglarrierepays-backcountrycamping', 'Off Sidney.'],
       ['Isle-de-Lis (Rum Island)', 'victoria', -123.28047, 48.66278, 3, 'boat', 'gulf/activ/camping/campinglarrierepays-backcountrycamping', 'Off Sidney.'],
-      ['Shell Beach, Portland Island', 'victoria', -123.38424, 48.72186, 6, 'boat', 'gulf/activ/camping/campinglarrierepays-backcountrycamping', 'Off Swartz Bay.'],
-      ['Princess Bay, Portland Island', 'victoria', -123.36962, 48.72092, 12, 'boat', 'gulf/activ/camping/campinglarrierepays-backcountrycamping', 'Off Swartz Bay.'],
-      ['Arbutus Point, Portland Island', 'victoria', -123.36719, 48.73452, 6, 'boat', 'gulf/activ/camping/campinglarrierepays-backcountrycamping', 'Off Swartz Bay.'],
-      ['James Bay, Prevost Island', 'victoria', -123.39718, 48.83968, 10, 'boat', 'gulf/activ/camping/campinglarrierepays-backcountrycamping', 'Off Salt Spring Island.'],
+      ['Shell Beach, Portland Island', 'gulf-islands', -123.38424, 48.72186, 6, 'boat', 'gulf/activ/camping/campinglarrierepays-backcountrycamping', 'Off Swartz Bay.'],
+      ['Princess Bay, Portland Island', 'gulf-islands', -123.36962, 48.72092, 12, 'boat', 'gulf/activ/camping/campinglarrierepays-backcountrycamping', 'Off Swartz Bay.'],
+      ['Arbutus Point, Portland Island', 'gulf-islands', -123.36719, 48.73452, 6, 'boat', 'gulf/activ/camping/campinglarrierepays-backcountrycamping', 'Off Swartz Bay.'],
+      ['James Bay, Prevost Island', 'gulf-islands', -123.39718, 48.83968, 10, 'boat', 'gulf/activ/camping/campinglarrierepays-backcountrycamping', 'Off Salt Spring Island.'],
       ['Broken Group Islands', 'ucluelet', null, null, null, 'boat', 'pacificrim/activ/camping', 'Camping on seven islands in Barkley Sound.'],
       ['West Coast Trail', 'port-renfrew', null, null, null, 'hike', 'pacificrim/activ/camping', 'A multi-day trail for experienced hikers, with campsites along the way. Check permits well ahead.']
     ],
@@ -89,10 +89,10 @@
       ['Little Shaw', 'lake-cowichan', -124.42322, 48.92113, 7, 'walk', 'southisland/littleshaw', 'On Cowichan Lake.'],
       ['Kissinger Lake', 'lake-cowichan', -124.48131, 48.92097, 28, 'car', 'southisland/kissingerlake', 'Past the west end of Cowichan Lake.'],
       ['Caycuse', 'lake-cowichan', -124.30714, 48.87206, 30, 'car', 'southisland/caycuse', 'On the south shore of Cowichan Lake. The longest sites take 34 ft, but many only fit a van.'],
-      ['Old Mill', 'parksville', -124.16062, 49.09031, 37, 'car', 'centralisland/oldmill', 'At Nanaimo Lakes, 35 km southwest of Nanaimo. The main gate is open 8 am to 8 pm.'],
-      ['Windy Point', 'parksville', -124.17724, 49.09578, 32, 'car', 'centralisland/windypoint', 'At Nanaimo Lakes, 35 km southwest of Nanaimo. The main gate is open 8 am to 8 pm.'],
-      ['Riverside', 'parksville', -124.18036, 49.09657, 4, 'car', 'centralisland/riverside', 'At Nanaimo Lakes, 35 km southwest of Nanaimo. The main gate is open 8 am to 8 pm.'],
-      ['Deadwood', 'parksville', -124.13609, 49.09437, 20, 'car', 'centralisland/deadwood', 'At Nanaimo Lakes, 35 km southwest of Nanaimo. The main gate is open 8 am to 8 pm.'],
+      ['Old Mill', 'nanaimo', -124.16062, 49.09031, 37, 'car', 'centralisland/oldmill', 'At Nanaimo Lakes, 35 km southwest of Nanaimo. The main gate is open 8 am to 8 pm.'],
+      ['Windy Point', 'nanaimo', -124.17724, 49.09578, 32, 'car', 'centralisland/windypoint', 'At Nanaimo Lakes, 35 km southwest of Nanaimo. The main gate is open 8 am to 8 pm.'],
+      ['Riverside', 'nanaimo', -124.18036, 49.09657, 4, 'car', 'centralisland/riverside', 'At Nanaimo Lakes, 35 km southwest of Nanaimo. The main gate is open 8 am to 8 pm.'],
+      ['Deadwood', 'nanaimo', -124.13609, 49.09437, 20, 'car', 'centralisland/deadwood', 'At Nanaimo Lakes, 35 km southwest of Nanaimo. The main gate is open 8 am to 8 pm.'],
       ['Macktush', 'sproat-lake', -124.83042, 49.10429, 61, 'car', 'centralisland/macktush', 'On the Alberni Inlet, a 30 km drive from Port Alberni.'],
       ['ʕaʔuk ʔaama k̓anis / Loon Lake', 'sproat-lake', -124.70207, 49.25251, 27, 'car', 'centralisland/loonlake', 'Near Port Alberni.'],
       ['Gooseneck Lake', 'campbell-river', -125.52658, 49.94688, null, 'car', 'northisland/goosenecklake', 'About 40 km west of Campbell River.'],
@@ -101,7 +101,7 @@
     ],
     rec: [
       ['Bald Mountain', 'lake-cowichan', -124.17228, 48.83522, 4, 'boat', '0208', 'On Cowichan Lake.'],
-      ['Musgrave Point', 'victoria', -123.54275, 48.74377, 1, 'boat', '107043', 'On Salt Spring Island, with room for 3 or 4 tents. Free.'],
+      ['Musgrave Point', 'gulf-islands', -123.54275, 48.74377, 1, 'boat', '107043', 'On Salt Spring Island, with room for 3 or 4 tents. Free.'],
       ['Blackies Beach', 'sproat-lake', -125.07078, 49.18358, 6, 'boat', '3295', 'On Nahmint Lake. There’s also a steep trail down from the road.'],
       ['McNair Lake', 'campbell-river', -125.57558, 50.22813, 2, 'walk', '0303', 'An easy 500 m walk from the parking lot, near Roberts Lake.'],
       ['Sitka Spruce Beach', 'campbell-river', -125.64897, 50.27936, null, 'walk', '0178', 'Mostly a day-use beach, with room for a few tents.'],
@@ -121,7 +121,7 @@
       ['Arden Creek', 'sproat-lake', -124.81344, 49.1416, 6, 'car', '0214'],
       ['Father and Son Lake', 'sproat-lake', -124.6307, 49.11347, 3, 'walk', '0467', 'A short, steep climb of 15 to 20 minutes.'],
       ['Labour Day Lake', 'sproat-lake', -124.45279, 49.12169, 3, 'walk', '0468', '', 1],
-      ['Flora Lake', 'sproat-lake', -124.71992, 48.86212, 5, 'car', '3130'],
+      ['Flora Lake', 'bamfield', -124.71992, 48.86212, 5, 'car', '3130'],
       ['Nahmint Lake', 'sproat-lake', -125.06137, 49.18968, 12, 'car', '3068'],
       ['Lowry Lake', 'sproat-lake', -125.13211, 49.38775, 6, '4x4', '3129'],
       ['Scout Beach', 'sproat-lake', -125.12526, 49.36481, 12, 'car', '5750'],
@@ -184,15 +184,24 @@
       ['Georgie Lake', 'port-hardy', -127.61397, 50.74467, 6, 'car', '0150'],
       ['Nahwitti Lake', 'port-hardy', -127.86596, 50.70493, 8, 'car', '0125', '', 1],
       ['Gooding Cove', 'port-hardy', -127.95212, 50.39803, 2, '4x4', '3088'],
-      ['Muchalat Lake', 'strathcona', -126.16278, 49.8736, 40, 'rv', '0258', 'Near Gold River.'],
-      ['Cougar Creek', 'strathcona', -126.45741, 49.72167, 65, 'car', '0471', 'On Nootka Sound, past Gold River.'],
-      ['Leiner River', 'strathcona', -126.62584, 49.91565, 8, 'car', '0276', 'Near Tahsis.']
+      ['Muchalat Lake', 'gold-river', -126.16278, 49.8736, 40, 'rv', '0258', 'Near Gold River.'],
+      ['Cougar Creek', 'gold-river', -126.45741, 49.72167, 65, 'car', '0471', 'On Nootka Sound, past Gold River.'],
+      ['Leiner River', 'gold-river', -126.62584, 49.91565, 8, 'car', '0276', 'Near Tahsis.']
     ],
     other: [
       ['Jordan River Regional Park', 'sooke', -124.05498, 48.42223, 23, 'car', 'https://www.crd.ca/parks-recreation/find-park-or-trail/jordan-river-regional-park', 'On the ocean beside Highway 14. Open all year, no bookings, cash only.'],
       ['Spring Salmon Place, Sooke Potholes', 'sooke', null, null, 67, 'car', 'https://tsoukenation.com/sooke-potholes-regional-park-spring-salmon-place-campground/', 'By the Sooke River, run by the T’Sou-ke Nation. Open May to September, no bookings, cash only.'],
       ['Surf Junction Campground', 'ucluelet', -125.5875, 48.9872, 75, 'car', 'https://www.surfjunction.com', 'In the forest between Ucluelet and Long Beach. Open spring to fall.'],
-      ['Pachena Bay Campground', 'sproat-lake', null, null, null, 'car', 'https://www.pachenabaycampground.ca', 'On the beach near Bamfield, beside the start of the West Coast Trail.'],
+      ['Pachena Bay Campground', 'bamfield', -125.12071, 48.79592, null, 'car', 'https://www.pachenabaycampground.ca', 'On the beach near Bamfield, beside the start of the West Coast Trail.'],
+      ['Living Forest Oceanside Campground and RV Park', 'nanaimo', -123.91338, 49.13032, 300, 'car', ''],
+      ['Westwood Lake Campgrounds', 'nanaimo', -123.99654, 49.16433, null, 'car', ''],
+      ['Brannen Lake RV Park and Campsite', 'nanaimo', -124.06478, 49.20379, null, 'car', ''],
+      ['Mountainaire Campground and RV Park', 'nanaimo', -123.92196, 49.06649, null, 'car', ''],
+      ['Rondalyn Resort', 'nanaimo', -123.90266, 49.0399, null, 'car', ''],
+      ['Cedar Beach Resort', 'gulf-islands', -123.53638, 48.89703, null, 'car', ''],
+      ['Descanso Bay Regional Park', 'gulf-islands', -123.8561, 49.1819, 32, 'car', ''],
+      ['Eileen Scott Centennial Park', 'bamfield', -125.13076, 48.82796, 14, 'car', ''],
+      ['Gold River Municipal Campground', 'gold-river', null, null, 20, 'car', ''],
       ['Nitinaht Campground', 'lake-cowichan', -124.67859, 48.80509, null, 'car', 'https://nitinahtcampground.com', 'Run by the Ditidaht First Nation on Nitinat Lake.'],
       ['Upper Campbell Reservoir', 'strathcona', -125.58078, 49.96459, null, 'car', 'https://www.bchydro.com/community/recreation_areas/vancouver-island/upper-campbell-reservoir.html', 'A BC Hydro recreation area.']
     ]
@@ -213,7 +222,7 @@
     'Green Point Campground': '20 walk-in tent sites', 'Heather': '13 walk-in beach sites', 'Arden Creek': '2 walk-in tent pads', 'Jordan River Regional Park': '7 walk-in tent sites',
     'SMONEĆTEN Campground': 'Walk-in sites near the entrance', 'Lizard Lake Recreation Site': 'Some walk-in tent sites', 'Bella Pacifica Campground': 'Some tent-only sites',
     'Ucluelet Campground': 'Some tent-only sites', 'Surf Grove Campground': 'Some tent-only sites', 'Seal Bay RV Park': 'Tent sites, May to October', 'Spring Salmon Place, Sooke Potholes': 'Tent pads for cyclists',
-    'Surf Junction Campground': 'Some tent-only sites'
+    'Surf Junction Campground': 'Some tent-only sites', 'Living Forest Oceanside Campground and RV Park': 'Some tent-only sites', 'Westwood Lake Campgrounds': 'Tent sites', 'Mountainaire Campground and RV Park': 'Tent sites', 'Rondalyn Resort': 'Tent sites'
   };
   var PARKS = /Park\b|Stoltz Pool/, NOT_PARKS = /RV Park|Regional|Lakeview|Resort/;
 
@@ -227,7 +236,7 @@
   Object.keys(ROWS).forEach(function (kind) {
     ROWS[kind].forEach(function (r) {
       var p = window.PLACES.filter(function (x) { return x.id === r[1]; })[0], c = p.camps.filter(function (x) { return x.name === r[0]; })[0];
-      if (c) { c.lngLat = [r[2], r[3]]; c.sites = r[4]; c.kind = kind; return; }
+      if (c) { c.lngLat = r[2] ? [r[2], r[3]] : null; c.sites = r[4]; c.kind = kind; return; }
       var road = ACCESS[r[5]] || (kind === 'rec' ? 'Road access is listed for 2-wheel drive. Ask whether it suits your RV.' : 'Check the longest RV or trailer it takes.');
       p.camps.push({
         name: r[0], more: true, kind: kind, lngLat: r[2] ? [r[2], r[3]] : null, sites: r[4], access: r[5], closed: !!r[8], url: KINDS[kind].page(r[6]),
@@ -235,5 +244,8 @@
       });
     });
   });
+  // Where the hand-picked campgrounds are: BC's address geocoder and OpenStreetMap, December 2026
+  var PINS = {"Bella Pacifica Campground": [-125.90362, 49.13433], "Crystal Cove Beach Resort": [-125.90011, 49.12721], "Green Point Campground": [-125.72318, 49.0571], "Surf Grove Campground": [-125.86884, 49.10352], "Tsawaak RV Resort": [-125.89657, 49.12883], "Island West Resort": [-125.55164, 48.9458], "Ucluelet Campground": [-125.55746, 48.94646], "Paradise RV Park": [-124.32269, 49.32385], "Park Sands Beach Resort": [-124.31214, 49.32121], "Riverbend Resort": [-124.28133, 49.31287], "Pathfinder Camp Resorts": [-124.28603, 49.31313], "China Creek Campground and Marina": [-124.79486, 49.15306], "Seal Bay RV Park": [-124.96192, 49.75048], "Thunderbird RV Park": [-125.25096, 50.04421], "Brown’s Bay Resort": [-125.3829, 50.16153], "Lakeview Park Campground": [-124.09674, 48.82415], "Van Isle Cowichan RV Park": [-123.70099, 48.76922], "Salish Seaside RV Resort (RV Haven)": [-123.39539, 48.42601], "Weir’s Beach RV Resort": [-123.54585, 48.35194], "Sunny Shores": [-123.66483, 48.39033], "Cluxewe Resort": [-127.16856, 50.60872], "Port Hardy RV Resort": [-127.47846, 50.69824], "Island View Beach Regional Park": [-123.3681, 48.57466]};
+  window.PLACES.forEach(function (p) { p.camps.forEach(function (c) { if (!c.lngLat && PINS[c.name]) c.lngLat = PINS[c.name]; }); });
   window.PLACES.forEach(function (p) { p.camps.forEach(function (c) { c.tents = TENTS[c.name] || ''; c.tentOnly = /^(walk|hike|boat|ferry)$/.test(c.access); }); });
 })();

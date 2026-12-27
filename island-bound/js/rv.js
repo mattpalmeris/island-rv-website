@@ -30,7 +30,7 @@
     { name: 'Tofino Co-op gas station', area: 'tofino', cost: 'About $5', where: 'In Tofino', find: 'Tofino Co-op gas station' },
     { name: 'Green Point Campground', area: 'tofino', cost: 'Cost not known', where: 'In the national park campground, so ask if non-guests can use it', find: 'Green Point Campground Pacific Rim' },
     { name: 'Triangle RV Centre, Sidney', area: 'victoria', cost: 'About $10', where: '10299 McDonald Park Road, near the Swartz Bay ferry', find: 'Triangle RV Centre 10299 McDonald Park Road Sidney BC' },
-    { name: 'Gold River', area: 'strathcona', cost: 'Cost not known', where: 'By the visitor centre, Highway 28 and Muchalat Drive', find: 'Gold River Visitor Centre Muchalat Drive' },
+    { name: 'Gold River', area: 'gold-river', cost: 'Cost not known', where: 'By the visitor centre, Highway 28 and Muchalat Drive', find: 'Gold River Visitor Centre Muchalat Drive' },
     { name: 'Sayward', area: 'telegraph-cove', cost: 'Cost not known', where: 'Village campground, by the municipal office', find: 'Sayward village campground' },
     { name: 'Port Hardy, Storey’s Beach', area: 'port-hardy', cost: 'Cost not known', where: 'At Storey’s Beach', find: 'Storeys Beach Port Hardy sani dump' }
   ];
