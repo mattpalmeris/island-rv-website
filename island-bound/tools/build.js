@@ -3,6 +3,7 @@
  * Moving to a new web address? Change BASE, run it, then resubmit sitemap.xml in Google Search Console. */
 'use strict';
 const BASE = 'https://mattpalmeris.github.io/island-rv-website/island-bound/', CHECKED = '27 December 2026', DATE = '2026-12-27';
+const V = '4'; // raise this when css, js or logos change, so browsers fetch the new ones
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 global.window = {}; global.localStorage = { getItem: () => null, setItem: () => {} };
 ['places', 'campsites', 'ideas', 'rv', 'partners', 'routes', 'legs'].forEach(f => require(path.join(ROOT, 'js', f + '.js')));
@@ -35,10 +36,10 @@ const HEAD = { 'strathcona': 'Strathcona Park', 'comox-valley': 'the Comox Valle
 const called = p => HEAD[p.id] || p.name;
 
 const nav = `<header class="top">
-  <a class="brand" href="../index.html"><img src="../logo/wide.svg" alt="Island Bound" width="262" height="78"></a>
+  <a class="brand" href="../index.html"><img src="../logo/wide.svg?v=${V}" alt="Island Bound" width="262" height="78"></a>
   <nav aria-label="Main"><a class="wide" href="../index.html#map">Map</a><a class="wide" href="../index.html#camps">Campgrounds</a><a class="wide" href="index.html">Guides</a><a class="wide" href="../index.html#rent">Need an RV?</a><a class="cart" href="../index.html#plan">My trip</a></nav>
 </header>`;
-const foot = `<footer><div class="in"><img class="mark" src="../logo/main-white.svg" alt="Island Bound" width="106" height="81"><div><p class="big">Vancouver Island, one stop at a time</p><p>Campground lists checked ${CHECKED}. Always confirm with the campground. Contains information licensed under the <a href="https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc">Open Government Licence – British Columbia</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p></div></div></footer>`;
+const foot = `<footer><div class="in"><img class="mark" src="../logo/main-white.svg?v=${V}" alt="Island Bound" width="106" height="81"><div><p class="big">Vancouver Island, one stop at a time</p><p>Campground lists checked ${CHECKED}. Always confirm with the campground. Contains information licensed under the <a href="https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc">Open Government Licence – British Columbia</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p></div></div></footer>`;
 const promo = spot => `<section class="promo"><span class="tag">Sponsored</span><h2>Need an RV for the trip?</h2><p>${esc(PARTNERS[0].name)} rents campervans, motorhomes and travel trailers from the Nanaimo area, and can deliver a trailer to many campgrounds. ${esc(PARTNERS[0].about)}</p><p class="do-now">${PARTNERS[0].kinds.map(k => `<a class="btn" href="${esc(partnerLink(k.url, spot))}" rel="sponsored noopener" target="_blank">${esc(k.name)}</a>`).join('')}</p></section>`;
 const made = [];
 function write(file, o) {
@@ -55,7 +56,7 @@ function write(file, o) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#b8cdc4">
 <link rel="canonical" href="${url}">
-<link rel="icon" href="../logo/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../logo/icon.svg?v=${V}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../logo/icon-512.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../fonts/cabin.woff2" as="font" type="font/woff2" crossorigin>
@@ -69,7 +70,7 @@ function write(file, o) {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/site.css?v=${V}">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
 <body class="guide">
@@ -228,6 +229,7 @@ h = h.replace(/<!-- guides:start -->[\s\S]*?<!-- guides:end -->/, `<!-- guides:s
     </div>
   </section>
   <!-- guides:end -->`);
+h = h.replace(/((?:src|href)="(?:css|js|logo)\/[^"?]+\.(?:css|js|svg|png))(?:\?v=\w+)?"/g, `$1?v=${V}"`);
 fs.writeFileSync(home, h);
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[BASE].concat(made.map(m => m.url)).map(u => `  <url><loc>${u}</loc><lastmod>${DATE}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${BASE}sitemap.xml\n`);
