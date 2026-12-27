@@ -219,7 +219,7 @@
 
     root.classList.add('irvm');
     root.innerHTML =
-      '<div class="irvm-head"><h1 class="irvm-title">Where will the road take you?</h1>' +
+      '<div class="irvm-head"><h1 class="irvm-title">Vancouver Island, one stop at a time</h1>' +
       '<p class="irvm-lede">Plan your Vancouver Island RV trip. Pick a place, ride along, then choose a campground and add it.</p></div>' +
       '<div class="irvm-frame"><div class="irvm-panel"></div><div class="irvm-stage"><div class="irvm-map"></div><div class="irvm-van is-out"><canvas aria-hidden="true"></canvas><span class="irvm-km"></span></div><p class="irvm-status">Loading the map…</p><p class="irvm-plain" hidden>Simplified map: live terrain and roads can’t load on this page</p></div></div>' +
       '<p class="irvm-sr" aria-live="polite"></p>';
