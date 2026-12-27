@@ -1,6 +1,6 @@
 /* The 3D HiAce.
  *
- * A white-over-red high-roof HiAce modelled in code, so there is no model file to host. Units are metres.
+ * A white-over-green high-roof HiAce modelled in code, so there is no model file to host. Units are metres.
  * +x is the front of the van, +y is up, -z is the van's left (awning side).
  */
 (function () {
@@ -8,7 +8,7 @@
 
   var PAINT = {
     upper: 0xf7f6f2,   // white upper body
-    lower: (window.LOOK || {}).bark || '#a63c1e', // lower body, same as --bark in site.css
+    lower: '#2f4a35', // lower body, same as --bark in site.css
     glass: 0x10171c,
     trim: 0x1b1d1f,
     chrome: 0xe9edf0

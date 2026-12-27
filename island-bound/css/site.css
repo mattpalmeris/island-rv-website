@@ -1,6 +1,6 @@
 @font-face { font-family: Cabin; src: url(../fonts/cabin.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
-/* Colours: arbutus bark, the strait on a clear day, wet stone. One look in light and dark. */
-:root { color-scheme: light; --ink: #1d2b2e; --soft: #4a5c60; --bark: #a63c1e; --bark-dk: #872d13; --sea: #a5d8e6; --deep: #12444f; --rule: #d8e2e3; --go: #ffc94d; --go-dk: #f5b92b; --page: #fff; --wash: #eef5f6; --wash-dk: #d5e6e9; --edge: #9db0b4; --deep-dk: #0c3640; }
+/* Colours: old-growth forest, bark, lichen water and bone. One look in light and dark. The map's copies are at the top of js/map.js. */
+:root { color-scheme: light; --ink: #23261f; --soft: #565647; --bark: #2f4a35; --bark-dk: #223827; --sea: #b8cdc4; --deep: #44392a; --rule: #ddd8c8; --go: #e0ab45; --go-dk: #d09a33; --page: #faf7ef; --wash: #ece8da; --wash-dk: #d9d3bf; --edge: #a39c86; --deep-dk: #332a1e; }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.5 Cabin, "Segoe UI", system-ui, sans-serif; overflow-x: clip; }

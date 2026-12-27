@@ -53,7 +53,7 @@ function write(file, o) {
 <title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.desc)}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#a5d8e6">
+<meta name="theme-color" content="#b8cdc4">
 <link rel="canonical" href="${url}">
 <link rel="icon" href="../logo/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../logo/icon-512.png">
