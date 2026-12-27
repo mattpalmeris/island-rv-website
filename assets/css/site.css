@@ -143,7 +143,7 @@ option { color: var(--ink); background: #fff; font-size: 16px; font-weight: 500;
 .irvm-panel::-webkit-scrollbar { width: 20px; }
 .irvm-panel::-webkit-scrollbar-track { margin: 18px 0; }
 .irvm-panel::-webkit-scrollbar-thumb { background: var(--thumb) content-box; border: solid transparent; border-width: 0 11px 0 4px; }
-.irvm::after { content: ""; grid-area: 2 / 1; z-index: 4; margin: 8px 8px 8px calc(var(--edge) + 8px); border: 2.5px solid #fff; border-radius: 13px; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.irvm::after { content: ""; grid-area: 2 / 1; z-index: 4; margin: 8px 8px 8px calc(var(--edge) + 8px); border: 2.5px solid #fff; border-radius: 12px; box-shadow: 0 0 0 8px var(--teal), inset 0 7px 0 var(--teal), inset 0 -7px 0 var(--teal); /* green on both sides of the line, so scrolling names stay inside it */ opacity: 0; pointer-events: none; transition: opacity .3s; }
 .irvm:has(.irvm-panel > .irvm-view .irvm-list)::after { opacity: 1; }
 .irvm .irvm-view:has(.irvm-list) { color: #fff; background: var(--teal); }
 .irvm .irvm-listhead { padding: 26px 26px 12px; background: var(--teal); border-color: rgb(255 255 255 / .35); }
