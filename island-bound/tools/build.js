@@ -3,7 +3,7 @@
  * Moving to a new web address? Change BASE, run it, then resubmit sitemap.xml in Google Search Console. */
 'use strict';
 const BASE = 'https://mattpalmeris.github.io/island-rv-website/island-bound/', CHECKED = '27 December 2026', DATE = '2026-12-27';
-const V = '4'; // raise this when css, js or logos change, so browsers fetch the new ones
+const V = '5'; // raise this when css, js or logos change, so browsers fetch the new ones
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 global.window = {}; global.localStorage = { getItem: () => null, setItem: () => {} };
 ['places', 'campsites', 'ideas', 'rv', 'partners', 'routes', 'legs'].forEach(f => require(path.join(ROOT, 'js', f + '.js')));
@@ -37,12 +37,15 @@ const called = p => HEAD[p.id] || p.name;
 
 const nav = `<header class="top">
   <a class="brand" href="../index.html"><img src="../logo/wide.svg?v=${V}" alt="Island Bound" width="262" height="78"></a>
-  <nav aria-label="Main"><a class="wide" href="../index.html#map">Map</a><a class="wide" href="../index.html#camps">Campgrounds</a><a class="wide" href="index.html">Guides</a><a class="wide" href="../index.html#rent">Need an RV?</a><a class="cart" href="../index.html#plan">My trip</a></nav>
+  <nav aria-label="Main"><a class="wide" href="../index.html#map">Map</a><a class="wide" href="../index.html#camps">Campgrounds</a><a class="wide" href="index.html">Guides</a><a class="wide" href="../index.html#rent">Need an RV?</a><details class="menu"><summary>Menu</summary><div><a href="../index.html#map">Map</a><a href="../index.html#camps">Campgrounds</a><a href="../index.html#ideas">Trip ideas</a><a href="index.html">Guides</a><a href="../index.html#dumps">Dump stations</a><a href="../index.html#rent">Need an RV?</a></div></details><a class="cart" href="../index.html#plan">My trip</a></nav>
 </header>`;
-const foot = `<footer><div class="in"><img class="mark" src="../logo/main-white.svg?v=${V}" alt="Island Bound" width="106" height="81"><div><p class="big">Vancouver Island, one stop at a time</p><p>Campground lists checked ${CHECKED}. Always confirm with the campground. Contains information licensed under the <a href="https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc">Open Government Licence – British Columbia</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p></div></div></footer>`;
+const foot = `<footer><div class="in"><img class="mark" src="../logo/main-white.svg?v=${V}" alt="Island Bound" width="106" height="81"><div><p class="big">Vancouver Island, one stop at a time</p><p class="flinks"><a href="../index.html#camps">Campgrounds</a><a href="index.html">Guides</a><a href="../index.html#dumps">Dump stations</a><a href="../index.html#rent">Need an RV?</a></p><p>Campground lists checked ${CHECKED}. Always confirm with the campground. Contains information licensed under the <a href="https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc">Open Government Licence – British Columbia</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p></div></div></footer>`;
 const promo = spot => `<section class="promo"><span class="tag">Sponsored</span><h2>Need an RV for the trip?</h2><p>${esc(PARTNERS[0].name)} rents campervans, motorhomes and travel trailers from the Nanaimo area, and can deliver a trailer to many campgrounds. ${esc(PARTNERS[0].about)}</p><p class="do-now">${PARTNERS[0].kinds.map(k => `<a class="btn" href="${esc(partnerLink(k.url, spot))}" rel="sponsored noopener" target="_blank">${esc(k.name)}</a>`).join('')}</p></section>`;
 const made = [];
+// On phones each row becomes a card, so every cell carries its column name
+const cards = html => html.replace(/<table>([\s\S]*?)<\/table>/g, t => { const heads = [...t.matchAll(/<th>(.*?)<\/th>/g)].map(m => m[1]); return t.replace(/<tr>(<td>[\s\S]*?)<\/tr>/g, r => { let i = 0; return r.replace(/<td>/g, () => `<td data-l="${heads[i++]}">`); }); });
 function write(file, o) {
+  o.body = cards(o.body);
   const url = BASE + 'guides/' + (file === 'index.html' ? '' : file), img = BASE + 'share/' + (o.share || 'island-bound') + '.jpg';
   const crumbs = [{ n: 'Island Bound', u: BASE }].concat(file === 'index.html' ? [] : [{ n: 'Guides', u: BASE + 'guides/' }], [{ n: o.crumb, u: url }]);
   const ld = { '@context': 'https://schema.org', '@graph': [{ '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.n, item: c.u })) }].concat(o.ld || []) };
@@ -196,8 +199,8 @@ write('rv-length-limits.html', {
   desc: 'Which Vancouver Island campgrounds take big RVs, which only suit vans, and how to check a site before you book. Includes ferry length tips.',
   body: `<h1>RV length limits on Vancouver Island</h1>
 <p class="lead">Few campgrounds publish one limit for the whole place, because each site is different. Here’s what is published, and how to check the rest.</p>
-<h2>Listed as fine for RVs of any size</h2><p>The province describes these recreation sites as taking all types of units, or as easy for RVs. Confirm if you’re over 30 feet.</p><ul>${fit.filter(r => r.v === 'all').map(rowF).join('')}</ul>
-<h2>Published limits</h2><ul>${fit.filter(r => typeof r.v === 'number').map(r => `<li><a href="${esc(r.c.url)}" rel="noopener">${esc(r.c.name)}</a>, ${esc(r.p.name)}: the longest sites take ${r.v} feet, and many only fit a van</li>`).join('')}</ul>
+<h2>Listed as fine for RVs of any size</h2><p>Described that way by the campground or the province. Confirm if you’re over 30 feet.</p><ul>${fit.filter(r => r.v === 'all').map(rowF).join('')}</ul>
+<h2>Published limits</h2><ul>${fit.filter(r => typeof r.v === 'number').sort((a, b) => b.v - a.v).map(r => `<li><a href="${esc(r.c.url)}" rel="noopener">${esc(r.c.name)}</a>, <a href="${page(r.p.id)}">${esc(r.p.name)}</a>: some sites take up to ${r.v} feet${r.c.name === 'Caycuse' ? ', but many only fit a van' : ''}</li>`).join('')}</ul>
 <h2>Best for vans and small trailers</h2><ul>${fit.filter(r => r.v === 'small').map(rowF).join('')}</ul>
 <h2>Not suitable for motorhomes or trailers</h2><ul>${fit.filter(r => r.v === 'none').map(rowF).join('')}</ul>
 <h2>How to check a site</h2>

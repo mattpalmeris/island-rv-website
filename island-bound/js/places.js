@@ -15,11 +15,11 @@ window.PLACES = [
     lngLat: [-125.9035, 49.15199],
     side: "l",
     camps: [
-      { name: "Bella Pacifica Campground", hookups: "Full hookups", at: "", note: "Confirm sewer access and vehicle length for your specific site.", url: "https://bellapacifica.com/pages/camping/" },
-      { name: "Crystal Cove Beach Resort", hookups: "Full hookups", at: "", note: "Choose a serviced RV campsite rather than a rental cabin.", url: "https://www.crystalcove.ca/tofino-rv-park-camping" },
-      { name: "Green Point Campground", hookups: "Power, other services unconfirmed", at: "", note: "Drive-in sites have 15 or 30 amp power. Water and a sani-dump are listed for the campground. Confirm other connections at the pad.", url: "https://parks.canada.ca/pn-np/bc/pacificrim/activ/camping" },
-      { name: "Surf Grove Campground", hookups: "Full hookups", at: "", note: "Full-service RV sites have 30 amp power.", url: "https://surfgrove.com/tofino-camping/full-service-rv-sites/" },
-      { name: "Tsawaak RV Resort", hookups: "Full hookups", at: "", note: "Full-service sites list 50 amp power.", url: "https://www.tsawaakrvresort.ca/accommodations/" }
+      { name: "Bella Pacifica Campground", hookups: "Full hookups", at: "", note: "On MacKenzie Beach. Ask about sewer and length for the site you want.", url: "https://bellapacifica.com/pages/camping/" },
+      { name: "Crystal Cove Beach Resort", hookups: "Full hookups", at: "", note: "On MacKenzie Beach. RVs only, no tents.", url: "https://www.crystalcove.ca/tofino-rv-park-camping" },
+      { name: "Green Point Campground", hookups: "Power", at: "", note: "The national park campground above Long Beach. Drive-in sites have 15 or 30 amp power.", url: "https://parks.canada.ca/pn-np/bc/pacificrim/activ/camping" },
+      { name: "Surf Grove Campground", hookups: "Full hookups", at: "", note: "At Cox Bay. Full-service RV sites have 30 amp power.", url: "https://surfgrove.com/tofino-camping/full-service-rv-sites/" },
+      { name: "Tsawaak RV Resort", hookups: "Full hookups", at: "", note: "Full-service sites have 50 amp power and take any size of RV.", url: "https://www.tsawaakrvresort.ca/accommodations/" }
     ],
     todo: [
       "Take a surf lesson at Cox Bay or Chesterman Beach",
@@ -47,8 +47,8 @@ window.PLACES = [
     lngLat: [-125.54771, 48.94188],
     side: "b",
     camps: [
-      { name: "Island West Resort", hookups: "Full hookups, Power + water", at: "", note: "Choose full service if you need a sewer connection.", url: "https://islandwestresort.com/camping.cfm" },
-      { name: "Ucluelet Campground", hookups: "Full hookups", at: "", note: "Full-service pads vary in length. Ask about partial options separately.", url: "https://uclueletcampground.com/" }
+      { name: "Island West Resort", hookups: "Full hookups, Power + water", at: "", note: "On the harbour. Choose full service if you need sewer.", url: "https://islandwestresort.com/camping.cfm" },
+      { name: "Ucluelet Campground", hookups: "Full hookups", at: "", note: "Full-hookup sites fit RVs from 19 to 42 ft, depending on the site.", url: "https://uclueletcampground.com/" }
     ],
     todo: [
       "Walk the Lighthouse Loop on the Wild Pacific Trail",
@@ -76,14 +76,14 @@ window.PLACES = [
     lngLat: [-124.26585, 49.32127],
     side: "l",
     camps: [
-      { name: "Paradise RV Park", hookups: "Full hookups", at: "", note: "The park lists 30 and 50 amp connections.", url: "https://www.paradiservpark.ca/" },
-      { name: "Park Sands Beach Resort", hookups: "Full hookups", at: "", note: "Full hookups include a sanitary drain at the site.", url: "https://parksands.com/pages/rv-sites" },
-      { name: "Pathfinder Camp Resorts", hookups: "Full hookups", at: "", note: "Choose 30 or 50 amp full hookups.", url: "https://pathfindercampresorts.com/locations/parksville" },
-      { name: "Rathtrevor Beach Provincial Park", hookups: "No hookups", at: "", note: "The operator lists 226 unserviced campsites.", url: "https://rlcparks.ca/parks/rathtrevor-beach" },
-      { name: "Riverbend Resort", hookups: "Full hookups", at: "", note: "Confirm the amperage you need when reserving.", url: "https://riverbendresort.bc.ca/" },
-      { name: "Little Qualicum Falls Park", hookups: "No hookups", at: "Qualicum Beach", note: "Both Upper and Lower campgrounds are unserviced.", url: "https://rlcparks.ca/parks/little-qualicum-falls" },
-      { name: "Coombs Country Campground", hookups: "Full hookups, Power + water", at: "Coombs", note: "Both RV options offer 30 amp power. Full service adds sewer.", url: "https://www.coombscampground.com/accommodations" },
-      { name: "Englishman River Falls Park", hookups: "No hookups", at: "Errington", note: "Shared drinking water is available at this unserviced campground.", url: "https://rlcparks.ca/parks/englishman-river-falls" }
+      { name: "Paradise RV Park", hookups: "Full hookups", at: "", note: "30 and 50 amp power. Open all year.", url: "https://www.paradiservpark.ca/" },
+      { name: "Park Sands Beach Resort", hookups: "Full hookups", at: "", note: "Across from the beach, with sewer at the site.", url: "https://parksands.com/pages/rv-sites" },
+      { name: "Pathfinder Camp Resorts", hookups: "Full hookups", at: "", note: "Full-hookup sites with 30 or 50 amp power.", url: "https://pathfindercampresorts.com/locations/parksville" },
+      { name: "Rathtrevor Beach Provincial Park", hookups: "No hookups", at: "", note: "Right behind the beach, with showers and a dump station.", url: "https://rlcparks.ca/parks/rathtrevor-beach" },
+      { name: "Riverbend Resort", hookups: "Full hookups", at: "", note: "On the Englishman River. Takes motorhomes up to 45 ft.", url: "https://riverbendresort.bc.ca/" },
+      { name: "Little Qualicum Falls Park", hookups: "No hookups", at: "Qualicum Beach", note: "Upper and Lower campgrounds, both near the falls.", url: "https://rlcparks.ca/parks/little-qualicum-falls" },
+      { name: "Coombs Country Campground", hookups: "Full hookups, Power + water", at: "Coombs", note: "30 amp power. Full service adds sewer.", url: "https://www.coombscampground.com/accommodations" },
+      { name: "Englishman River Falls Park", hookups: "No hookups", at: "Errington", note: "Forest sites a short walk from the falls. Shared drinking water.", url: "https://rlcparks.ca/parks/englishman-river-falls" }
     ],
     todo: [
       "Walk out on the sand at Rathtrevor at low tide",
@@ -109,10 +109,10 @@ window.PLACES = [
     lngLat: [-124.92424, 49.2903],
     side: "b",
     camps: [
-      { name: "Sproat Lake Park", hookups: "No hookups", at: "Port Alberni", note: "Both Lower and Upper are unserviced. Showers are at Lower.", url: "https://rlcparks.ca/parks/sproat-lake" },
-      { name: "Stamp River Park", hookups: "No hookups", at: "Port Alberni", note: "A shared tap is near the campground entrance.", url: "https://rlcparks.ca/parks/stamp-river" },
-      { name: "China Creek Campground and Marina", hookups: "Full hookups, Power + water", at: "Port Alberni", note: "Unserviced camping is also listed. Confirm RV access to those sites.", url: "https://campchinacreek.com/camping/" },
-      { name: "Great Central Lake RV Resort and Marina", hookups: "Hookups unconfirmed", at: "Port Alberni", note: "Seasonal RV sites advertised. Confirm short stays and individual utilities before planning a visit.", url: "https://greatcentrallake.ca/" }
+      { name: "Sproat Lake Park", hookups: "No hookups", at: "Port Alberni", note: "Lower campground is by the lake and has the showers. Upper is across the highway.", url: "https://rlcparks.ca/parks/sproat-lake" },
+      { name: "Stamp River Park", hookups: "No hookups", at: "Port Alberni", note: "Quiet sites by the river. The water tap is near the entrance.", url: "https://rlcparks.ca/parks/stamp-river" },
+      { name: "China Creek Campground and Marina", hookups: "Full hookups, Power + water", at: "Port Alberni", note: "On the Alberni Inlet, popular for fishing. Some sites have no hookups.", url: "https://campchinacreek.com/camping/" },
+      { name: "Great Central Lake RV Resort and Marina", hookups: "Ask about hookups", at: "Port Alberni", note: "Mostly seasonal RV sites, so call to ask about short stays.", url: "https://greatcentrallake.ca/" }
     ],
     todo: [
       "Stop at Cathedral Grove on the drive in",
@@ -140,8 +140,8 @@ window.PLACES = [
     lngLat: [-125.09888, 49.8479],
     side: "r",
     camps: [
-      { name: "Seal Bay RV Park", hookups: "Full hookups", at: "", note: "Ask about pull-through access for longer rigs.", url: "https://sealbayrvpark.com/rv-park/" },
-      { name: "Miracle Beach Provincial Park", hookups: "No hookups", at: "Black Creek", note: "Shared washrooms are available. Plan for dry camping.", url: "https://explorebcparks.ca/miracle-beach-provincial-park/" }
+      { name: "Seal Bay RV Park", hookups: "Full hookups", at: "", note: "Ask for a pull-through if you have a longer RV.", url: "https://sealbayrvpark.com/rv-park/" },
+      { name: "Miracle Beach Provincial Park", hookups: "No hookups", at: "Black Creek", note: "A short walk from a sandy family beach. Shared washrooms.", url: "https://explorebcparks.ca/miracle-beach-provincial-park/" }
     ],
     todo: [
       "Look for sand dollars at Miracle Beach",
@@ -168,10 +168,10 @@ window.PLACES = [
     lngLat: [-125.30723, 50.03835],
     side: "r",
     camps: [
-      { name: "Quinsam at Elk Falls Park", hookups: "No hookups", at: "", note: "Water posts and the dump station are shared.", url: "https://explorebcparks.ca/elk-falls-provincial-park/" },
-      { name: "Thunderbird RV Park", hookups: "Full hookups", at: "", note: "Choose 30 or 50 amp service to match your RV.", url: "https://thunderbirdrvpark.com/rv-park-rates/" },
-      { name: "Brown’s Bay Resort", hookups: "Full hookups", at: "", note: "Confirm approach directions and your 30 or 50 amp pad.", url: "https://brownsbayresort.com/rv-park/" },
-      { name: "Morton Lake Provincial Park", hookups: "Hookups unconfirmed", at: "Campbell River area", note: "The approach includes 12 km of gravel on Menzies Main. Confirm road access and RV suitability before booking.", url: "https://explorebcparks.ca/morton-lake-provincial-park/" }
+      { name: "Quinsam at Elk Falls Park", hookups: "No hookups", at: "", note: "On the Quinsam River, close to Elk Falls. Shared water and a dump station.", url: "https://explorebcparks.ca/elk-falls-provincial-park/" },
+      { name: "Thunderbird RV Park", hookups: "Full hookups", at: "", note: "On the spit, with 30 or 50 amp power.", url: "https://thunderbirdrvpark.com/rv-park-rates/" },
+      { name: "Brown’s Bay Resort", hookups: "Full hookups", at: "", note: "On the ocean north of town, with 30 or 50 amp power. Ask for directions for a big RV.", url: "https://brownsbayresort.com/rv-park/" },
+      { name: "Morton Lake Provincial Park", hookups: "No hookups", at: "Campbell River area", note: "A small lake campground at the end of 12 km of gravel logging road.", url: "https://explorebcparks.ca/morton-lake-provincial-park/" }
     ],
     todo: [
       "Cross the Elk Falls suspension bridge",
@@ -198,7 +198,7 @@ window.PLACES = [
     lngLat: [-125.62766, 49.83277],
     side: "b",
     camps: [
-      { name: "Buttle Lake, Strathcona Provincial Park", hookups: "Hookups unconfirmed", at: "Campbell River area", note: "Check Buttle Lake specifically when selecting a site in Strathcona.", url: "https://bcparks.ca/strathcona-park/" }
+      { name: "Buttle Lake, Strathcona Provincial Park", hookups: "No hookups", at: "Campbell River area", note: "Lakeside sites with a sandy beach. Choose Buttle Lake when you book Strathcona.", url: "https://bcparks.ca/strathcona-park/" }
     ],
     todo: [
       "Swim or paddle on Buttle Lake",
@@ -226,10 +226,10 @@ window.PLACES = [
     lngLat: [-124.19672, 48.83492],
     side: "b",
     camps: [
-      { name: "Gordon Bay Park", hookups: "Hookups unconfirmed", at: "Lake Cowichan", note: "Check pad utilities separately from seasonal campground services.", url: "https://bcparks.ca/gordon-bay-park/" },
-      { name: "Lakeview Park Campground", hookups: "Power + water", at: "Lake Cowichan", note: "Sites 2–30 and 35–38 have power and water for an extra fee.", url: "https://lakecowichan.ca/camping.php" },
-      { name: "Stoltz Pool", hookups: "Hookups unconfirmed", at: "Cowichan River", note: "Ask about the drive-in sites at Stoltz Pool.", url: "https://bcparks.ca/cowichan-river-park/" },
-      { name: "Van Isle Cowichan RV Park", hookups: "Full hookups, Power + water", at: "Duncan", note: "Choose a 30 amp full-service pull-through or 15 amp water and power site.", url: "https://vanislecowichanrvpark.com/" }
+      { name: "Gordon Bay Park", hookups: "No hookups", at: "Lake Cowichan", note: "A warm swimming beach on Cowichan Lake. Services are reduced in winter.", url: "https://bcparks.ca/gordon-bay-park/" },
+      { name: "Lakeview Park Campground", hookups: "Power + water", at: "Lake Cowichan", note: "Sites 2 to 30 and 35 to 38 have power and water for an extra fee.", url: "https://lakecowichan.ca/camping.php" },
+      { name: "Stoltz Pool", hookups: "No hookups", at: "Cowichan River", note: "Well-spaced sites by the Cowichan River.", url: "https://bcparks.ca/cowichan-river-park/" },
+      { name: "Van Isle Cowichan RV Park", hookups: "Full hookups, Power + water", at: "Duncan", note: "Full-service sites take up to 40 ft, and pull-throughs up to 45 ft.", url: "https://vanislecowichanrvpark.com/" }
     ],
     todo: [
       "Tube down the Cowichan River in summer",
@@ -257,10 +257,10 @@ window.PLACES = [
     lngLat: [-123.54835, 48.47993],
     side: "l",
     camps: [
-      { name: "Goldstream Park", hookups: "Hookups unconfirmed", at: "Langford", note: "Group shelter services do not establish hookups at individual RV pads.", url: "https://rlcparks.ca/parks/goldstream" },
-      { name: "Island View Beach Regional Park", hookups: "Hookups unconfirmed", at: "Central Saanich", note: "Seasonal beachfront RV sites. A drinking water station is shared. Confirm pad services.", url: "https://www.crd.ca/parks-recreation/find-park-or-trail/island-view-beach-regional-park" },
-      { name: "Salish Seaside RV Resort (RV Haven)", hookups: "Full hookups", at: "", note: "Check electrical service for your assigned pad.", url: "https://victoriarv.squarespace.com/rvresort" },
-      { name: "Weir’s Beach RV Resort", hookups: "Full hookups", at: "Metchosin", note: "Confirm 30 or 50 amp service for your pad.", url: "https://www.weirsbeachrvresort.com/amenities" }
+      { name: "Goldstream Park", hookups: "No hookups", at: "Langford", note: "Big cedars, 25 minutes from downtown Victoria.", url: "https://rlcparks.ca/parks/goldstream" },
+      { name: "Island View Beach Regional Park", hookups: "No hookups", at: "Central Saanich", note: "Seasonal sites beside the beach. Shared drinking water. Book online.", url: "https://www.crd.ca/parks-recreation/find-park-or-trail/island-view-beach-regional-park" },
+      { name: "Salish Seaside RV Resort (RV Haven)", hookups: "Full hookups", at: "", note: "By the water in Esquimalt, close to downtown.", url: "https://victoriarv.squarespace.com/rvresort" },
+      { name: "Weir’s Beach RV Resort", hookups: "Full hookups", at: "Metchosin", note: "On the beach. Ask which sites have 50 amp power.", url: "https://www.weirsbeachrvresort.com/amenities" }
     ],
     todo: [
       "Watch the fall salmon run at Goldstream",
@@ -288,8 +288,8 @@ window.PLACES = [
     lngLat: [-123.94296, 48.39296],
     side: "b",
     camps: [
-      { name: "Sunny Shores", hookups: "Full hookups", at: "", note: "Choose a serviced RV site. Hookups vary by pad.", url: "https://www.sunnyshorescamping.com/" },
-      { name: "French Beach Park", hookups: "Hookups unconfirmed", at: "Shirley", note: "Shared taps and a seasonal dump station do not establish pad hookups.", url: "https://rlcparks.ca/parks/french-beach" }
+      { name: "Sunny Shores", hookups: "Full hookups", at: "", note: "By the water in Sooke. Hookups vary by site, and there’s a second entrance for big RVs.", url: "https://www.sunnyshorescamping.com/" },
+      { name: "French Beach Park", hookups: "No hookups", at: "Shirley", note: "Forest sites a short walk from the beach. Shared taps and a seasonal dump station.", url: "https://rlcparks.ca/parks/french-beach" }
     ],
     todo: [
       "Swim at the Sooke Potholes",
@@ -318,8 +318,8 @@ window.PLACES = [
     side: "l",
     camps: [
       { name: "Pacheedaht Campground", note: "Beachfront camping run by the Pacheedaht First Nation.", url: "https://www.pacheedahtcampground.ca/" },
-      { name: "Fairy Lake Recreation Site", note: "Simple lakeside sites just outside the village.", url: "https://www.sitesandtrailsbc.ca/" },
-      { name: "Lizard Lake Recreation Site", note: "Small swimming lake on the road to Lake Cowichan.", url: "https://www.sitesandtrailsbc.ca/" }
+      { name: "Fairy Lake Recreation Site", note: "Simple lakeside sites just outside the village.", url: "https://www.sitesandtrailsbc.ca/resource/REC0268" },
+      { name: "Lizard Lake Recreation Site", note: "Small swimming lake on the road to Lake Cowichan.", url: "https://www.sitesandtrailsbc.ca/resource/REC0269" }
     ],
     todo: [
       "Explore the tide pools at Botanical Beach",
@@ -347,7 +347,7 @@ window.PLACES = [
     lngLat: [-126.83304, 50.545],
     side: "r",
     camps: [
-      { name: "Cluxewe Resort", hookups: "Full hookups, Power + water, Power only", at: "Port McNeill", note: "Ocean View 126 and 127 are listed as power only. Check your exact site.", url: "https://cluxeweresort.com/rv-sites/" }
+      { name: "Cluxewe Resort", hookups: "Full hookups, Power + water, Power only", at: "Port McNeill", note: "On a pebble beach. Hookups vary, so check your exact site.", url: "https://cluxeweresort.com/rv-sites/" }
     ],
     todo: [
       "Take a whale watching tour in summer",
@@ -375,8 +375,8 @@ window.PLACES = [
     lngLat: [-127.4882, 50.70127],
     side: "r",
     camps: [
-      { name: "Port Hardy RV Resort", hookups: "Full hookups", at: "", note: "Request a full-hookup RV pad and confirm amperage.", url: "https://porthardyrvresort.com/camping/" },
-      { name: "Cluxewe Resort", hookups: "Full hookups, Power + water, Power only", at: "Port McNeill", note: "Ocean View 126 and 127 are listed as power only. Check your exact site.", url: "https://cluxeweresort.com/rv-sites/" }
+      { name: "Port Hardy RV Resort", hookups: "Full hookups", at: "", note: "By the Quatse River. Ask for a full-hookup site.", url: "https://porthardyrvresort.com/camping/" },
+      { name: "Cluxewe Resort", hookups: "Full hookups, Power + water, Power only", at: "Port McNeill", note: "On a pebble beach. Hookups vary, so check your exact site.", url: "https://cluxeweresort.com/rv-sites/" }
     ],
     todo: [
       "Walk to the sea stacks at San Josef Bay",

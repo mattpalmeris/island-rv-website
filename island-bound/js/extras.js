@@ -91,6 +91,9 @@
   function add() { var m = /^#add-([a-z-]+)$/.exec(location.hash); if (!m || !find(m[1])) return; T.add(m[1]); history.replaceState(null, '', location.pathname + location.search + '#plan'); requestAnimationFrame(function () { $('plan').scrollIntoView(); }); }
   window.addEventListener('hashchange', add); add();
 
+  /* ----- Phone menu: close it after a choice or a tap elsewhere ----- */
+  document.addEventListener('click', function (e) { var m = document.querySelector('.menu[open]'); if (m && (!m.contains(e.target) || e.target.closest('a'))) m.open = false; });
+
   /* ----- Keep working with no signal. The live map still needs one. ----- */
   if (top && 'serviceWorker' in navigator && location.protocol === 'https:' && !/claude/.test(location.hostname)) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { /* the site works without it */ }); });
 })();

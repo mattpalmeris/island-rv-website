@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var FIT = {
-    'Caycuse': 34, 'Pine Point': 'all', 'Maple Grove': 'all', 'Lizard Lake Recreation Site': 'all', 'Fairy Lake Recreation Site': 'all',
+    'Caycuse': 34, 'Ucluelet Campground': 42, 'Riverbend Resort': 45, 'Van Isle Cowichan RV Park': 45, 'Tsawaak RV Resort': 'all', 'Pine Point': 'all', 'Maple Grove': 'all', 'Lizard Lake Recreation Site': 'all', 'Fairy Lake Recreation Site': 'all',
     'Gosling Lake': 'small', 'Gosling Lake North': 'small', 'Dogwood Bay': 'small', 'Burnt Beach': 'small', 'Big Bay': 'small', 'Smelt Bay Park': 'small',
     'Arden Creek': 'none', 'Stella Bay': 'none', 'McCreight Lake': 'none', 'Brittany Bay': 'none'
   };
@@ -27,8 +27,8 @@
     { name: 'Port Alberni', area: 'sproat-lake', lngLat: [-124.80612, 49.24019], cost: 'Free', when: 'Open all year', where: '4th Avenue and Napier Street, by Dry Creek Park', url: 'https://www.portalberni.ca/sani-dump-stations', ok: true },
     { name: 'Lake Cowichan', area: 'lake-cowichan', cost: 'By donation', where: 'South Shore Road, by the arena', find: 'Lake Cowichan sani dump South Shore Road' },
     { name: 'Ucluelet Campground', area: 'ucluelet', cost: 'About $5', where: '260 Seaplane Base Road', find: 'Ucluelet Campground 260 Seaplane Base Road' },
-    { name: 'Green Point Campground', area: 'tofino', cost: 'Cost not known', where: 'In the national park campground, so ask if non-guests can use it', find: 'Green Point Campground Pacific Rim' },
     { name: 'Tofino Co-op gas station', area: 'tofino', cost: 'About $5', where: 'In Tofino', find: 'Tofino Co-op gas station' },
+    { name: 'Green Point Campground', area: 'tofino', cost: 'Cost not known', where: 'In the national park campground, so ask if non-guests can use it', find: 'Green Point Campground Pacific Rim' },
     { name: 'Triangle RV Centre, Sidney', area: 'victoria', cost: 'About $10', where: '10299 McDonald Park Road, near the Swartz Bay ferry', find: 'Triangle RV Centre 10299 McDonald Park Road Sidney BC' },
     { name: 'Gold River', area: 'strathcona', cost: 'Cost not known', where: 'By the visitor centre, Highway 28 and Muchalat Drive', find: 'Gold River Visitor Centre Muchalat Drive' },
     { name: 'Sayward', area: 'telegraph-cove', cost: 'Cost not known', where: 'Village campground, by the municipal office', find: 'Sayward village campground' },
