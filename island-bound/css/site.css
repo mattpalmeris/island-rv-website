@@ -380,3 +380,12 @@ footer::before { content: ""; display: block; height: 30px; background: var(--ba
 .insta-box { container-type: inline-size; overflow: hidden; background: #fff; border: 1px solid var(--rule); border-radius: 14px; }
 .insta iframe { display: block; width: 100%; height: calc(158px + 66.7cqw); border: 0; }
 @media (max-width: 860px) { .insta { grid-template-columns: minmax(0, 1fr); } }
+
+/* Live alerts from BC Parks */
+.palert { margin-top: 8px; font-size: 15px; line-height: 1.4; }
+.palert a { font-weight: 600; } .palert > span { color: var(--soft); }
+.palert .now { margin: 0 0 6px; padding: 8px 12px; color: #6e2412; background: #fbe9dc; border-left: 4px solid var(--brick); border-radius: 6px; }
+.palert summary, .irvm-more .palert summary, .find .palert summary { display: list-item; min-height: 0; padding: 4px 0; font-size: 15px; font-weight: 600; list-style: disclosure-closed inside; cursor: pointer; }
+.irvm-more .palert summary::after, .find .palert summary::after { content: none; } .palert details[open] summary { list-style-type: disclosure-open; }
+.find .palert details { margin: 0; padding: 0; background: none; border: 0; }
+.palert ul, .find .palert ul { margin: 4px 0 6px; padding-left: 20px; display: block; list-style: disc; } .palert li, .find .palert li { display: list-item; font-size: 15px; margin: 0; padding: 2px 0; background: none; border: 0; }

@@ -3,7 +3,7 @@
  * Moving to a new web address? Change BASE, run it, then resubmit sitemap.xml in Google Search Console. */
 'use strict';
 const BASE = 'https://mattpalmeris.github.io/island-rv-website/island-bound/', CHECKED = '27 December 2026', DATE = '2026-12-27';
-const V = '13'; // raise this when css, js or logos change, so browsers fetch the new ones
+const V = '14'; // raise this when css, js or logos change, so browsers fetch the new ones
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 global.window = {}; global.localStorage = { getItem: () => null, setItem: () => {} };
 ['places', 'campsites', 'ideas', 'rv', 'partners', 'routes', 'legs'].forEach(f => require(path.join(ROOT, 'js', f + '.js')));
@@ -253,7 +253,7 @@ let esbuild; for (const at of ['esbuild', path.join(ROOT, 'node_modules/esbuild'
 if (!esbuild) throw new Error('Run "npm i esbuild" first, or the live site keeps the old scripts and styles');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), size = {};
 const small = (out, files, loader) => { const code = esbuild.transformSync(files.map(read).join('\n;\n'.slice(loader === 'css' ? 2 : 0)), { loader, minify: true, charset: 'utf8', target: loader === 'css' ? ['chrome111', 'safari16', 'firefox113'] : 'es2020' }).code; fs.writeFileSync(path.join(ROOT, out), code); size[out] = Math.round(code.length / 1024) + ' KB'; };
-small('js/app.min.js', ['places', 'campsites', 'ideas', 'rv', 'partners', 'routes', 'legs', 'strait', 'van', 'map', 'trip', 'extras'].map(f => `js/${f}.js`), 'js');
+small('js/app.min.js', ['places', 'campsites', 'ideas', 'rv', 'alerts', 'partners', 'routes', 'legs', 'strait', 'van', 'map', 'trip', 'extras'].map(f => `js/${f}.js`), 'js');
 small('css/app.min.css', ['css/map.css', 'css/site.css'], 'css');
 small('css/site.min.css', ['css/site.css'], 'css');
 console.log(size);
