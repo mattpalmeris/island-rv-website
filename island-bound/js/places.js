@@ -513,6 +513,8 @@ window.REGIONS = [
   { id: "north", name: "North Island", areas: ["campbell-river", "strathcona", "gold-river", "telegraph-cove", "port-hardy"] }
 ];
 /* The areas as <option>s under their regions. picked is the id to select. */
+/* Two sizes of each photo, for the browser to choose from */
+window.photoSet = function (src) { return src.replace('photos/', 'photos/mid/') + ' 640w, ' + src + ' 1000w'; };
 window.areaOptions = function (picked) {
   return window.REGIONS.map(function (r) {
     return '<optgroup label="' + r.name + '">' + r.areas.map(function (id) {

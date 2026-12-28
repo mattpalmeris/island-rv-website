@@ -12,7 +12,7 @@
   var GLYPHS = 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf';
   var ELEVATION = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/';
   var OFFLINE = null; // { land, lakes } when the live map tiles can't be reached: a simpler map is drawn instead
-  var SEA = '#b8cdc4', LAND = '#93a97f', ROUTE = '#b04e24'; // SEA is the same as --sea in site.css
+  var SEA = '#b8cdc4', LAND = '#93a97f', ROUTE = '#cf6a32'; // SEA is the same as --sea in site.css
   // From strait.js. The line runs down the straits, then the shape closes far out over the Pacific.
   var ACROSS = window.STRAIT ? [STRAIT.concat([[-140, 47], [-140, 40], [-100, 40], [-100, 60], [-140, 60], [-140, 51.6], STRAIT[0]])] : null;
   ACROSS = ACROSS ? { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: ACROSS } } : { type: 'FeatureCollection', features: [] };
@@ -242,6 +242,7 @@
         el.style.setProperty('--dx', (clamp(x, 106, Math.max(106, m.width - 106)) - x).toFixed(1) + 'px');
         el.style.setProperty('--dy', Math.max(0, (el.classList.contains('is-tap') ? 224 : 180) - y).toFixed(1) + 'px');
       }
+      var pic = on && el.querySelector('img:not([src])'); if (pic) pic.src = src(find(id).bubble); // only fetched when someone looks
       el.classList.toggle('is-hot', on);
     }
     function closeBubbles(but) { Object.keys(pins).forEach(function (k) { if (k !== but && pins[k].classList.contains('is-hot')) hot(k, false); }); }
@@ -384,7 +385,7 @@
       var n = p.photos.length; if (!n) return '';
       var arrow = function (dir, label, d) { return '<button type="button" class="irvm-arrow" data-slide="' + dir + '" aria-label="' + label + '"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg></button>'; };
       return '<div class="irvm-car" role="group" aria-roledescription="carousel" aria-label="Photos of ' + esc(p.name) + '"><ul class="irvm-slides" tabindex="0" aria-label="Photos">' + p.photos.map(function (f, i) {
-        return '<li class="irvm-slide' + (i ? '' : ' is-now') + '"><figure><img src="' + esc(src(f.src)) + '" alt="' + esc(f.alt) + '" width="1080" height="720" draggable="false"' + (i > 2 ? ' loading="lazy"' : '') + '>' + (f.caption ? '<figcaption>' + esc(f.caption) + '</figcaption>' : '') + '</figure></li>';
+        return '<li class="irvm-slide' + (i ? '' : ' is-now') + '"><figure><img src="' + esc(src(f.src)) + '" srcset="' + esc(src(f.src.replace('photos/', 'photos/mid/'))) + ' 640w, ' + esc(src(f.src)) + ' 1000w" sizes="(max-width: 860px) 88vw, 380px" alt="' + esc(f.alt) + '" width="1000" height="667" decoding="async" draggable="false"' + (i > 2 ? ' loading="lazy"' : '') + '>' + (f.caption ? '<figcaption>' + esc(f.caption) + '</figcaption>' : '') + '</figure></li>';
       }).join('') + '</ul>' + (n > 1 ? '<div class="irvm-carbar"><div class="irvm-dots">' + p.photos.map(function (f, i) { return '<button type="button" data-slide="' + i + '" aria-label="Photo ' + (i + 1) + ' of ' + n + '"' + (i ? '' : ' aria-current="true"') + '></button>'; }).join('') + '</div>' +
         arrow('prev', 'Previous photo', 'M12 4.500 6.500 10l5.500 5.500') + arrow('next', 'Next photo', 'm8 4.500 5.500 5.500L8 15.500') + '</div>' : '') + '</div>';
     }
@@ -617,7 +618,7 @@
       ['role', 'aria-label', 'tabindex'].forEach(function (n) { hq.removeAttribute(n); }); // it is a label, not a button
       places.forEach(function (p, i) {
         var el = document.createElement('button'); el.type = 'button'; el.className = 'irvm-pin'; el.dataset.go = p.id; el.style.setProperty('--n', i);
-        el.innerHTML = '<span class="irvm-tail"></span><span class="irvm-bub"><img alt="" src="' + esc(src(p.bubble)) + '"><span class="irvm-cap"><b>' + esc(p.name) + '</b><span>' + reach(p) + '</span><span class="irvm-go">Drive here</span></span><span class="irvm-dot"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 6.500 6 20h16zM14 12.500l4 7.500h-8z" fill="#fff" fill-rule="evenodd"/></svg></span></span><span class="irvm-tag is-' + (p.side || 'r') + '">' + esc(p.name) + '</span>';
+        el.innerHTML = '<span class="irvm-tail"></span><span class="irvm-bub"><img alt="" width="400" height="267"><span class="irvm-cap"><b>' + esc(p.name) + '</b><span>' + reach(p) + '</span><span class="irvm-go">Drive here</span></span><span class="irvm-dot"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 6.500 6 20h16zM14 12.500l4 7.500h-8z" fill="#fff" fill-rule="evenodd"/></svg></span></span><span class="irvm-tag is-' + (p.side || 'r') + '">' + esc(p.name) + '</span>';
         el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hot(p.id, true); }); el.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hot(p.id, false); });
         el.addEventListener('pointerdown', function (e) { el.irvTouch = e.pointerType !== 'mouse'; el.classList.toggle('is-tap', el.irvTouch); });
         el.addEventListener('keydown', function () { el.irvTouch = false; el.classList.remove('is-tap'); });
@@ -681,9 +682,9 @@
     }
     function begin() {
       var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = MAPLIBRE + '.css'; document.head.appendChild(css);
-      var libs = Promise.all([window.maplibregl ? 0 : loadScript(MAPLIBRE + '.js'), import(THREE_URL), scout()]);
+      var libs = Promise.all([window.maplibregl ? 0 : loadScript(MAPLIBRE + '.js'), scout()]), three = import(THREE_URL);
       libs.then(function (got) {
-        var maplibregl = window.maplibregl, THREE = got[1];
+        var maplibregl = window.maplibregl;
         if (OFFLINE) $('.irvm-plain').hidden = false; else elevationProtocol(maplibregl);
         map = new maplibregl.Map(Object.assign({
           container: $('.irvm-map'), style: OFFLINE ? plainStyle() : mapStyle(), maxPitch: 70, minZoom: 5, maxZoom: 14.5, maxBounds: [[-133, 46], [-118, 53]],
@@ -709,9 +710,12 @@
           tidySoon();
         });
         map.once('style.load', function () {
-          try { van = window.makeVan(THREE, vanEl.querySelector('canvas'), 200); } catch (e) { console.warn('Van:', e); }
-          root.classList.add('is-ready'); vanEl.classList.remove('is-out'); addPins(maplibregl); addDots(maplibregl); placeVan(); tidy();
-          ready = true; if (waiting) { var w = waiting; waiting = null; go(w[0], w[1], w[2]); }
+          root.classList.add('is-ready'); addPins(maplibregl); addDots(maplibregl); tidy();
+          // The map can be used as soon as it's drawn. The van joins when its own code arrives.
+          three.then(function (THREE) { van = window.makeVan(THREE, vanEl.querySelector('canvas'), 200); }).catch(function (e) { console.warn('Van:', e); }).then(function () {
+            vanEl.classList.remove('is-out'); placeVan();
+            ready = true; if (waiting) { var w = waiting; waiting = null; go(w[0], w[1], w[2]); }
+          });
         });
       }).catch(noMap);
     }

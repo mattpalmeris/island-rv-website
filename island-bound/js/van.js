@@ -130,6 +130,7 @@
     badge.position.set(faceAt(0, 1.08, true) + .02, 1.08, 0); badge.rotation.y = Math.PI / 2;
 
     // Side glass, door seams, handles
+    var stripes = [];
     [-1, 1].forEach(function (s) {
       side(s, .72, function (y) { return at(FRONT, y) - .42; }, 1.24, 1.83, mat.glass);
       side(s, -1.0, .52, 1.27, 1.84, mat.glass);
@@ -139,6 +140,8 @@
       side(s, .76, .95, 1.09, 1.125, mat.chrome, .03);
       side(s, .30, .49, 1.09, 1.125, mat.chrome, .03);
       side(s, -2.55, 1.05, .40, .43, mat.trim, .01);
+      // The logo's stripes, down both sides
+      ['#e6ac45', '#cf6a32', '#a8442a'].forEach(function (c, i) { side(s, -2.52, 1.5, .80 + i * .075, .875 + i * .075, stripes[i] || (stripes[i] = new THREE.MeshStandardMaterial({ color: c, roughness: .4, side: THREE.DoubleSide })), .009); });
       // Mirrors
       var arm = add(new THREE.BoxGeometry(.07, .05, .2), mat.trim); arm.position.set(1.78, 1.32, s * 1.0);
       var mir = add(new THREE.BoxGeometry(.13, .24, .2), mat.chrome); mir.position.set(1.78, 1.40, s * 1.13);
@@ -158,10 +161,11 @@
     // Name on the roof, since the map mostly sees the van from above
     var cv = document.createElement('canvas'); cv.width = 1024; cv.height = 256;
     var cx = cv.getContext('2d'); cx.textAlign = 'center'; cx.textBaseline = 'middle';
-    cx.font = '800 176px Cabin, "Segoe UI", Arial, sans-serif'; 
+    cx.font = '150px Caprasimo, Cooper, Georgia, serif'; 
     var tex;
-    van.paint = function (c) { mat.lower.color.set(c); cx.clearRect(0, 0, 1024, 256); cx.fillStyle = c; cx.fillText('ISLAND BOUND', 512, 136, 980); if (tex) tex.needsUpdate = true; };
+    van.paint = function (c) { mat.lower.color.set(c); cx.clearRect(0, 0, 1024, 256); cx.fillStyle = c; cx.fillText('Island Bound', 512, 92, 980); ['#a8442a', '#cf6a32', '#e6ac45'].forEach(function (s, i) { cx.fillStyle = s; cx.fillRect(30, 182 + i * 23, 964, 23); }); if (tex) tex.needsUpdate = true; };
     van.paint(PAINT.lower);
+    if (document.fonts && document.fonts.load) document.fonts.load('150px Caprasimo').then(function () { van.paint(PAINT.lower); }); // again, once the lettering is in
     tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
     var roof = add(new THREE.PlaneGeometry(2.5, .625), new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: .5, polygonOffset: true, polygonOffsetFactor: -2 }));
     roof.rotation.x = -Math.PI / 2; roof.position.set(-1.1, 2.302, 0);

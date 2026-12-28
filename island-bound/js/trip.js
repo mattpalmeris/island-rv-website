@@ -70,7 +70,7 @@
         '<ol class="route"><li class="end">' + esc(LEGS.name(trip.start)) + '</li>' + trip.stops.map(function (s, i) {
           var p = find(s.id), c = p.camps.filter(function (x) { return x.name === s.camp; })[0], when = span(from, s.nights); from += s.nights;
           var b = function (act, label, icon, off) { return '<button class="icon" id="' + act + i + '" data-act="' + act + '" data-i="' + i + '" aria-label="' + label + ' ' + esc(p.name) + '"' + (off ? ' disabled' : '') + '>' + icon + '</button>'; };
-          return '<li class="leg">' + legText(l[i]) + '</li><li class="stop"><span class="num">' + (i + 1) + '</span><article><img src="' + esc(p.photos[0].src) + '" alt="" loading="lazy"><div class="what"><h3><a href="#' + p.id + '" data-act="see" data-i="' + i + '">' + esc(p.name) + '</a></h3><p class="days">' + when + '</p>' +
+          return '<li class="leg">' + legText(l[i]) + '</li><li class="stop"><span class="num">' + (i + 1) + '</span><article><img src="' + esc(p.photos[0].src.replace('photos/', 'photos/mid/')) + '" alt="" width="640" height="427" loading="lazy" decoding="async"><div class="what"><h3><a href="#' + p.id + '" data-act="see" data-i="' + i + '">' + esc(p.name) + '</a></h3><p class="days">' + when + '</p>' +
             '<label class="field" for="camp' + i + '">Campground<select id="camp' + i + '" data-camp-for="' + i + '"><option value="">Not chosen yet</option>' + options(p, s.camp) + '</select></label>' +
             (c ? '<p class="more">' + esc(c.hookups) + (c.url ? '. <a href="' + esc(c.url) + '" target="_blank" rel="noopener">Check dates on their site</a>' : '') + '</p>' : '') +
             (c ? fitLine(c) : '') + dumpLine(s.id) +
@@ -136,7 +136,7 @@
   /* ----- The itinerary's controls ----- */
   function text() {
     var l = legs(trip), t = totals(trip), from = 0, n = trip.stops.length;
-    return 'Island Bound: my Vancouver Island trip\n' + plural(t.nights, 'night') + ', ' + t.km.toLocaleString('en-CA') + ' km\n\nStart: ' + LEGS.name(trip.start) + '\n' + trip.stops.map(function (s, i) {
+    return 'My Vancouver Island trip, from Vancouver Island Bound\n' + plural(t.nights, 'night') + ', ' + t.km.toLocaleString('en-CA') + ' km\n\nStart: ' + LEGS.name(trip.start) + '\n' + trip.stops.map(function (s, i) {
       var p = find(s.id), c = p.camps.filter(function (x) { return x.name === s.camp; })[0], when = span(from, s.nights); from += s.nights;
       return '\nDrive ' + legText(l[i]) + '\n' + (i + 1) + '. ' + p.name + ' (' + when + ')\n' + (c ? '   Camp: ' + c.name + (c.url ? ' ' + c.url : '') + '\n' : '   Camp: not chosen yet\n') + s.todo.map(function (x) { return '   - ' + x + '\n'; }).join('');
     }).join('') + (trip.back ? '\nDrive back to ' + LEGS.name(trip.start) + ': ' + legText(l[n]) + '\n' : '') + '\nDrive times are estimates. Campgrounds are not booked.';
@@ -261,7 +261,7 @@
     $('rentBox').innerHTML = '<div class="plan-head"><div><h2 id="rent-h">Need an RV?</h2><p class="sub">' + (n ? 'Your trip is ' + plural(t.nights, 'night') + ' and ' + t.km.toLocaleString('en-CA') + ' km. ' : '') + 'Choose how many are sleeping and see what suits you.</p></div>' +
       '<label class="field" for="people">People sleeping<select id="people">' + [[0, 'Any number'], [2, '1 or 2'], [4, '3 or 4'], [8, '5 to 8'], [9, '9']].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === people ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label></div>' +
       '<p class="tag"><b>Sponsored</b> ' + esc(p.name) + '. ' + esc(p.line) + '</p><div class="cards three">' + p.kinds.filter(function (k) { return !people || k.sleeps[1] >= people; }).map(function (k) {
-        return '<article class="card"><img src="' + esc(k.photo) + '" alt="" loading="lazy"><div><h3>' + esc(k.name) + '</h3><p class="fig">Sleeps up to ' + k.sleeps[1] + '</p><p class="via">' + esc(k.line) + '</p><a class="btn main" href="' + esc(link(k.url, 'need-an-rv')) + '" ' + out + '>See ' + esc(k.name.toLowerCase()) + ' at ' + esc(p.name) + '</a></div></article>';
+        return '<article class="card"><img src="' + esc(k.photo) + '" srcset="' + esc(window.photoSet(k.photo)) + '" sizes="(max-width: 640px) 82vw, 390px" alt="" width="1000" height="667" loading="lazy" decoding="async"><div><h3>' + esc(k.name) + '</h3><p class="fig">Sleeps up to ' + k.sleeps[1] + '</p><p class="via">' + esc(k.line) + '</p><a class="btn main" href="' + esc(link(k.url, 'need-an-rv')) + '" ' + out + '>See ' + esc(k.name.toLowerCase()) + ' at ' + esc(p.name) + '</a></div></article>';
       }).join('') + '</div>' +
       (P.length > 1 ? '<h3 class="others">More places to rent</h3><ul class="plist">' + P.slice(1).map(function (x) { return '<li><div><b>' + esc(x.name) + '</b> <i>Sponsored</i><p>' + esc(x.line) + '</p></div><a class="btn" href="' + esc(link(x.url, 'need-an-rv')) + '" ' + out + '>Visit ' + esc(x.name) + '</a></li>'; }).join('') + '</ul>' : '') +
       '<p class="src">' + esc(p.about) + ' Photos show the Island, not the rental RVs. Check sizes, prices and dates with the rental company.' + (window.PARTNER_EMAIL ? ' Rent out RVs on the Island? <a href="mailto:' + esc(window.PARTNER_EMAIL) + '">List your company here: ' + esc(window.PARTNER_EMAIL) + '</a>' : '') + '</p>';
@@ -272,7 +272,7 @@
   /* ----- Ideas ----- */
   $('cards').innerHTML = IDEAS.map(function (d, i) {
     var t = totals(clean({ start: d.start, stops: d.stops.map(function (s) { return { id: s[0], nights: s[1] }; }) }));
-    return '<article class="card"><img src="' + d.photo + '" alt="' + esc(d.alt) + '" loading="lazy"><div><h3>' + esc(d.name) + '</h3><p class="fig">' + plural(t.nights, 'night') + ', ' + t.km.toLocaleString('en-CA') + ' km</p><p class="via">From ' + esc(LEGS.name(d.start)) + ': ' + d.stops.map(function (s) { return esc(find(s[0]).name); }).join(', ') + '</p><button class="btn main" id="idea' + i + '" data-idea="' + i + '">Use this trip</button></div></article>';
+    return '<article class="card"><img src="' + d.photo + '" srcset="' + window.photoSet(d.photo) + '" sizes="(max-width: 640px) 82vw, (max-width: 1000px) 46vw, 290px" alt="' + esc(d.alt) + '" width="1000" height="667" loading="lazy" decoding="async"><div><h3>' + esc(d.name) + '</h3><p class="fig">' + plural(t.nights, 'night') + ', ' + t.km.toLocaleString('en-CA') + ' km</p><p class="via">From ' + esc(LEGS.name(d.start)) + ': ' + d.stops.map(function (s) { return esc(find(s[0]).name); }).join(', ') + '</p><button class="btn main" id="idea' + i + '" data-idea="' + i + '">Use this trip</button></div></article>';
   }).join('');
   $('cards').addEventListener('click', function (e) {
     var b = e.target.closest('[data-idea]'); if (!b) return; var d = IDEAS[b.dataset.idea];

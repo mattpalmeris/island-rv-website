@@ -1,6 +1,7 @@
 @font-face { font-family: Cabin; src: url(../fonts/cabin.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
-/* Colours: old-growth forest, bark, lichen water and bone. One look in light and dark. The map's copies are at the top of js/map.js. */
-:root { color-scheme: light; --ink: #23261f; --soft: #565647; --bark: #2f4a35; --bark-dk: #223827; --sea: #b8cdc4; --deep: #44392a; --rule: #ddd8c8; --go: #e0ab45; --go-dk: #d09a33; --page: #faf7ef; --wash: #ece8da; --wash-dk: #d9d3bf; --edge: #a39c86; --deep-dk: #332a1e; }
+@font-face { font-family: Caprasimo; src: url(../fonts/caprasimo.woff2) format("woff2"); font-display: swap; }
+/* Colours: old-growth forest, lichen water and bone, with the three van stripes from the logo. One look in light and dark. The map's copies are at the top of js/map.js. */
+:root { color-scheme: light; --ink: #23261f; --soft: #565647; --bark: #2f4a35; --bark-dk: #223827; --sea: #b8cdc4; --deep: #2f4a35; --rule: #ddd8c8; --go: #e0ab45; --go-dk: #d09a33; --page: #faf7ef; --wash: #ece8da; --wash-dk: #d9d3bf; --edge: #a39c86; --deep-dk: #223827; --brick: #a8442a; --orange: #cf6a32; --gold: #e6ac45; --bands: linear-gradient(var(--brick) 0 33.4%, var(--orange) 33.4% 66.7%, var(--gold) 66.7%); --show: Caprasimo, Cooper, Georgia, serif; }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.5 Cabin, "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
@@ -115,7 +116,7 @@ a { color: var(--bark); text-underline-offset: 3px; }
 .ideas .sub { color: var(--ink); }
 .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
 .card { display: flex; flex-direction: column; overflow: hidden; background: #fff; border-radius: 14px; }
-.card img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.card img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 .card div { display: flex; flex: 1; flex-direction: column; padding: 16px 18px 18px; }
 .card h3 { font-size: 23px; line-height: 1.15; }
 .card .fig { margin-top: 4px; color: var(--bark-dk); font-weight: 600; }
@@ -273,7 +274,7 @@ footer p + p { margin-top: 6px; }
 .guide p { max-width: 70ch; margin-top: 12px; }
 .guide .hero { display: block; width: 100%; height: clamp(230px, 42vw, 440px); margin-top: 26px; object-fit: cover; border-radius: 14px; }
 .guide .credit { margin-top: 6px; color: var(--soft); font-size: 14px; }
-.guide .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px 24px; margin-top: 26px; padding: 20px 24px; color: #fff; background: var(--deep); border-radius: 14px; }
+.guide .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 18px 20px; margin-top: 26px; padding: 20px 24px; color: #fff; background: var(--deep); border-radius: 14px; }
 .facts dt { font-size: 15px; } .facts dd { font-size: 21px; font-weight: 700; line-height: 1.25; }
 .guide .do-now { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .guide .btn { display: inline-flex; align-items: center; text-decoration: none; }
@@ -318,3 +319,52 @@ footer p + p { margin-top: 6px; }
   .top .brand { flex: 0 1 190px; min-width: 0; }
   .top .brand img { width: 100%; height: auto; }
 }
+
+/* ----- Retro: the logo's lettering and stripes ----- */
+h1, h2, .irvm .irvm-title, .irvm .irvm-listhead h2, .irvm .irvm-body h3, .stop h3, .sum b, .facts dd, .card h3 { font-family: var(--show); font-weight: 400 !important; letter-spacing: 0 !important; }
+h1, h2 { color: var(--bark); text-wrap: balance; }
+.irvm .irvm-title { font-size: clamp(27px, 3.5vw, 44px); }
+.irvm .irvm-body h3 { color: var(--bark); font-size: 31px; }
+.know h2, .irvm .irvm-listhead h2 { color: #fff; }
+h2 { font-size: clamp(27px, 3.6vw, 40px); line-height: 1.1; }
+.guide h1 { font-size: clamp(31px, 5vw, 52px); }
+.guide h2 { font-size: clamp(25px, 3.2vw, 33px); }
+.facts dd { font-size: 19px; }
+.card h3, .stop h3 { color: var(--bark); font-size: 21px; }
+.top::after { content: ""; position: absolute; top: 100%; right: 0; left: 0; height: 9px; background: var(--bands); pointer-events: none; }
+.irvm .irvm-head { padding-top: 30px; }
+.guide main { padding-top: 9px; }
+footer::before { content: ""; display: block; height: 30px; background: var(--bands); }
+.know { background: var(--brick); } .know a { color: #fff; }
+.card .fig, .stop .days { color: var(--brick); }
+.irvm .irvm-region { color: var(--gold); }
+.btn, .top .cart, .irvm button.pick, .irvm .ride button { border-radius: 999px; }
+.btn { padding-inline: 22px; }
+.btn, .top a, .card { transition: background-color .15s, box-shadow .2s, transform .2s; }
+.field :is(input, select) { border-radius: 12px; }
+@media (hover: hover) { .card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgb(34 56 39 / .18); } }
+.builder { position: relative; padding-bottom: 88px; overflow: hidden; background: url(../logo/road.svg) right -1px bottom / auto 138px no-repeat, linear-gradient(var(--brick) 0 33.4%, var(--orange) 33.4% 66.7%, var(--gold) 66.7%) left bottom / calc(100% - 170px) 47.4px no-repeat, var(--page); }
+/* Kinds of campground, as buttons that fill in when they're on */
+.filters fieldset { gap: 8px; }
+.filters legend { margin-bottom: 6px; }
+.filters fieldset label:not(.field) { padding: 0 16px 0 12px; background: #fff; border: 1.5px solid var(--edge); border-radius: 999px; font-weight: 600; cursor: pointer; }
+.filters fieldset label:has(:checked) { background: var(--wash); border-color: var(--bark); }
+.filters fieldset label:has(:focus-visible) { outline: 3px solid var(--deep); outline-offset: 2px; }
+.find summary, .irvm-more summary { display: flex; align-items: center; list-style: none; font-weight: 600; }
+.find summary::-webkit-details-marker, .irvm-more summary::-webkit-details-marker { display: none; }
+.find summary::after, .irvm-more summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -4px 6px 0 auto; border: solid var(--brick); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.find details[open] summary::after, .irvm-more[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.find summary:hover { color: var(--brick); }
+.guide-links a { text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.guide-links a:hover { color: var(--brick); }
+.irvm a.irvm-item { color: inherit; text-decoration: none; }
+@media (max-width: 640px) {
+  /* Swipe through cards instead of scrolling past them all */
+  .cards, .rent .cards.three { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; gap: 14px; margin-inline: -16px; padding: 0 16px 10px; overflow-x: auto; scroll-padding-inline: 16px; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+  .cards .card { scroll-snap-align: start; }
+  .guide-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
+  .builder { padding: 20px 18px 116px; background-size: auto 100px, calc(100% - 123px) 34.35px, auto; }
+  .filters fieldset label:not(.field) { padding: 0 12px 0 9px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+@media print { .top::after, footer::before { display: none; } }

@@ -20,3 +20,6 @@ Areas are grouped by `window.REGIONS` at the end of `js/places.js`. Add new area
 
 The live map uses OpenFreeMap tiles and AWS Terrain Tiles. If they can't be reached, a simpler map in `data/` is drawn.
 Photos need their credits kept: see `by` and `license` in `js/places.js`. Map data © OpenStreetMap contributors (ODbL).
+
+Look: headings are Caprasimo (the logo's lettering), text is Cabin. The brick, orange and gold stripes are `--bands` in `css/site.css`. `logo/road.svg` is the stripe drawing behind "Build me a trip".
+Speed: `node tools/build.js` also joins and shrinks js/ and css/ into `app.min.js`, `app.min.css` and `site.min.css` (run `npm i esbuild` first). The live pages load only those, so always run it after an edit. New photos also need a 640-pixel copy in `photos/mid/`.

@@ -7,7 +7,7 @@ window.PARTNERS = [
   {
     name: 'Island RV', url: 'https://islandrv.ca/', sponsored: true, delivers: 'https://islandrv.ca/travel-trailers/',
     line: 'Local rentals from the Nanaimo area. Pick one up, or have a trailer delivered and set up at many campgrounds.',
-    about: 'Island Bound and Island RV share an owner.',
+    about: 'Vancouver Island Bound and Island RV share an owner.',
     kinds: [
       { name: 'Campervans', sleeps: [1, 4], line: 'Easy to drive and park. Best for couples and lots of moving around.', url: 'https://islandrv.ca/vans/', photo: 'photos/ucluelet-coast.webp' },
       { name: 'Motorhomes', sleeps: [2, 8], line: 'Bathroom, kitchen and beds in one vehicle. Good for families on the road.', url: 'https://islandrv.ca/motorhomes/', photo: 'photos/campbell-river-shore-road.webp' },

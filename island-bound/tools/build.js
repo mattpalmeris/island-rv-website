@@ -3,7 +3,7 @@
  * Moving to a new web address? Change BASE, run it, then resubmit sitemap.xml in Google Search Console. */
 'use strict';
 const BASE = 'https://mattpalmeris.github.io/island-rv-website/island-bound/', CHECKED = '27 December 2026', DATE = '2026-12-27';
-const V = '7'; // raise this when css, js or logos change, so browsers fetch the new ones
+const V = '8'; // raise this when css, js or logos change, so browsers fetch the new ones
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 global.window = {}; global.localStorage = { getItem: () => null, setItem: () => {} };
 ['places', 'campsites', 'ideas', 'rv', 'partners', 'routes', 'legs'].forEach(f => require(path.join(ROOT, 'js', f + '.js')));
@@ -51,8 +51,8 @@ const cards = html => html.replace(/<table>([\s\S]*?)<\/table>/g, t => { const h
 function write(file, o) {
   o.body = cards(o.body);
   const url = BASE + 'guides/' + (file === 'index.html' ? '' : file), img = BASE + 'share/' + (o.share || 'island-bound') + '.jpg';
-  const crumbs = [{ n: 'Island Bound', u: BASE }].concat(file === 'index.html' ? [] : [{ n: 'Guides', u: BASE + 'guides/' }], [{ n: o.crumb, u: url }]);
-  const ld = { '@context': 'https://schema.org', '@graph': [{ '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.n, item: c.u })) }].concat(o.ld || []) };
+  const crumbs = [{ n: 'Vancouver Island Bound', u: BASE }].concat(file === 'index.html' ? [] : [{ n: 'Guides', u: BASE + 'guides/' }], [{ n: o.crumb, u: url }]);
+  const ld = { '@context': 'https://schema.org', '@graph': [{ '@type': 'WebPage', '@id': url, url, name: o.title, description: o.desc, inLanguage: 'en-CA', dateModified: DATE, primaryImageOfPage: img, isPartOf: { '@type': 'WebSite', '@id': BASE + '#site', name: 'Vancouver Island Bound', url: BASE }, publisher: { '@type': 'Organization', '@id': BASE + '#org', name: 'Vancouver Island Bound', logo: BASE + 'logo/icon-512.png' } }, { '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.n, item: c.u })) }].concat(o.ld || []) };
   if (o.title.length > 62 || o.desc.length > 160) console.log('LONG', file, o.title.length, o.desc.length);
   fs.writeFileSync(path.join(ROOT, 'guides', file), `<!DOCTYPE html>
 <html lang="en-CA">
@@ -61,14 +61,16 @@ function write(file, o) {
 <title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.desc)}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#b8cdc4">
+<meta name="theme-color" content="#faf7ef">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="${url}">
 <link rel="icon" href="../logo/icon.svg?v=${V}" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../logo/icon-512.png">
+<link rel="apple-touch-icon" href="../logo/icon-512.png?v=${V}">
 <link rel="manifest" href="../manifest.webmanifest">
+<link rel="preload" href="../fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/cabin.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Island Bound">
+<meta property="og:site_name" content="Vancouver Island Bound">
 <meta property="og:locale" content="en_CA">
 <meta property="og:title" content="${esc(o.title)}">
 <meta property="og:description" content="${esc(o.desc)}">
@@ -77,7 +79,8 @@ function write(file, o) {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../css/site.css?v=${V}">
+<link rel="stylesheet" href="../css/site.min.css?v=${V}">
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
 <body class="guide">
@@ -90,8 +93,9 @@ ${foot}
 </body>
 </html>
 `);
-  made.push({ url, file, name: o.link || o.crumb });
+  made.push({ url, file, name: o.link || o.crumb, img });
 }
+const pics = s => `../${s.replace('photos/', 'photos/mid/')} 640w, ../${s} 1000w`;
 const camp = c => c.name.replace(/^(Lake Helen|Mr\.)/, '$1');
 const table = (rows, area) => `<div class="scroll"><table><thead><tr><th>Campground</th>${area ? '<th>Area</th>' : ''}<th>Sites</th><th>Good to know</th></tr></thead><tbody>${rows.map(({ c, p }) => `<tr><td><a href="${esc(c.url)}" rel="noopener">${esc(camp(c))}</a></td>${area ? `<td><a href="${page(p.id)}">${esc(p.name)}</a></td>` : ''}<td>${c.sites || 'Ask'}</td><td>${esc([c.tents && !c.tentOnly ? c.tents + '.' : '', !c.more && c.hookups ? c.hookups + '.' : '', c.note].filter(Boolean).join(' '))}</td></tr>`).join('')}</tbody></table></div>`;
 const items = (name, rows) => ({ '@type': 'ItemList', name, numberOfItems: rows.length, itemListElement: rows.map(({ c }, i) => ({ '@type': 'ListItem', position: i + 1, item: Object.assign({ '@type': 'Campground', name: c.name, url: c.url }, c.lngLat ? { geo: { '@type': 'GeoCoordinates', latitude: c.lngLat[1], longitude: c.lngLat[0] } } : {}) })) });
@@ -112,9 +116,9 @@ PLACES.forEach(p => {
     body: `<h1>Camping and RV parks near ${esc(n)}</h1>
 <p class="lead">${esc(p.blurb)}</p>
 <p class="do-now"><a class="btn main" href="../index.html#add-${p.id}">Add ${esc(p.name)} to my trip</a><a class="btn" href="../index.html#map">See it on the map</a></p>
-<img class="hero" src="../${esc(pic.src)}" alt="${esc(pic.alt)}" width="1000" height="440" fetchpriority="high">
+<img class="hero" src="../${esc(pic.src)}" srcset="${pics(pic.src)}" sizes="(max-width: 1000px) 94vw, 960px" alt="${esc(pic.alt)}" width="1000" height="440" fetchpriority="high">
 <p class="credit">${esc(pic.caption)}. Photo: <a href="${esc(pic.page)}" rel="noopener">${esc(pic.by)}</a>, ${esc(pic.license)}</p>
-<dl class="facts">${starts.map(s => `<div><dt>From ${esc(LEGS.name(s))}</dt><dd>${drive(s, p.id).replace(', about ', ', ')}</dd></div>`).join('')}<div><dt>Places to camp</dt><dd>${rows.length}</dd></div><div><dt>Full hookups</dt><dd>${full.length ? plural(full.length, 'campground') : 'None listed'}</dd></div></dl>
+<dl class="facts">${starts.map(s => `<div><dt>From ${esc(LEGS.name(s))}</dt><dd>${drive(s, p.id).replace(', about ', '<br>')}</dd></div>`).join('')}<div><dt>Places to camp</dt><dd>${rows.length}</dd></div><div><dt>Full hookups</dt><dd>${full.length ? plural(full.length, 'campground') : 'None listed'}</dd></div></dl>
 <h2>Before you go</h2>
 <p>${esc(KNOW[p.id])}</p>
 ${full.length ? `<p>For power, water and sewer at your site, look at ${esc(list(full))}.</p>` : `<p>We haven’t found a campground here with full hookups, so arrive with full water and empty tanks.</p>`}
@@ -143,7 +147,7 @@ write('vancouver-island-rv-itinerary.html', {
 <p class="lead">Four routes that work well in an RV, from ${Math.min(...trips.map(x => x.nights))} to ${Math.max(...trips.map(x => x.nights))} nights. Each one opens in the planner, where you can change the stops, nights and campgrounds.</p>
 <div class="scroll"><table><thead><tr><th>Route</th><th>Nights</th><th>Distance</th><th>Driving</th><th>Stops</th></tr></thead><tbody>${trips.map(x => `<tr><td><a href="#${x.id}">${esc(x.t.name)}</a></td><td>${x.nights}</td><td>${x.km.toLocaleString('en-CA')} km</td><td>${hours(x.min)}</td><td>${x.st.map(s => esc(s.p.name)).join(', ')}</td></tr>`).join('')}</tbody></table></div>
 ${trips.map(x => `<h2 id="${x.id}">${esc(x.t.name)}: ${x.nights} nights from ${esc(LEGS.name(x.t.start))}</h2>
-<p>${esc(x.t.line)}</p><img class="hero" src="../${x.t.photo}" alt="${esc(x.t.alt)}" loading="lazy" width="1000" height="440">
+<p>${esc(x.t.line)}</p><img class="hero" src="../${x.t.photo}" srcset="${pics(x.t.photo)}" sizes="(max-width: 1000px) 94vw, 960px" alt="${esc(x.t.alt)}" loading="lazy" width="1000" height="440">
 ${x.st.map(s => { const top = s.p.camps.filter(c => !c.more && !c.tentOnly).slice(0, 3).map(c => c.name); return `<h3>${s.nights === 1 ? 'Night ' + s.from : 'Nights ' + s.from + ' to ' + (s.from + s.nights - 1)}: <a href="${page(s.p.id)}">${esc(s.p.name)}</a></h3><p>${s.l.km ? `Drive ${s.l.km} km, about ${hours(s.l.min)}. ` : ''}${esc(s.p.todo.slice(0, 2).join('. '))}.${top.length ? ` Camp at ${esc(top.length > 1 ? top.slice(0, -1).join(', ') + ' or ' + top[top.length - 1] : top[0])}.` : ''}</p>`; }).join('')}
 <p>The drive back to ${esc(LEGS.name(x.t.start))} is ${x.home.km} km, about ${hours(x.home.min)}.</p>
 <p class="do-now"><a class="btn main" href="../index.html#${code(x)}">Open this trip in the planner</a></p>`).join('')}
@@ -217,7 +221,7 @@ ${promo('guide-length')}`
 const topics = made.filter(m => !/-camping\.html$/.test(m.file) || m.file === 'tent-only-camping.html'), areas = made.filter(m => !topics.includes(m));
 const links = (a, pre) => `<ul class="guide-links">${a.map(m => `<li><a href="${pre}${m.file}">${esc(m.name)}</a></li>`).join('')}</ul>`;
 write('index.html', {
-  title: 'Vancouver Island Camping and RV Guides | Island Bound', crumb: 'Guides', link: 'All guides',
+  title: 'Camping and RV Guides | Vancouver Island Bound', crumb: 'Guides', link: 'All guides',
   desc: `Guides to camping and RV trips on Vancouver Island: ${areas.length} areas, ready-made itineraries, dump stations, RV length limits, park campgrounds and tent sites.`,
   body: `<h1>Vancouver Island camping and RV guides</h1><p class="lead">Every campground on our map, sorted by area and by what you need.</p><h2>Plan the trip</h2>${links(topics, '')}<h2>Camping by area</h2>${links(areas, '')}${promo('guides')}`
 });
@@ -236,8 +240,20 @@ h = h.replace(/<!-- guides:start -->[\s\S]*?<!-- guides:end -->/, `<!-- guides:s
     </div>
   </section>
   <!-- guides:end -->`);
+// The heading and the list of areas, in the page itself, so they show at once and search engines can read them. map.js draws over them.
+h = h.replace(/<!-- map:start -->[\s\S]*?<!-- map:end -->/, `<!-- map:start --><div class="irvm-head"><h1 class="irvm-title">Vancouver Island, one stop at a time</h1><p class="irvm-lede">Plan your Vancouver Island RV trip. Pick a place, ride along, then choose a campground and add it.</p></div><div class="irvm-frame"><div class="irvm-panel"><div class="irvm-view"><div class="irvm-listhead"><h2>Camping areas</h2></div>${window.REGIONS.map(r => `<h3 class="irvm-region">${esc(r.name)}</h3><ul class="irvm-list">${r.areas.map(id => { const p = find(id); return `<li><a class="irvm-item" href="guides/${page(id)}"><span><b>${esc(p.name)}</b><span>${esc(p.tagline)}</span></span></a></li>`; }).join('')}</ul>`).join('')}</div></div><div class="irvm-stage"><p class="irvm-status">Loading the map…</p></div></div><!-- map:end -->`);
 h = h.replace(/((?:src|href)="(?:css|js|logo)\/[^"?]+\.(?:css|js|svg|png))(?:\?v=\w+)?"/g, `$1?v=${V}"`);
 fs.writeFileSync(home, h);
-fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[BASE].concat(made.map(m => m.url)).map(u => `  <url><loc>${u}</loc><lastmod>${DATE}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${[{ url: BASE, img: BASE + 'share/island-bound.jpg' }].concat(made).map(m => `  <url><loc>${m.url}</loc><lastmod>${DATE}</lastmod><image:image><image:loc>${m.img}</image:loc></image:image></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${BASE}sitemap.xml\n`);
 console.log(made.length, 'guides;', all.length, 'campgrounds');
+
+/* ----- One small script and stylesheet, made from js/ and css/. Edit those, never the .min files. Needs: npm i esbuild ----- */
+let esbuild; for (const at of ['esbuild', path.join(ROOT, 'node_modules/esbuild'), '/home/claude/lib/node_modules/esbuild']) { try { esbuild = require(at); break; } catch (e) { /* try the next place */ } }
+if (!esbuild) throw new Error('Run "npm i esbuild" first, or the live site keeps the old scripts and styles');
+const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), size = {};
+const small = (out, files, loader) => { const code = esbuild.transformSync(files.map(read).join('\n;\n'.slice(loader === 'css' ? 2 : 0)), { loader, minify: true, charset: 'utf8', target: loader === 'css' ? ['chrome111', 'safari16', 'firefox113'] : 'es2020' }).code; fs.writeFileSync(path.join(ROOT, out), code); size[out] = Math.round(code.length / 1024) + ' KB'; };
+small('js/app.min.js', ['places', 'campsites', 'ideas', 'rv', 'partners', 'routes', 'legs', 'strait', 'van', 'map', 'trip', 'extras'].map(f => `js/${f}.js`), 'js');
+small('css/app.min.css', ['css/map.css', 'css/site.css'], 'css');
+small('css/site.min.css', ['css/site.css'], 'css');
+console.log(size);
