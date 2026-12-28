@@ -373,3 +373,10 @@ footer::before { content: ""; display: block; height: 30px; background: var(--ba
 #reset { margin-right: auto; } #reset[hidden] { display: none; }
 .none-do { display: flex; flex-wrap: wrap; gap: 10px; } .none-do a { text-decoration: none; }
 @media (max-width: 640px) { #reset { margin: 0 0 0 auto; } .plan-head { align-items: center; } }
+
+/* Island RV's Instagram. The embed is a 158px header over two rows of three squares. */
+.insta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); align-items: center; gap: 24px 48px; margin-top: 44px; }
+.insta .btn { margin-top: 18px; }
+.insta-box { container-type: inline-size; overflow: hidden; background: #fff; border: 1px solid var(--rule); border-radius: 14px; }
+.insta iframe { display: block; width: 100%; height: calc(158px + 66.7cqw); border: 0; }
+@media (max-width: 860px) { .insta { grid-template-columns: minmax(0, 1fr); } }
