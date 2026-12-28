@@ -3,7 +3,7 @@
  * Moving to a new web address? Change BASE, run it, then resubmit sitemap.xml in Google Search Console. */
 'use strict';
 const BASE = 'https://mattpalmeris.github.io/island-rv-website/island-bound/', CHECKED = '27 December 2026', DATE = '2026-12-27';
-const V = '9'; // raise this when css, js or logos change, so browsers fetch the new ones
+const V = '10'; // raise this when css, js or logos change, so browsers fetch the new ones
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 global.window = {}; global.localStorage = { getItem: () => null, setItem: () => {} };
 ['places', 'campsites', 'ideas', 'rv', 'partners', 'routes', 'legs'].forEach(f => require(path.join(ROOT, 'js', f + '.js')));

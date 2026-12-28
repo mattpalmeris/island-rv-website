@@ -87,6 +87,9 @@
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Island Bound//Trip//EN'].concat(ev, 'END:VCALENDAR').join('\r\n') + '\r\n'], { type: 'text/calendar' }));
     a.download = 'vancouver-island-trip.ics'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
   }
+  function keepTicks(x) { done = x; try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) { /* private window */ } }
+  document.addEventListener('trip:reset', function (e) { e.detail.done = done; keepTicks({}); });
+  document.addEventListener('trip:undo', function (e) { if (e.detail.done) keepTicks(e.detail.done); });
   document.addEventListener('trip:change', draw); draw();
 
   /* ----- "Add Tofino to my trip" links from the guides ----- */

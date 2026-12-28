@@ -151,7 +151,7 @@ footer p + p { margin-top: 6px; }
   .top { padding: 0 14px; } .top .wide { display: none; }
   .in { padding-inline: 16px; }
   .sum { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .plan-tools, .plan-tools .field { flex: 1; } .plan-tools .field :is(input, select) { width: 100%; }
+  .plan-tools { flex: 1 0 100%; } .plan-tools .field { flex: 1; } .plan-tools .field :is(input, select) { width: 100%; }
   .leg, .end { padding-left: 44px; } .stop { padding-left: 44px; }
   .leg::before, .end::before, .stop::before { left: 13px; } .end::after { left: 4px; }
   .stop .num { left: 0; width: 32px; height: 32px; line-height: 32px; }
@@ -164,7 +164,7 @@ footer p + p { margin-top: 6px; }
   .cards, .know dl { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
-@media print { .top, .irvm.irvm, .ideas, .know, footer, .after, .do, .plan-tools { display: none !important; } .stop article { grid-template-columns: minmax(0, 1fr); break-inside: avoid; } .stop img { display: none; } .in { padding: 0; } .sum { color: #000; background: none; border: 1px solid #000; } }
+@media print { .top, .irvm.irvm, .ideas, .know, footer, .after, .do, .plan-tools, #reset { display: none !important; } .stop article { grid-template-columns: minmax(0, 1fr); break-inside: avoid; } .stop img { display: none; } .in { padding: 0; } .sum { color: #000; background: none; border: 1px solid #000; } }
 
 /* ----- Every campground ----- */
 .irvm-more { margin-top: 10px; }
@@ -368,3 +368,8 @@ footer::before { content: ""; display: block; height: 30px; background: var(--ba
 }
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 @media print { .top::after, footer::before { display: none; } }
+
+/* Start over */
+#reset { margin-right: auto; } #reset[hidden] { display: none; }
+.none-do { display: flex; flex-wrap: wrap; gap: 10px; } .none-do a { text-decoration: none; }
+@media (max-width: 640px) { #reset { margin: 0 0 0 auto; } .plan-head { align-items: center; } }

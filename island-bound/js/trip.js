@@ -63,8 +63,9 @@
     var n = trip.stops.length, t = totals(trip), l = legs(trip), from = 0, focus = keep || (document.activeElement && document.activeElement.id);
     $('count').textContent = n; $('count').hidden = !n;
     $('tools').innerHTML = '<label class="field" for="start">Starting from<select id="start">' + window.areaOptions(trip.start) + '</select></label><label class="field" for="date">First day<input type="date" id="date" value="' + trip.date + '"></label>';
+    $('reset').hidden = !n && !trip.date && trip.back && trip.start === 'nanaimo';
     if (!n) {
-      $('stops').innerHTML = '<div class="none"><p>No stops yet. Pick a place on the map and choose “Add to my trip”, or start from one of the ideas below.</p>' + (undo ? '<button class="btn" id="undo" data-act="undo">Undo</button>' : '<a class="btn main" href="#map" style="text-decoration:none">Go to the map</a>') + '</div>';
+      $('stops').innerHTML = '<div class="none"><p>' + (undo && undo.wiped ? 'Your trip is cleared. Your RV details and saved places are still here.' : 'No stops yet.') + ' Pick a place on the map and choose “Add to my trip”, or start from one of the ideas below.</p><div class="none-do"><a class="btn main" href="#map">Go to the map</a>' + (undo ? '<button class="btn" id="undo" data-act="undo">Undo</button>' : '') + '</div></div>';
     } else {
       $('stops').innerHTML = '<div class="sum"><div><b>' + t.nights + '</b><span>' + (t.nights === 1 ? 'night' : 'nights') + '</span></div><div><b>' + n + '</b><span>' + (n === 1 ? 'stop' : 'stops') + '</span></div><div><b>' + t.km.toLocaleString('en-CA') + ' km</b><span>on the road</span></div><div><b>' + hours(t.min) + '</b><span>of driving</span></div></div>' +
         '<ol class="route"><li class="end">' + esc(LEGS.name(trip.start)) + '</li>' + trip.stops.map(function (s, i) {
@@ -77,12 +78,24 @@
             (s.todo.length ? '<ul class="todo">' + s.todo.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
             '</div><div class="do"><div class="nights">' + b('less', 'One night fewer in', '−', s.nights < 2) + '<output>' + plural(s.nights, 'night') + '</output>' + b('plus', 'One more night in', '+', s.nights > 29) + '</div><div class="move">' + b('up', 'Move earlier:', UP, !i) + b('down', 'Move later:', DOWN, i === n - 1) + b('drop', 'Remove', BIN) + '</div></div></article></li>';
         }).join('') + (trip.back ? '<li class="leg">' + legText(l[n]) + '</li>' : '') + '<li class="end last">' + esc(trip.back ? LEGS.name(trip.start) : 'Trip ends in ' + find(trip.stops[n - 1].id).name) + '<label for="back"><input type="checkbox" id="back"' + (trip.back ? ' checked' : '') + '>Drive back to the start</label></li></ol>' +
-        '<div class="after"><button class="btn main" id="ride" data-act="ride">Ride the whole trip</button><a class="btn" href="#rent">Need an RV?</a><button class="btn" id="copy" data-act="copy">Copy itinerary</button>' + (window.top === window.self ? '<button class="btn" id="link" data-act="link">Copy link</button><button class="btn" id="print" data-act="print">Print</button>' : '') + (undo ? '<button class="btn" id="undo" data-act="undo">Undo</button>' : '') + '<button class="btn" id="clear" data-act="clear">Clear trip</button></div>';
+        '<div class="after"><button class="btn main" id="ride" data-act="ride">Ride the whole trip</button><a class="btn" href="#rent">Need an RV?</a><button class="btn" id="copy" data-act="copy">Copy itinerary</button>' + (window.top === window.self ? '<button class="btn" id="link" data-act="link">Copy link</button><button class="btn" id="print" data-act="print">Print</button>' : '') + (undo ? '<button class="btn" id="undo" data-act="undo">Undo</button>' : '') + '<button class="btn" id="clear" data-act="clear">Start over</button></div>';
     }
     var f = focus && $(focus); if (f && !f.disabled) f.focus({ preventScroll: true });
     paint(); if ($('rentBox')) rent(); document.dispatchEvent(new CustomEvent('trip:change'));
   }
   function change(fn, keep) { undo = copyOf(); fn(); save(); draw(keep); }
+  // Back to a blank trip. One Undo brings it all back, ticks in the Get ready list included.
+  function reset() {
+    end();
+    change(function () {
+      undo.wiped = true; document.dispatchEvent(new CustomEvent('trip:reset', { detail: undo }));
+      trip = clean({}); map.start(trip.start);
+      if (/^#trip-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); // or a reload would load the shared trip again
+    }, 'undo');
+    $('say').textContent = 'Your trip is cleared. Choose Undo to bring it back.';
+    if ($('plan').getBoundingClientRect().top < 0) $('plan').scrollIntoView();
+  }
+  $('reset').addEventListener('click', reset);
 
   /* ----- The visitor's RV ----- */
   var RV = window.MY_RV, campAt = {}; PLACES.forEach(function (p) { p.camps.forEach(function (c) { campAt[c.name] = campAt[c.name] || c; }); });
@@ -154,8 +167,8 @@
       case 'up': return change(function () { trip.stops.splice(i - 1, 0, trip.stops.splice(i, 1)[0]); }, i > 1 ? 'up' + (i - 1) : 'down0');
       case 'down': return change(function () { trip.stops.splice(i + 1, 0, trip.stops.splice(i, 1)[0]); }, i < trip.stops.length - 2 ? 'down' + (i + 1) : 'up' + (i + 1));
       case 'drop': return change(function () { trip.stops.splice(i, 1); }, 'undo');
-      case 'clear': return change(function () { trip.stops = []; }, 'undo');
-      case 'undo': trip = undo; undo = null; save(); map.start(trip.start); return draw('ride');
+      case 'clear': return reset();
+      case 'undo': document.dispatchEvent(new CustomEvent('trip:undo', { detail: undo })); trip = clean(undo); undo = null; $('say').textContent = ''; save(); map.start(trip.start); return draw('ride');
       case 'see': e.preventDefault(); end(); $('map').scrollIntoView(); return map.go(s.id, false, i ? trip.stops[i - 1].id : trip.start);
       case 'ride': $('map').scrollIntoView(); ride = -1; return next();
       case 'copy': return copy(text(), b);
