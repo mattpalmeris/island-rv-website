@@ -3,7 +3,7 @@
  * Moving to a new web address? Change BASE, run it, then resubmit sitemap.xml in Google Search Console. */
 'use strict';
 const BASE = 'https://mattpalmeris.github.io/island-rv-website/island-bound/', CHECKED = '27 December 2026', DATE = '2026-12-27';
-const V = '10'; // raise this when css, js or logos change, so browsers fetch the new ones
+const V = '11'; // raise this when css, js or logos change, so browsers fetch the new ones
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 global.window = {}; global.localStorage = { getItem: () => null, setItem: () => {} };
 ['places', 'campsites', 'ideas', 'rv', 'partners', 'routes', 'legs'].forEach(f => require(path.join(ROOT, 'js', f + '.js')));
@@ -241,7 +241,7 @@ h = h.replace(/<!-- guides:start -->[\s\S]*?<!-- guides:end -->/, `<!-- guides:s
   </section>
   <!-- guides:end -->`);
 // The heading and the list of areas, in the page itself, so they show at once and search engines can read them. map.js draws over them.
-h = h.replace(/<!-- map:start -->[\s\S]*?<!-- map:end -->/, `<!-- map:start --><div class="irvm-head"><h1 class="irvm-title">Vancouver Island, one stop at a time</h1><p class="irvm-lede">Plan your Vancouver Island RV trip. Pick a place, ride along, then choose a campground and add it.</p></div><div class="irvm-frame"><div class="irvm-panel"><div class="irvm-view"><div class="irvm-listhead"><h2>Camping areas</h2></div>${window.REGIONS.map(r => `<h3 class="irvm-region">${esc(r.name)}</h3><ul class="irvm-list">${r.areas.map(id => { const p = find(id); return `<li><a class="irvm-item" href="guides/${page(id)}"><span><b>${esc(p.name)}</b><span>${esc(p.tagline)}</span></span></a></li>`; }).join('')}</ul>`).join('')}</div></div><div class="irvm-stage"><p class="irvm-status">Loading the map…</p></div></div><!-- map:end -->`);
+h = h.replace(/<!-- map:start -->[\s\S]*?<!-- map:end -->/, `<!-- map:start --><div class="irvm-head"><h1 class="irvm-title">Vancouver Island, one stop at a time</h1><p class="irvm-lede">Plan your Vancouver Island RV trip. Pick a place, ride along, then choose a campground and add it.</p></div><div class="irvm-frame"><div class="irvm-panel"><div class="irvm-view"><div class="irvm-listhead"><h2>Camping areas</h2></div>${window.REGIONS.map(r => `${r.areas.length > 1 ? `<details class="irvm-fold"><summary><h3 class="irvm-region">${esc(r.name)}</h3><span>${r.areas.length} areas</span></summary>` : ''}<ul class="irvm-list${r.areas.length > 1 ? '' : ' irvm-lone'}">${r.areas.map(id => { const p = find(id); return `<li><a class="irvm-item" href="guides/${page(id)}"><span><b>${esc(p.name)}</b><span>${esc(p.tagline)}</span></span></a></li>`; }).join('')}</ul>${r.areas.length > 1 ? '</details>' : ''}`).join('')}</div></div><div class="irvm-stage"><p class="irvm-status">Loading the map…</p></div></div><!-- map:end -->`);
 h = h.replace(/((?:src|href)="(?:css|js|logo)\/[^"?]+\.(?:css|js|svg|png))(?:\?v=\w+)?"/g, `$1?v=${V}"`);
 fs.writeFileSync(home, h);
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${[{ url: BASE, img: BASE + 'share/island-bound.jpg' }].concat(made).map(m => `  <url><loc>${m.url}</loc><lastmod>${DATE}</lastmod><image:image><image:loc>${m.img}</image:loc></image:image></url>`).join('\n')}\n</urlset>\n`);

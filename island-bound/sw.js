@@ -1,5 +1,5 @@
 /* Island Bound offline: fresh pages when there's a signal, the last copy when there isn't. */
-var NAME = 'island-bound-10', CORE = ['./', 'index.html', 'css/app.min.css', 'css/site.min.css', 'js/app.min.js', 'data/land.json', 'data/lakes.json', 'fonts/cabin.woff2', 'fonts/caprasimo.woff2', 'logo/wide.svg', 'logo/main-white.svg', 'logo/icon.svg', 'logo/road.svg', 'guides/index.html', 'guides/rv-dump-stations.html'];
+var NAME = 'island-bound-11', CORE = ['./', 'index.html', 'css/app.min.css', 'css/site.min.css', 'js/app.min.js', 'data/land.json', 'data/lakes.json', 'fonts/cabin.woff2', 'fonts/caprasimo.woff2', 'logo/wide.svg', 'logo/main-white.svg', 'logo/icon.svg', 'logo/road.svg', 'guides/index.html', 'guides/rv-dump-stations.html'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(NAME).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (n) { return /^island-bound-/.test(n) && n !== NAME; }).map(function (n) { return caches.delete(n); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener('fetch', function (e) {

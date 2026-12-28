@@ -373,3 +373,18 @@ footer::before { content: ""; display: block; height: 30px; background: var(--ba
 #reset { margin-right: auto; } #reset[hidden] { display: none; }
 .none-do { display: flex; flex-wrap: wrap; gap: 10px; } .none-do a { text-decoration: none; }
 @media (max-width: 640px) { #reset { margin: 0 0 0 auto; } .plan-head { align-items: center; } }
+
+/* Camping areas: regions first, places when you point at or tap one */
+.irvm .irvm-fold { border-bottom: 1px solid rgb(255 255 255 / .2); }
+.irvm-fold summary { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 24px 10px 20px; color: #fff; list-style: none; cursor: pointer; }
+.irvm-fold summary::-webkit-details-marker { display: none; }
+.irvm .irvm-fold .irvm-region { flex: 1; padding: 0; font-size: 20px; }
+.irvm-fold summary span { font-size: 15px; }
+.irvm-fold summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-top: -4px; border: solid var(--gold); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.irvm-fold[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.irvm-fold summary:hover, .irvm-fold:not([open]):has(.is-hot) summary { background: var(--bark-dk); }
+.irvm-fold summary:focus-visible { outline-color: var(--go); outline-offset: -3px; }
+.irvm .irvm-fold .irvm-list { padding: 0 8px 10px !important; }
+.irvm-fold[open] .irvm-list { animation: irvm-fade .25s ease; }
+.irvm .irvm-lone { padding: 4px 8px !important; border-bottom: 1px solid rgb(255 255 255 / .2); }
+.irvm .irvm-lone .irvm-item > span:first-child b { color: var(--gold); font-size: 20px; }
