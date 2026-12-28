@@ -3,11 +3,11 @@
  * Moving to a new web address? Change BASE, run it, then resubmit sitemap.xml in Google Search Console. */
 'use strict';
 const BASE = 'https://mattpalmeris.github.io/island-rv-website/island-bound/', CHECKED = '27 December 2026', DATE = '2026-12-27';
-const V = '16'; // raise this when css, js or logos change, so browsers fetch the new ones
+const V = '17'; // raise this when css, js or logos change, so browsers fetch the new ones
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 global.window = {}; global.localStorage = { getItem: () => null, setItem: () => {} };
 ['places', 'campsites', 'ideas', 'rv', 'partners', 'routes', 'legs'].forEach(f => require(path.join(ROOT, 'js', f + '.js')));
-const { PLACES, LEGS, DUMPS, IDEAS, CAMP_KINDS, RV_FIT, PARTNERS, partnerLink } = window;
+const { PLACES, LEGS, DUMPS, IDEAS, STAYS, CAMP_KINDS, RV_FIT, PARTNERS, partnerLink } = window;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const find = id => PLACES.find(p => p.id === id), plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 const hours = min => { let m = Math.round(min / 5) * 5; const h = Math.floor(m / 60); m %= 60; return [h ? h + ' h' : '', m || !h ? m + ' min' : ''].filter(Boolean).join(' '); };
@@ -137,20 +137,20 @@ ${promo('guide-' + p.id)}`
 });
 
 /* ----- Itineraries ----- */
-const trips = IDEAS.map(t => { let at = t.start, day = 1; const st = t.stops.map(s => { const l = LEGS.get(at, s[0]), o = { p: find(s[0]), nights: s[1], l, from: day }; at = s[0]; day += s[1]; return o; }), home = LEGS.get(at, t.start); return { t, st, home, nights: day - 1, km: st.reduce((a, s) => a + s.l.km, home.km), min: st.reduce((a, s) => a + s.l.min, home.min), id: t.name.toLowerCase().replace(/\W+/g, '-') }; });
+const trips = IDEAS.map(t => { let at = t.start, day = 1; const st = t.stops.map(s => { const l = LEGS.get(at, s[0]), o = { p: find(s[0]), nights: s[1], camp: s[2], why: s[3], by: STAYS[s[4]], l, from: day }; at = s[0]; day += s[1]; return o; }), home = LEGS.get(at, t.start); return { t, st, home, nights: day - 1, km: st.reduce((a, s) => a + s.l.km, home.km), min: st.reduce((a, s) => a + s.l.min, home.min), id: t.name.toLowerCase().replace(/\W+/g, '-') }; });
 const code = x => 'trip-' + x.t.start[0] + '1-' + x.t.stops.map(s => String.fromCharCode(97 + PLACES.findIndex(p => p.id === s[0])) + s[1]).join('');
 write('vancouver-island-rv-itinerary.html', {
-  title: 'Vancouver Island RV Itinerary: 4 Routes, 6 to 14 Nights', crumb: 'RV itineraries', link: 'Vancouver Island RV itineraries', share: 'tofino',
-  desc: 'Four Vancouver Island RV itineraries with nights, distances, drive times and campgrounds for each stop. Open one in the planner and change it to suit you.',
+  title: `Vancouver Island RV Itinerary: ${trips.length} Routes, ${Math.min(...trips.map(x => x.nights))} to ${Math.max(...trips.map(x => x.nights))} Nights`, crumb: 'RV itineraries', link: 'Vancouver Island RV itineraries', share: 'tofino',
+  desc: `${trips.length} Vancouver Island RV itineraries with drive times and the campgrounds real campers recommend at each stop. Open one in the planner and change it.`,
   ld: trips.map(x => ({ '@type': 'TouristTrip', name: x.t.name + ', Vancouver Island', description: x.t.line, itinerary: { '@type': 'ItemList', itemListElement: x.st.map((s, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Place', name: s.p.name, geo: { '@type': 'GeoCoordinates', latitude: s.p.lngLat[1], longitude: s.p.lngLat[0] } } })) } })),
   body: `<h1>Vancouver Island RV itineraries</h1>
-<p class="lead">Four routes that work well in an RV, from ${Math.min(...trips.map(x => x.nights))} to ${Math.max(...trips.map(x => x.nights))} nights. Each one opens in the planner, where you can change the stops, nights and campgrounds.</p>
+<p class="lead">${trips.length} routes that work well in an RV, from ${Math.min(...trips.map(x => x.nights))} to ${Math.max(...trips.map(x => x.nights))} nights. Each stop has a campground that other campers recommend, with a link to their trip report. Open a route in the planner to change it.</p>
 <div class="scroll"><table><thead><tr><th>Route</th><th>Nights</th><th>Distance</th><th>Driving</th><th>Stops</th></tr></thead><tbody>${trips.map(x => `<tr><td><a href="#${x.id}">${esc(x.t.name)}</a></td><td>${x.nights}</td><td>${x.km.toLocaleString('en-CA')} km</td><td>${hours(x.min)}</td><td>${x.st.map(s => esc(s.p.name)).join(', ')}</td></tr>`).join('')}</tbody></table></div>
 ${trips.map(x => `<h2 id="${x.id}">${esc(x.t.name)}: ${x.nights} nights from ${esc(LEGS.name(x.t.start))}</h2>
 <p>${esc(x.t.line)}</p><img class="hero" src="../${x.t.photo}" srcset="${pics(x.t.photo)}" sizes="(max-width: 1000px) 94vw, 960px" alt="${esc(x.t.alt)}" loading="lazy" width="1000" height="440">
-${x.st.map(s => { const top = s.p.camps.filter(c => !c.more && !c.tentOnly).slice(0, 3).map(c => c.name); return `<h3>${s.nights === 1 ? 'Night ' + s.from : 'Nights ' + s.from + ' to ' + (s.from + s.nights - 1)}: <a href="${page(s.p.id)}">${esc(s.p.name)}</a></h3><p>${s.l.km ? `Drive ${s.l.km} km, about ${hours(s.l.min)}. ` : ''}${esc(s.p.todo.slice(0, 2).join('. '))}.${top.length ? ` Camp at ${esc(top.length > 1 ? top.slice(0, -1).join(', ') + ' or ' + top[top.length - 1] : top[0])}.` : ''}</p>`; }).join('')}
+${x.st.map(s => { const pick = s.p.camps.find(c => c.name === s.camp); if (!pick) throw new Error('No campground called ' + s.camp); const top = s.p.camps.filter(c => !c.more && !c.tentOnly && c !== pick).slice(0, 2).map(c => c.name); return `<h3>${s.nights === 1 ? 'Night ' + s.from : 'Nights ' + s.from + ' to ' + (s.from + s.nights - 1)}: <a href="${page(s.p.id)}">${esc(s.p.name)}</a></h3><p>${s.l.km ? `Drive ${s.l.km} km, about ${hours(s.l.min)}. ` : ''}${esc(s.p.todo.slice(0, 2).join('. '))}.</p><p><b>Where to camp:</b> <a href="${esc(pick.url)}" rel="noopener">${esc(pick.name)}</a>. ${esc(s.why)} <a href="${esc(s.by[1])}" rel="noopener">${esc(s.by[0])}</a>.${top.length ? ` Also nearby: ${esc(top.join(' and '))}.` : ''}</p>`; }).join('')}
 <p>The drive back to ${esc(LEGS.name(x.t.start))} is ${x.home.km} km, about ${hours(x.home.min)}.</p>
-<p class="do-now"><a class="btn main" href="../index.html#${code(x)}">Open this trip in the planner</a></p>`).join('')}
+<p class="do-now"><a class="btn main" href="../index.html#idea-${x.id}">Open this trip in the planner</a></p>`).join('')}
 <h2>Planning notes</h2>
 <ul><li>Drive times are for a car, without traffic or stops. Allow more in an RV, most of all on Highway 4 to Tofino and Highway 14 past Sooke.</li><li>Reserve the ferry with your full length, including bike racks and hitches.</li><li>Book campgrounds for July and August as early as you can.</li><li>Plan tank stops with the <a href="rv-dump-stations.html">list of dump stations</a>, and check <a href="rv-length-limits.html">RV length limits</a> before you book.</li></ul>
 ${promo('guide-itinerary')}`

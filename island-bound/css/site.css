@@ -415,3 +415,11 @@ footer::before { content: ""; display: block; height: 30px; background: var(--ba
 }
 .band > details > summary { flex-wrap: nowrap; } .band summary::after { margin-left: auto; }
 @media (max-width: 640px) { .band > details > summary { padding-inline: 16px; } .band summary h2 { flex: 1; } .band summary::after { margin-left: 0; } }
+
+/* Ready-made trips: one row you scroll sideways, with campers' picks folded inside */
+#cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 54px) / 3.6); align-items: start; padding-bottom: 12px; overflow-x: auto; scroll-snap-type: x proximity; }
+#cards .card { scroll-snap-align: start; }
+.stay { margin: 10px 0 4px; font-size: 15px; } .stay summary { padding: 6px 0; font-weight: 600; cursor: pointer; }
+.stay ul { margin: 4px 0 8px; padding: 0; list-style: none; } .stay li { padding: 8px 0; border-top: 1px solid var(--rule); line-height: 1.4; } .stay b { display: block; }
+@media (max-width: 1000px) { #cards { grid-auto-columns: 44%; } }
+@media (max-width: 640px) { #cards { grid-auto-columns: 82%; } }

@@ -257,6 +257,7 @@ window.PLACES = [
     lngLat: [-123.54835, 48.47993],
     side: "l",
     camps: [
+      { name: "Pedder Bay RV Resort", hookups: "Full hookups", at: "Metchosin", note: "A quiet marina resort on the ocean, about 40 minutes from downtown Victoria.", url: "https://pedderbay.com/rv-resort/rv-sites/" },
       { name: "Goldstream Park", hookups: "No hookups", at: "Langford", note: "Big cedars, 25 minutes from downtown Victoria.", url: "https://rlcparks.ca/parks/goldstream" },
       { name: "Island View Beach Regional Park", hookups: "No hookups", at: "Central Saanich", note: "Seasonal sites beside the beach. Shared drinking water. Book online.", url: "https://www.crd.ca/parks-recreation/find-park-or-trail/island-view-beach-regional-park" },
       { name: "Salish Seaside RV Resort (RV Haven)", hookups: "Full hookups", at: "", note: "By the water in Esquimalt, close to downtown.", url: "https://victoriarv.squarespace.com/rvresort" },
@@ -347,6 +348,8 @@ window.PLACES = [
     lngLat: [-126.83304, 50.545],
     side: "r",
     camps: [
+      { name: "Alder Bay RV Park", hookups: "Full hookups", at: "Between Port McNeill and Telegraph Cove", note: "On the ocean, with a beach, boat launch and laundry. Power is 15 or 30 amp.", url: "https://www.alderbay.com/" },
+      { name: "Forest Campground, Telegraph Cove Resort", hookups: "Full hookups, Power + water", at: "Telegraph Cove", note: "In the trees, a ten-minute walk from the boardwalk. Open May to September, with a dump station.", url: "https://telegraphcoveresort.com/campground/" },
       { name: "Cluxewe Resort", hookups: "Full hookups, Power + water, Power only", at: "Port McNeill", note: "On a pebble beach. Hookups vary, so check your exact site.", url: "https://cluxeweresort.com/rv-sites/" }
     ],
     todo: [
@@ -488,7 +491,8 @@ window.PLACES = [
     camps: [
       { name: "Gold River Municipal Campground", hookups: "No hookups", at: "Gold River", note: "On the river, about 5 km from the village, with pit toilets and fire pits.", url: "https://www.destinationgoldriver.ca/camping-picnics" },
       { name: "Muchalat Lake", hookups: "No hookups", at: "North of Gold River", note: "A lakeside recreation site with a beach, dock and boat launch.", url: "https://www.sitesandtrailsbc.ca/resource/REC0258" },
-      { name: "Cougar Creek", hookups: "No hookups", at: "Nootka Sound", note: "A popular fishing campground on Tlupana Inlet, reached by gravel road.", url: "https://www.sitesandtrailsbc.ca/resource/REC0471" }
+      { name: "Cougar Creek", hookups: "No hookups", at: "Nootka Sound", note: "A popular fishing campground on Tlupana Inlet, reached by gravel road.", url: "https://www.sitesandtrailsbc.ca/resource/REC0471" },
+      { name: "Moutcha Bay Resort", hookups: "Power + water", at: "Nootka Sound", note: "A fishing resort with a marina and restaurant, about 40 minutes past Gold River on rough gravel.", url: "https://www.nootkamarineadventures.com/resorts/moutcha-bay-resort/rv-and-camping/" }
     ],
     todo: [
       "Take the working freight boat into Nootka Sound",

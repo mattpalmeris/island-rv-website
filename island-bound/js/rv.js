@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var FIT = {
-    'Caycuse': 34, 'Ucluelet Campground': 42, 'Riverbend Resort': 45, 'Van Isle Cowichan RV Park': 45, 'Tsawaak RV Resort': 'all', 'Pine Point': 'all', 'Maple Grove': 'all', 'Lizard Lake Recreation Site': 'all', 'Fairy Lake Recreation Site': 'all',
+    'Caycuse': 34, 'Pedder Bay RV Resort': 59, 'Alder Bay RV Park': 'all', 'Moutcha Bay Resort': 'all', 'Ucluelet Campground': 42, 'Riverbend Resort': 45, 'Van Isle Cowichan RV Park': 45, 'Tsawaak RV Resort': 'all', 'Pine Point': 'all', 'Maple Grove': 'all', 'Lizard Lake Recreation Site': 'all', 'Fairy Lake Recreation Site': 'all',
     'Gosling Lake': 'small', 'Gosling Lake North': 'small', 'Dogwood Bay': 'small', 'Burnt Beach': 'small', 'Big Bay': 'small', 'Smelt Bay Park': 'small',
     'Arden Creek': 'none', 'Stella Bay': 'none', 'McCreight Lake': 'none', 'Brittany Bay': 'none'
   };

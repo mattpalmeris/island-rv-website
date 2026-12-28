@@ -290,13 +290,15 @@
   /* ----- Ideas ----- */
   $('cards').innerHTML = IDEAS.map(function (d, i) {
     var t = totals(clean({ start: d.start, stops: d.stops.map(function (s) { return { id: s[0], nights: s[1] }; }) }));
-    return '<article class="card"><img src="' + d.photo + '" srcset="' + window.photoSet(d.photo) + '" sizes="(max-width: 640px) 82vw, (max-width: 1000px) 46vw, 290px" alt="' + esc(d.alt) + '" width="1000" height="667" loading="lazy" decoding="async"><div><h3>' + esc(d.name) + '</h3><p class="fig">' + plural(t.nights, 'night') + ', ' + t.km.toLocaleString('en-CA') + ' km</p><p class="via">From ' + esc(LEGS.name(d.start)) + ': ' + d.stops.map(function (s) { return esc(find(s[0]).name); }).join(', ') + '</p><button class="btn main" id="idea' + i + '" data-idea="' + i + '">Use this trip</button></div></article>';
+    return '<article class="card"><img src="' + d.photo + '" srcset="' + window.photoSet(d.photo) + '" sizes="(max-width: 640px) 82vw, (max-width: 1000px) 46vw, 290px" alt="' + esc(d.alt) + '" width="1000" height="667" loading="lazy" decoding="async"><div><h3>' + esc(d.name) + '</h3><p class="fig">' + plural(t.nights, 'night') + ', ' + t.km.toLocaleString('en-CA') + ' km</p><p class="via">From ' + esc(LEGS.name(d.start)) + ': ' + d.stops.map(function (s) { return esc(find(s[0]).name); }).join(', ') + '</p><details class="stay"><summary>Where campers stay</summary><ul>' + d.stops.map(function (s) { var w = window.STAYS[s[4]]; return '<li><b>' + esc(s[2]) + '</b> ' + esc(s[3]) + ' <a href="' + esc(w[1]) + '" target="_blank" rel="noopener">' + esc(w[0]) + '</a></li>'; }).join('') + '</ul></details><button class="btn main" id="idea' + i + '" data-idea="' + i + '">Use this trip</button></div></article>';
   }).join('');
   $('cards').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-idea]'); if (!b) return; var d = IDEAS[b.dataset.idea];
-    change(function () { trip = clean({ start: d.start, date: trip.date, stops: d.stops.map(function (s) { return { id: s[0], nights: s[1] }; }) }); });
-    map.start(trip.start); $('plan').scrollIntoView();
+    var b = e.target.closest('[data-idea]'); if (b) use(IDEAS[b.dataset.idea]);
   });
+  function use(d) {
+    change(function () { trip = clean({ start: d.start, date: trip.date, stops: d.stops.map(function (s) { return { id: s[0], nights: s[1], camp: s[2] }; }) }); });
+    map.start(trip.start); $('plan').scrollIntoView();
+  }
 
   // For extras.js
   window.TRIP = {
@@ -308,6 +310,8 @@
   /* ----- Start ----- */
   try { trip = clean(JSON.parse(localStorage.getItem(KEY) || localStorage.getItem(OLD))); } catch (e) { /* nothing saved */ }
   function linked(jump) {
+    var w = /^#idea-([a-z-]+)$/.exec(location.hash), d = w && IDEAS.filter(function (x) { return x.name.toLowerCase().replace(/\W+/g, '-') === w[1]; })[0]; // from the itineraries guide
+    if (d) { history.replaceState(null, '', location.pathname + location.search + '#plan'); return use(d); }
     var t = read(location.hash); if (!t || !t.stops.length) return;
     if (trip.stops.length) undo = copyOf();
     trip = t; save(); map.start(trip.start); draw(); if (jump) requestAnimationFrame(function () { $('plan').scrollIntoView(); });
