@@ -13,7 +13,7 @@ A static trip-planning site for Vancouver Island. Upload the folder to any web h
 - `share/`: the pictures shown when a page is shared
 - `js/routes.js`, `js/legs.js`: the roads, and the drive between any two places
 - `js/map.js`, `js/van.js`: the map and the 3D van, adapted from Hudson Palmer's map for the Island RV website
-- `logo/`: `main` (name on the road), `wide` (header, van side), `icon` (browser and app)
+- `logo/`: `wide` (header), `main` (stacked, footer), `icon` (browser and app), `one-colour` (decals, shirts). The `-white` ones go on dark backgrounds. Lettering is Caprasimo and Righteous, already turned into shapes
 - `css/site.css`: colours and layout
 
 Areas are grouped by `window.REGIONS` at the end of `js/places.js`. Add new areas at the end of `PLACES`, because shared trip links count on the order.

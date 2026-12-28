@@ -14,7 +14,7 @@ a { color: var(--bark); text-underline-offset: 3px; }
 
 .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 60px; padding: 0 20px; background: var(--page); }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: 22px; font-weight: 700; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
-.top .brand img { display: block; width: auto; height: 46px; }
+.top .brand img { display: block; width: auto; height: 50px; }
 .top nav { display: flex; align-items: center; gap: 4px; }
 .top nav a { padding: 10px 14px; color: var(--ink); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .top nav .wide:hover { text-decoration: underline; }
@@ -307,4 +307,14 @@ footer p + p { margin-top: 6px; }
   .guide td, .guide td:last-child { min-width: 0; padding: 1px 0; border: 0; }
   .guide td:first-child { font-size: 18px; font-weight: 600; }
   .guide td:not(:first-child):not(:last-child)::before { content: attr(data-l) ": "; color: var(--soft); }
+}
+
+/* Room for the wide logo on a phone */
+@media (max-width: 480px) {
+  .top { gap: 8px; }
+  .top nav { flex: none; }
+  .top .menu summary, .top .cart { white-space: nowrap; }
+  .top .menu summary { display: flex; align-items: center; padding-inline: 6px; }
+  .top .brand { flex: 0 1 190px; min-width: 0; }
+  .top .brand img { width: 100%; height: auto; }
 }
