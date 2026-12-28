@@ -29,5 +29,26 @@
     })
   };
   const user = { id: async () => 'visitor', canEdit: async () => true };
-  window.claude = { use: async n => n === 'db' ? db : n === 'user' ? user : null };
+  // Uploaded photos go in IndexedDB, which holds far more than localStorage.
+  const urls = new Map();
+  window.rvmePhoto = id => urls.get(id);
+  const open = new Promise((ok, no) => {
+    const r = indexedDB.open('rvmeDemo', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('photos');
+    r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+  });
+  const ready = open.then(d => new Promise(ok => {
+    const c = d.transaction('photos').objectStore('photos').openCursor();
+    c.onsuccess = () => { const x = c.result; if (!x) return ok(true); urls.set(x.key, URL.createObjectURL(x.value)); x.continue(); };
+    c.onerror = () => ok(true);
+  })).catch(() => false);
+  const assets = {
+    upload: async blob => {
+      const id = 'demo' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10), d = await open;
+      await new Promise((ok, no) => { const t = d.transaction('photos', 'readwrite'); t.objectStore('photos').put(blob, id); t.oncomplete = ok; t.onerror = t.onabort = () => no(t.error); });
+      urls.set(id, URL.createObjectURL(blob));
+      return { id, url: urls.get(id) };
+    }
+  };
+  window.claude = { use: async n => { const photos = await ready; return n === 'db' ? db : n === 'user' ? user : n === 'assets' && photos ? assets : null; } };
 })();
