@@ -354,33 +354,11 @@
     }
     function showList() {
       var rows = function (r) { return places.filter(function (p) { return r.areas.indexOf(p.id) >= 0; }).sort(function (a, b) { return a.min - b.min; }); };
-      var regions = window.REGIONS.map(function (r) { return { id: r.id, name: r.name, list: rows(r) }; }).sort(function (a, b) { return a.list[0].min - b.list[0].min; });
-      swap('<div class="irvm-listhead"><h2>Camping areas</h2><p><label for="trip-start">Nearest first, starting from</label> <select id="trip-start">' + window.areaOptions(start) + '</select></p></div>' + regions.map(function (r) { var many = r.list.length > 1; return (many ? '<details class="irvm-fold" data-region="' + r.id + '"' + (r.id === pinned ? ' open' : '') + '><summary><h3 class="irvm-region">' + esc(r.name) + '</h3><span>' + r.list.length + ' areas</span></summary>' : '') + '<ul class="irvm-list' + (many ? '' : ' irvm-lone') + '">' + r.list.map(function (p) {
+      var regions = window.REGIONS.map(function (r) { return { name: r.name, list: rows(r) }; }).sort(function (a, b) { return a.list[0].min - b.list[0].min; });
+      swap('<div class="irvm-listhead"><h2>Camping areas</h2><p><label for="trip-start">Nearest first, starting from</label> <select id="trip-start">' + window.areaOptions(start) + '</select></p></div>' + regions.map(function (r) { return '<h3 class="irvm-region">' + esc(r.name) + '</h3><ul class="irvm-list">' + r.list.map(function (p) {
         return '<li><button type="button" class="irvm-item" data-go="' + esc(p.id) + '"><span><b>' + esc(p.name) + '</b><span>' + esc(p.tagline) + '</span></span><span class="irvm-dist">' + (p.km ? '<b>' + p.km + ' km</b>' + driveTime(p.min) : 'You’re here') + '</span></button></li>';
-      }).join('') + '</ul>' + (many ? '</details>' : ''); }).join('') + credits(places.map(function (p) { return [p.name, p.photos[0]]; }), 'Map photo credits'));
+      }).join('') + '</ul>'; }).join('') + credits(places.map(function (p) { return [p.name, p.photos[0]]; }), 'Map photo credits'));
     }
-    /* The list shows only the regions. A mouse over one opens it, and leaving the panel closes it again.
-     * A click, tap or key keeps one open. Nothing above the pointer ever closes while the mouse is here, so the list never slides out from under it. */
-    var pinned = null, wait = 0;
-    function folds() { return [].slice.call(view.querySelectorAll('.irvm-fold')); }
-    function peek(d) {
-      var all = folds(), at = all.indexOf(d);
-      all.forEach(function (x, i) { if (i === at) x.open = true; else if (i > at && x.dataset.region !== pinned) x.open = false; });
-    }
-    panel.addEventListener('pointerover', function (e) {
-      if (e.pointerType !== 'mouse') return; clearTimeout(wait);
-      var d = e.target.closest('.irvm-fold'); if (d && !d.open) wait = setTimeout(function () { peek(d); }, 130);
-    });
-    panel.addEventListener('pointerleave', function (e) {
-      if (e.pointerType !== 'mouse') return; clearTimeout(wait);
-      wait = setTimeout(function () { folds().forEach(function (x) { if (x.dataset.region !== pinned && !x.contains(document.activeElement)) x.open = false; }); }, 450);
-    });
-    panel.addEventListener('click', function (e) {
-      var s = e.target.closest('.irvm-fold > summary'); if (!s) return; e.preventDefault(); clearTimeout(wait);
-      var d = s.parentNode, top = s.getBoundingClientRect().top; pinned = d.open && d.dataset.region === pinned ? null : d.dataset.region;
-      folds().forEach(function (x) { x.open = x.dataset.region === pinned; });
-      var by = s.getBoundingClientRect().top - top; if (by) { panel.scrollTop += by; by = s.getBoundingClientRect().top - top; if (by) window.scrollBy({ top: by, behavior: 'instant' }); } // keep what was tapped in place
-    });
     function showDrive(p) {
       swap('<div class="irvm-drivebody"><p>' + esc(LEGS.name(p.from)) + ' to</p><h3>' + esc(p.name) + '</h3><p class="irvm-odo"><b>0</b> of ' + p.km + ' km</p><div class="irvm-track"><i></i></div><button type="button" class="irvm-btn irvm-btn-line" data-do="skip">Skip the drive</button><p class="irvm-blurb">' + esc(p.blurb) + '</p></div>');
     }
@@ -507,7 +485,6 @@
     function home(focus) {
       var was = current; if (popup) { popup.remove(); popup = null; } stop(); current = null; HQ = LEGS.point(start); aimAll(start); tell(null); leave(); mode('idle'); kmEl.classList.remove('is-shown');
       Object.keys(pins).forEach(function (k) { pins[k].classList.remove('is-on'); });
-      if (was) pinned = (window.REGIONS.filter(function (r) { return r.areas.length > 1 && r.areas.indexOf(was.id) >= 0; })[0] || {}).id || null;
       showList();
       if (map) {
         var park = function () { setRoute(null); pose.route = null; pose.parked = 0; pose.at = null; vanEl.classList.remove('is-out'); placeVan(); };
