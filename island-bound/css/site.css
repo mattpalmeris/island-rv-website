@@ -142,7 +142,7 @@ footer p + p { margin-top: 6px; }
   .irvm .irvm-head { padding: 18px 16px 12px; }
   .irvm .irvm-frame { overflow: visible; scroll-margin-top: 60px; }
   .irvm .irvm-stage { height: min(60svh, 520px); }
-  .irvm:not(.no-map) .irvm-panel { margin: 0 12px; border-radius: 16px; }
+  .irvm:is(.no-map, :not(.no-map)) .irvm-panel { margin: 0 12px; border-radius: 16px; }
   .irvm .irvm-view { border-radius: 16px; overflow: hidden; }
   .ride { right: 60px; }
 }
