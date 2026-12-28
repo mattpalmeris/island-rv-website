@@ -197,6 +197,7 @@
     return on[c.kind] && (!near || p.id === near || inRegion(near, p.id)) && (!q || c.name.toLowerCase().indexOf(q) >= 0) && (!$('savedOnly').checked || saved[c.name]) && (!$('tentOnly').checked || c.tentOnly || c.tents) &&
       (!$('reach').checked || (!c.closed && c.access !== '4x4' && ($('tentOnly').checked || (RV.get().type ? RV.fit(c).k !== 'no' : !c.tentOnly))));
   }
+  var allAreas = false; $('allAreas').addEventListener('click', function () { allAreas = true; list(); var d = $('campList').children[6]; if (d) d.firstChild.focus({ preventScroll: true }); });
   function list() {
     var n = 0, narrow = $('q').value.trim() || $('near').value;
     $('campList').innerHTML = [].concat.apply([], window.REGIONS.map(function (r) { return r.areas.map(find); })).map(function (p) {
@@ -205,6 +206,9 @@
         var c = r.c; return '<li><div><h3><a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.name) + '</a></h3><p class="kind"><i style="background:' + KINDS[c.kind].color + '"></i>' + KINDS[c.kind].name + (c.sites ? ', ' + plural(c.sites, /^(Ruckle|Montague)/.test(c.name) ? 'drive-in site' : 'site') : '') + (c.tents && RV.get().type !== 'tent' ? (/^(Ruckle|Montague)/.test(c.name) ? ', plus ' : ', including ') + esc(c.tents.charAt(0).toLowerCase() + c.tents.slice(1)) : '') + (c.more ? '' : c.hookups ? '. ' + esc(c.hookups) : '') + '</p>' + fitLine(c) + '<p>' + esc(RV.get().type === 'tent' ? c.note.replace(/ ?(Check the longest RV or trailer it takes|Road access is listed for motorhomes. Check your length|Ask whether it suits your RV)\./, '') : c.note) + '</p>' + window.PARK_ALERTS.html(c) + (c.delivers ? '<p class="bring"><a href="' + esc(window.partnerLink(window.PARTNERS[0].delivers, 'delivery')) + '" target="_blank" rel="noopener">Island RV can deliver a trailer here</a></p>' : '') + '</div><div class="acts"><button class="btn" data-add-camp="' + esc(c.name) + '" data-area="' + p.id + '">Add to trip</button>' + (c.lngLat ? '<button class="btn" data-spot="' + r.i + '" data-area="' + p.id + '">On the map</button>' : '') + '<button class="btn heart" data-save="' + esc(c.name) + '" aria-pressed="' + !!saved[c.name] + '">' + (saved[c.name] ? 'Saved' : 'Save') + '</button></div></li>';
       }).join('') + '</ul></details>';
     }).join('');
+    // On a phone, a handful of areas and a button for the rest
+    var rows = $('campList').children.length; $('campList').classList.toggle('is-short', !narrow && !allAreas && rows > 6); $('allAreas').hidden = !!narrow || allAreas || rows < 7; $('allAreas').textContent = 'Show all ' + rows + ' areas';
+    if ($('tentOnly').checked || $('savedOnly').checked || Object.keys(on).some(function (k) { return !on[k]; })) $('moreFilters').open = true;
     $('found').textContent = n ? plural(n, 'campground') : 'No campgrounds match. Try clearing the search or a filter.';
     root.campFilter = wanted; if (map.filter) map.filter(wanted); showFilter();
   }
@@ -264,6 +268,7 @@
 
   /* ----- Dump stations ----- */
   function dumpRow(d) { return '<li><b>' + esc(d.name) + '</b><span>' + esc(d.cost) + (d.when ? '. ' + esc(d.when) : '') + '</span><span>' + esc(d.where) + '</span><a href="' + esc(d.link) + '" target="_blank" rel="noopener">' + (d.ok ? 'Check it’s open' : 'Find it on Google Maps') + '</a></li>'; }
+  $('dumpCount').textContent = plural(window.DUMPS.length, 'place');
   $('dumpOk').innerHTML = window.DUMPS.filter(function (d) { return d.ok; }).map(dumpRow).join('');
   $('dumpMaybe').innerHTML = window.DUMPS.filter(function (d) { return !d.ok; }).map(dumpRow).join('');
 

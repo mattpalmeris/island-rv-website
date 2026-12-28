@@ -3,7 +3,7 @@
  * Moving to a new web address? Change BASE, run it, then resubmit sitemap.xml in Google Search Console. */
 'use strict';
 const BASE = 'https://mattpalmeris.github.io/island-rv-website/island-bound/', CHECKED = '27 December 2026', DATE = '2026-12-27';
-const V = '14'; // raise this when css, js or logos change, so browsers fetch the new ones
+const V = '15'; // raise this when css, js or logos change, so browsers fetch the new ones
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 global.window = {}; global.localStorage = { getItem: () => null, setItem: () => {} };
 ['places', 'campsites', 'ideas', 'rv', 'partners', 'routes', 'legs'].forEach(f => require(path.join(ROOT, 'js', f + '.js')));
@@ -230,14 +230,13 @@ write('index.html', {
 const home = path.join(ROOT, 'index.html'); let h = fs.readFileSync(home, 'utf8');
 const old = (h.match(/rel="canonical" href="([^"]*)"/) || [])[1]; h = h.split(old).join(BASE);
 h = h.replace(/<!-- guides:start -->[\s\S]*?<!-- guides:end -->/, `<!-- guides:start -->
-  <section class="guides" aria-labelledby="guides-h">
-    <div class="in">
-      <h2 id="guides-h">Vancouver Island camping guides</h2>
+  <section id="guides" class="band b2 guides" aria-labelledby="guides-h">
+    <details><summary><h2 id="guides-h">Vancouver Island camping guides</h2><span>${topics.length + areas.length} guides</span></summary><div class="in">
       <h3>Plan the trip</h3>
       ${links(topics, 'guides/')}
       <h3>Camping by area</h3>
       ${links(areas, 'guides/')}
-    </div>
+    </div></details>
   </section>
   <!-- guides:end -->`);
 // The heading and the list of areas, in the page itself, so they show at once and search engines can read them. map.js draws over them.

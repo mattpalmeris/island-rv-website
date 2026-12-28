@@ -59,10 +59,11 @@
   function draw() {
     var t = T.get(), box = $('ready'), keep = document.activeElement && document.activeElement.id; if (!t.stops.length) { box.innerHTML = ''; return; }
     var L = list(t), n = L.filter(function (x) { return done[x.k]; }).length, d = t.date ? away(t.date) : null;
-    box.innerHTML = '<div class="ready"><div class="ready-top"><h3>Get ready</h3><p>' + (d > 1 ? '<b>' + d + ' days to go.</b> ' : d === 1 ? '<b>You leave tomorrow.</b> ' : d === 0 ? '<b>You leave today.</b> ' : '') + n + ' of ' + L.length + ' done</p></div>' +
+    var was = box.querySelector('details'), open = was ? was.open : false;
+    box.innerHTML = '<details class="ready"' + (open ? ' open' : '') + '><summary class="ready-top"><h3>Get ready</h3><p>' + (d > 1 ? '<b>' + d + ' days to go.</b> ' : d === 1 ? '<b>You leave tomorrow.</b> ' : d === 0 ? '<b>You leave today.</b> ' : '') + n + ' of ' + L.length + ' done</p></summary>' +
       '<progress max="' + L.length + '" value="' + n + '" aria-label="Trip preparation">' + n + ' of ' + L.length + '</progress><ul>' + L.map(function (x, i) {
         return '<li><label for="rd' + i + '"><input type="checkbox" id="rd' + i + '" data-k="' + esc(x.k) + '"' + (done[x.k] ? ' checked' : '') + '><span>' + esc(x.t) + '</span></label><a href="' + esc(x.a) + '"' + (x.a[0] === '#' ? '' : ' target="_blank" rel="noopener"') + '>' + esc(x.l) + '</a></li>';
-      }).join('') + '</ul>' + (top ? '<div class="ready-do"><button class="btn" type="button" id="share">Share this trip</button>' + (t.date ? '<button class="btn" type="button" id="ics">Add to my calendar</button>' : '<p>Set a first day to get a countdown and calendar dates.</p>') + '</div>' : '') + '</div>';
+      }).join('') + '</ul>' + (top ? '<div class="ready-do"><button class="btn" type="button" id="share">Share this trip</button>' + (t.date ? '<button class="btn" type="button" id="ics">Add to my calendar</button>' : '<p>Set a first day to get a countdown and calendar dates.</p>') + '</div>' : '') + '</details>';
     if (keep && /^rd/.test(keep) && $(keep)) $(keep).focus({ preventScroll: true });
   }
   $('ready').addEventListener('change', function (e) {
@@ -95,6 +96,12 @@
   /* ----- "Add Tofino to my trip" links from the guides ----- */
   function add() { var m = /^#add-([a-z-]+)$/.exec(location.hash); if (!m || !find(m[1])) return; T.add(m[1]); history.replaceState(null, '', location.pathname + location.search + '#plan'); requestAnimationFrame(function () { $('plan').scrollIntoView(); }); }
   window.addEventListener('hashchange', add); add();
+
+  /* ----- Folded sections open when a link leads to them ----- */
+  function unfold(hash) { var el = /^#[a-z-]+$/.test(hash) && document.querySelector('.band' + hash + ' > details'); if (el) el.open = true; }
+  document.addEventListener('click', function (e) { var a = e.target.closest('a[href^="#"]'); if (a) unfold(a.getAttribute('href')); }, true);
+  window.addEventListener('hashchange', function () { unfold(location.hash); });
+  if (/^#(dumps|guides|know)$/.test(location.hash)) { unfold(location.hash); requestAnimationFrame(function () { document.querySelector(location.hash).scrollIntoView(); }); }
 
   /* ----- Phone menu: close it after a choice or a tap elsewhere ----- */
   document.addEventListener('click', function (e) { var m = document.querySelector('.menu[open]'); if (m && (!m.contains(e.target) || e.target.closest('a'))) m.open = false; });

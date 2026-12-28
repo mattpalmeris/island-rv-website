@@ -9,7 +9,7 @@ h1, h2, h3, p, dl, dd, ol { margin: 0; padding: 0; }
 h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.05; letter-spacing: -.02em; }
 a { color: var(--bark); text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; }
-.in { max-width: 1240px; margin: 0 auto; padding: clamp(44px, 6vw, 76px) 20px; }
+.in { max-width: 1240px; margin: 0 auto; padding: clamp(32px, 4.5vw, 56px) 20px; }
 .sub { margin-top: 8px; color: var(--soft); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
@@ -389,3 +389,36 @@ footer::before { content: ""; display: block; height: 30px; background: var(--ba
 .irvm-more .palert summary::after, .find .palert summary::after { content: none; } .palert details[open] summary { list-style-type: disclosure-open; }
 .find .palert details { margin: 0; padding: 0; background: none; border: 0; }
 .palert ul, .find .palert ul { margin: 4px 0 6px; padding-left: 20px; display: block; list-style: disc; } .palert li, .find .palert li { display: list-item; font-size: 15px; margin: 0; padding: 2px 0; background: none; border: 0; }
+
+/* Shorter page: reference sections fold into the logo's three stripes */
+.band > details > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; max-width: 1240px; min-height: 68px; margin: 0 auto; padding: 14px 20px; list-style: none; cursor: pointer; }
+.band summary::-webkit-details-marker { display: none; }
+.band summary h2 { font-size: clamp(21px, 2.4vw, 28px); color: inherit; } .band summary span { font-size: 16px; font-weight: 600; }
+.band summary::after { content: ""; flex: none; width: 11px; height: 11px; margin: -5px 6px 0 auto; border: solid; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.band details[open] > summary::after { margin-top: 5px; transform: rotate(-135deg); }
+.band > details > summary:focus-visible { outline: 3px solid currentColor; outline-offset: -6px; }
+.band.b1 { color: #fff; background: var(--brick); } .band.b2 { color: var(--ink); background: var(--orange); } .band.b3 { color: var(--ink); background: var(--gold); }
+.band .in { max-width: none; padding: 28px max(20px, calc((100vw - 1240px) / 2 + 20px)); color: var(--ink); background: var(--page); }
+.band .in h3:first-child { margin-top: 0; } .band .know dl { margin: 0; } .band .know a { color: var(--ink); }
+.ready summary { list-style: none; cursor: pointer; } .ready summary::-webkit-details-marker { display: none; }
+.ready summary p { margin-left: auto; } .ready summary { align-items: center; justify-content: flex-start; }
+.ready summary::after { content: ""; flex: none; width: 10px; height: 10px; margin: -5px 4px 0 6px; border: solid var(--brick); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.ready[open] summary::after { margin-top: 5px; transform: rotate(-135deg); }
+.find .more-f { flex: 1 1 100%; border: 0; } .find .more-f summary { display: inline-flex; min-height: 44px; padding: 8px 0; font-size: 17px; } .find .more-f summary::after { margin-left: 12px; }
+.more-f .tick { margin-top: 12px; }
+#allAreas { display: none; margin-top: 16px; }
+.insta { margin-top: 0; padding-top: 0; }
+@media (min-width: 900px) { #campList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; align-items: start; } #campList > details[open] { grid-column: 1 / -1; } }
+@media (max-width: 860px) {
+  /* One line per place in the map's list */
+  .irvm .irvm-list .irvm-item > span:first-child > span { display: none; }
+  .irvm .irvm-list .irvm-dist { display: flex; gap: 8px; align-items: baseline; } .irvm .irvm-list .irvm-dist b { font-size: 16px; }
+  .irvm .irvm-list button.irvm-item, .irvm .irvm-list a.irvm-item { min-height: 46px; padding-block: 8px; }
+}
+@media (max-width: 640px) {
+  .find #campList > details > summary { min-height: 50px; padding-block: 10px; font-size: 19px; }
+  #campList.is-short > details:nth-child(n+7) { display: none; } #allAreas:not([hidden]) { display: inline-flex; width: 100%; }
+  .stop img { height: 110px; }
+}
+.band > details > summary { flex-wrap: nowrap; } .band summary::after { margin-left: auto; }
+@media (max-width: 640px) { .band > details > summary { padding-inline: 16px; } .band summary h2 { flex: 1; } .band summary::after { margin-left: 0; } }
