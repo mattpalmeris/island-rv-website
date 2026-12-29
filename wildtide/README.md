@@ -2,7 +2,7 @@
 
 Static site for www.wildtide.ca. Edit the words in `tools/build.py`, then run `python3 tools/build.py`.
 
-- `play.js`: the map, season picker, quiz and ocean sound on the home page. `node wildtide/tools/make-map.js` (from the repository root) rebakes the map.
+- `play.js`: the map, season picker and quiz on the home page. `node wildtide/tools/make-map.js` (from the repository root) rebakes the map.
 - Tide times are linked, not shown: the Canadian Hydrographic Service licence bars commercial use of its data without permission.
 - Preview builds carry a `noindex` tag. When the domain is pointed here, run `python3 tools/build.py --live`.
 - The trip request form opens an email to adventure@wildtide.ca. Nothing is stored.

@@ -57,14 +57,4 @@ function done(){var days=[3,5,7,10][ans[0]],trip=days,e=(ans[1]===0?2:ans[1]===1
   if(ans[1]===0)tick('Interests','Surfing');if(ans[2]===1)tick('Interests','Hiking');tick('Sleeping',Q[3][1][ans[3]]);tick('Places',{3:'West coast',5:'North Island'}[trip]||'Both')};
  box.focus({preventScroll:true})}
 $('.go',box).onclick=ask;
-/* ---- ocean sound, made in the browser ---- */
-var b=$('.sound'),AC=window.AudioContext||window.webkitAudioContext,c;
-if(AC){b.hidden=false;b.onclick=function(){
- if(!c){c=new AC();var n=c.sampleRate*6,bf=c.createBuffer(2,n,c.sampleRate);for(var ch=0;ch<2;ch++){var d=bf.getChannelData(ch),l=0;for(var i=0;i<n;i++){l=(l+.03*(Math.random()*2-1))/1.03;d[i]=l*4}for(i=0;i<4000;i++)d[i]=d[i]*i/4000+d[n-4000+i]*(1-i/4000)}
-  var out=c.createGain();out.gain.value=.5;out.connect(c.destination);
-  [[.085,700,.5],[.061,1500,.22]].forEach(function(w){var s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),o=c.createOscillator(),og=c.createGain();s.buffer=bf;s.loop=true;s.loopEnd=(n-4000)/c.sampleRate;f.type='lowpass';f.frequency.value=w[1];g.gain.value=w[2];o.frequency.value=w[0];og.gain.value=w[2]*.8;o.connect(og);og.connect(g.gain);s.connect(f);f.connect(g);g.connect(out);s.start();o.start()});
-  set(true);return}
- if(c.state==='running'){c.suspend();set(false)}else{c.resume();set(true)}};
- document.addEventListener('visibilitychange',function(){if(document.hidden&&c&&c.state==='running'){c.suspend();set(false)}})}
-function set(v){b.setAttribute('aria-pressed',v);b.textContent=v?'Stop the ocean':'Play the ocean'}
 })();

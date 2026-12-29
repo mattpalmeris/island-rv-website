@@ -39,7 +39,7 @@ def page(path, title, desc, body, hero_img=False):
 <link rel="canonical" href="{SITE}{path}"><link rel="icon" href="{root}img/icon.png"><meta name="theme-color" content="#123b3a">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{SITE}img/share.jpg"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{path}">
 <link rel="preload" href="{root}fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>{pre}
-<link rel="stylesheet" href="{root}site.css?v=4"><script type="application/ld+json">{ld}</script></head>
+<link rel="stylesheet" href="{root}site.css?v=5"><script type="application/ld+json">{ld}</script></head>
 <body class="{'home' if not path else 'inner'}"><a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="mark" href="{root or './'}"><img src="{root}img/logo-light.webp" width="595" height="596" alt="Wild Tide, home"></a>
 <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main">{nav}<a class="btn" href="{root or './'}#request">Plan my trip</a></nav></header>
@@ -48,7 +48,7 @@ def page(path, title, desc, body, hero_img=False):
 <div><p class="big">Vancouver Island. Wild. Yours.</p><p><a href="tel:{TEL}">{PHONE}</a><br><a href="mailto:{MAIL}">{MAIL}</a></p></div>
 <div><p>Wild Tide designs self-guided Vancouver Island experiences. If part of your trip needs a licensed operator, such as a boat trip or a surf lesson, we’ll tell you who runs it before you commit.</p>
 <p>Vancouver Island is the home of the Kwakwa̱ka̱ʼwakw, Nuu-chah-nulth and Coast Salish peoples.</p><p>© 2026 Wild Tide</p></div></div></footer>
-<script src="{root}site.js?v=3" defer></script>{"" if path else "<script src=play.js?v=1 defer></script>"}</body></html>'''
+<script src="{root}site.js?v=3" defer></script>{"" if path else "<script src=play.js?v=2 defer></script>"}</body></html>'''
     d = os.path.join(OUT, path); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w').write(doc)
 
@@ -173,7 +173,7 @@ FORM = f'''<section id="request" class="request"><div class="wrap"><div class="r
 </form></div></section>'''
 
 home = f'''<section class="hero"><picture><source media="(max-width:699px)" srcset="img/sunset-driftwood-tall.webp"><img src="img/sunset-driftwood.webp" width="1399" height="786" alt="Sunset behind a forested headland, with driftwood scattered over an empty beach" fetchpriority="high"></picture>
-<div class="hero-in"><img class="badge" src="img/logo-light.webp" width="595" height="596" alt="Wild Tide Vancouver Island Adventures"><div><h1>Your friend on the wild side of the island</h1><p>Surf, forest and empty beaches on Vancouver Island’s west coast and north end. You bring the days. We put the whole experience together, and you explore it at your own pace.</p><div class="hero-act"><a class="btn" href="#trips">Pick your days</a><button type="button" class="sound" aria-pressed="false" hidden>Play the ocean</button></div></div></div>{SWELL}</section>
+<div class="hero-in"><img class="badge" src="img/logo-light.webp" width="595" height="596" alt="Wild Tide Vancouver Island Adventures"><div><h1>Your friend on the wild side of the island</h1><p>Surf, forest and empty beaches on Vancouver Island’s west coast and north end. You bring the days. We put the whole experience together, and you explore it at your own pace.</p><a class="btn" href="#trips">Pick your days</a></div></div>{SWELL}</section>
 <section class="how wrap"><h2>Your trip, your pace, our island</h2><div class="how-grid"><p class="lead">Nobody marches you down a trail. We’re your local liaison: we listen, build the experience around you, and set you up to enjoy it on your own terms.</p>
 <ol class="steps"><li><h3>You tell us the rough idea</h3><p>Days, people, what you love, what you’d rather skip.</p></li><li><h3>We talk and shape it</h3><p>By phone or email. We work out the tides, roads, seasons and stops.</p></li><li><h3>You go, with us behind you</h3><p>You head out with a plan made for you, and local support from people who know the place.</p></li></ol></div></section>
 <section id="trips" class="trips"><div class="wrap"><h2>How long have you got?</h2><p class="lead">The longer the board, the longer the trip. Pick one as a starting point, then change anything you like.</p></div>
