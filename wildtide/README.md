@@ -6,5 +6,5 @@ Static site for www.wildtide.ca. Edit the words in `tools/build.py`, then run `p
 - The trip request form opens an email to adventure@wildtide.ca. Nothing is stored.
 - When moving the domain, change only the web records. Leave the MX (mail) records alone so the email keeps working.
 - Beach, urchin and bottle photos are from the original Wild Tide site. Other photos keep their credits (`CREDIT` in `tools/build.py`).
-- Wording: Wild Tide is a planner and liaison. Don't write "guide" for our own service, and don't name a Nation or business as a partner without its written okay.
+- Wording: Wild Tide offers self-guided experiences and acts as liaison. Don't list or promote other tour companies. Don't write "guide" for our own service, and don't name a Nation or business as a partner without its written okay.
 - Don't add First Nations designs or art unless commissioned from the artist.
