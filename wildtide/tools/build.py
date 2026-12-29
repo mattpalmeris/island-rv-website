@@ -10,8 +10,8 @@ PHONE, TEL, MAIL = '(250) 465-8530', '+12504658530', 'adventure@wildtide.ca'
 NAV = [('', 'Trips', '#trips'), ('surfing/', 'Surfing', ''), ('hiking/', 'Hiking', ''), ('mountain-biking/', 'Biking', ''), ('first-nations/', 'First Nations', ''), ('about/', 'About', '')]
 
 SWELL = '''<svg class="swell" viewBox="0 0 1440 206" preserveAspectRatio="none" aria-hidden="true">
-<path fill="#f6b24f" d="M0 70C200 10 420 10 700 62s520 70 740 6V206H0z"/><path fill="#e8803a" d="M0 92C200 32 420 32 700 84s520 70 740 6V206H0z"/>
-<path fill="#8f2f38" d="M0 114C200 54 420 54 700 106s520 70 740 6V206H0z"/><path fill="#dce8e1" d="M0 136C200 76 420 76 700 128s520 70 740 6V206H0z"/></svg>'''
+<path fill="#f6b24f" d="M0 70C200 10 420 10 700 62s520 70 740 6V240H0z"/><path fill="#e8803a" d="M0 92C200 32 420 32 700 84s520 70 740 6V240H0z"/>
+<path fill="#8f2f38" d="M0 114C200 54 420 54 700 106s520 70 740 6V240H0z"/><path fill="#dce8e1" d="M0 136C200 76 420 76 700 128s520 70 740 6V240H0z"/></svg>'''
 
 def pic(root, name, alt, w, h, cls='', lazy=True):
     big = 1000 if name in ('san-josef','boardwalk','cumberland','cathedral-grove') else w
@@ -39,7 +39,7 @@ def page(path, title, desc, body, hero_img=False):
 <link rel="canonical" href="{SITE}{path}"><link rel="icon" href="{root}img/icon.png"><meta name="theme-color" content="#123b3a">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{SITE}img/share.jpg"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{path}">
 <link rel="preload" href="{root}fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>{pre}
-<link rel="stylesheet" href="{root}site.css?v=2"><script type="application/ld+json">{ld}</script></head>
+<link rel="stylesheet" href="{root}site.css?v=4"><script type="application/ld+json">{ld}</script></head>
 <body class="{'home' if not path else 'inner'}"><a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="mark" href="{root or './'}"><img src="{root}img/logo-light.webp" width="595" height="596" alt="Wild Tide, home"></a>
 <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main">{nav}<a class="btn" href="{root or './'}#request">Plan my trip</a></nav></header>
@@ -48,7 +48,7 @@ def page(path, title, desc, body, hero_img=False):
 <div><p class="big">Vancouver Island. Wild. Yours.</p><p><a href="tel:{TEL}">{PHONE}</a><br><a href="mailto:{MAIL}">{MAIL}</a></p></div>
 <div><p>Wild Tide designs self-guided Vancouver Island experiences. If part of your trip needs a licensed operator, such as a boat trip or a surf lesson, we’ll tell you who runs it before you commit.</p>
 <p>Vancouver Island is the home of the Kwakwa̱ka̱ʼwakw, Nuu-chah-nulth and Coast Salish peoples.</p><p>© 2026 Wild Tide</p></div></div></footer>
-<script src="{root}site.js" defer></script></body></html>'''
+<script src="{root}site.js?v=3" defer></script>{"" if path else "<script src=play.js?v=1 defer></script>"}</body></html>'''
     d = os.path.join(OUT, path); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w').write(doc)
 
@@ -97,12 +97,69 @@ panels = ''.join(f'''<article class="trip" role="tabpanel" id="trip{d}" aria-lab
 <ul class="know">{''.join(f'<li>{k}</li>' for k in kn)}</ul><a class="btn" href="#request" data-pick="{d}">Start with this trip</a></div>
 <ol>{''.join(f'<li><span class="when">{a}</span><div><h4>{b}</h4><p>{c}</p></div></li>' for a,b,c in days)}</ol></article>''' for d,n,w,s,days,kn in TRIPS)
 
+# ---------- map, seasons, quiz ----------
+GEO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'map.json')))
+def xy(lon, lat): return ((lon+128.7)*180-20, (51.1-lat)*280-30)
+# key: name, lon, lat, label side, trips, text, photo
+STOPS = [
+ ('nanaimo','Nanaimo',-123.98,49.166,'l',(3,5,7,10),'Where most trips begin. Ferries arrive here from the Vancouver side.',''),
+ ('grove','Cathedral Grove',-124.665,49.288,'t',(3,),'Giant Douglas firs right beside the highway. Stop, walk slowly, look up.','cathedral-grove'),
+ ('ucluelet','Ucluelet',-125.547,48.942,'l',(3,),'A working harbour town with the Wild Pacific Trail along its cliffs.',''),
+ ('tofino','Tofino',-125.905,49.153,'l',(3,7,10),'Long sandy beaches and the easiest place on the island to catch a first wave.','sunbeams'),
+ ('cumberland','Cumberland',-125.03,49.62,'r',(7,10),'An old coal town where the forest trails start a few minutes from the main street.','cumberland'),
+ ('gold','Gold River',-126.05,49.78,'l',(10,),'The road’s end near Nootka Sound, past the peaks and lakes of Strathcona Park.',''),
+ ('elk','Elk Falls',-125.33,50.04,'r',(5,),'A suspension bridge over a deep canyon, just outside Campbell River.',''),
+ ('alert','Alert Bay',-126.93,50.585,'r',(5,),'A short ferry ride to Cormorant Island and the U’mista Cultural Centre.',''),
+ ('hardy','Port Hardy',-127.488,50.71,'t',(5,7,10),'The end of the island highway and the start of the wild part.',''),
+ ('sanjo','San Josef Bay',-128.27,50.675,'b',(5,7,10),'About two hours of gravel, an easy walk through rainforest, then white sand.','san-josef'),
+]
+pins = ''
+for k,n,lon,lat,side,trips,t,ph in STOPS:
+    x,y = xy(lon,lat)
+    pins += f'<button type="button" class="pin {side}" data-trips="{",".join(map(str,trips))}" data-text="{t}" data-photo="{ph}" style="left:{x/9.6:.2f}%;top:{y/7.9:.2f}%"><i></i><span>{n}</span></button>'
+trees = ''.join(f'<use href="#tr" x="{x}" y="{y}"/>' for x,y in ((365,215),(395,240),(700,570),(740,595),(675,600),(610,455),(560,500),(800,650),(845,690)))
+peaks = ''.join(f'<use href="#pk" x="{x}" y="{y}"/>' for x,y in ((455,300),(500,330),(585,365),(430,255)))
+routes = ''.join(f'<g class="route" data-d="{d}">' + ''.join(f'<path class="case" d="{p}"/><path class="line" pathLength="1" d="{p}"/>' for p in ps) + '</g>' for d,ps in GEO['routes'].items())
+MAP = f'''<div class="mapband"><div class="wrap"><div class="map" id="map"><svg viewBox="20 30 960 790" role="img" aria-label="Illustrated map of Vancouver Island showing the route of the trip you picked">
+<defs><g id="tr"><path fill="#123b3a" d="M0-20 9-4H5L12 9H-12L-5-4H-9z"/><path stroke="#123b3a" stroke-width="3" d="M0 8v7"/></g><g id="pk"><path fill="#b5c7bc" stroke="#123b3a" stroke-width="3" stroke-linejoin="round" d="M-30 18 0-24 30 18z"/><path fill="#f7faf6" d="M0-22 10-8 4-10 0-4-5-9-10-8z"/></g></defs>
+<g class="rays"><circle cx="862" cy="150" r="104" fill="#8f2f38"/><circle cx="862" cy="150" r="80" fill="#e8803a"/><circle cx="862" cy="150" r="56" fill="#f6b24f"/></g>
+<g fill="none" stroke-linejoin="round"><path stroke="#8f2f38" stroke-width="54" d="{GEO['land']}"/><path stroke="#e8803a" stroke-width="37" d="{GEO['land']}"/><path stroke="#f6b24f" stroke-width="20" d="{GEO['land']}"/></g>
+<path fill="#dce8e1" d="{GEO['isles']}"/><path fill="#dce8e1" d="{GEO['land']}"/>{peaks}{trees}{routes}
+<g class="whale" fill="#dce8e1"><path d="M560 96c18-30 66-32 92-6 8 8 20 6 26-6 4 18-8 30-26 28-28 14-68 12-92-16z"/><path fill="none" stroke="#dce8e1" stroke-width="4" stroke-linecap="round" d="M590 66c-2-14-14-16-18-8M594 66c2-14 14-16 18-8"/></g></svg>
+<div class="pins">{pins}</div><div class="stop" aria-live="polite"><h3></h3><p></p></div></div>
+<p class="credit">Tap a stop to see what’s there. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. The gravel and ferry legs are drawn by hand.</p></div></div>'''
+
+# surf 1-5, rain 1-5, people 1-5
+MONTHS = [
+ ('January','Big storms, big surf and beaches to yourself. Bring good rain gear and book somewhere with a fireplace.',5,5,1),
+ ('February','Still stormy, with calm bright days between the fronts. A quiet month for long walks.',5,4,1),
+ ('March','Gray whales start passing the west coast on their way north. The forest is at its greenest.',4,4,2),
+ ('April','Whales are still moving through and the days are stretching out. Pack for four seasons.',3,3,2),
+ ('May','Bears come down to the shoreline to feed. Trails dry out and campsites are easier to find.',3,2,3),
+ ('June','The longest days of the year. Whale and wildlife season gets going in the north.',2,2,3),
+ ('July','Gentle surf and the easiest time to learn. Book campsites well ahead.',2,1,5),
+ ('August','Warm inland, often foggy on the outer coast. Busy beaches in Tofino, room to breathe up north.',2,1,5),
+ ('September','A local favourite: mild water, fewer people, and grizzlies gathering for the salmon.',3,2,3),
+ ('October','Salmon in the rivers, golden light, and the first real storms rolling in.',4,4,2),
+ ('November','Storm season is here. Watch it from a window, then walk the beach when it clears.',5,5,1),
+ ('December','Short days, huge skies and very few footprints. Bring a book and a thick wetsuit.',5,5,1),
+]
+SEASON = f'''<section class="season"><div class="wrap split"><div><h2>When should you come?</h2><h3 class="month" aria-live="polite">July</h3><p class="mtext">{MONTHS[6][1]}</p>
+<label class="slide"><span>Slide through the year</span><input type="range" min="1" max="12" value="7" step="1" id="month"><span class="ends" aria-hidden="true"><b>January</b><b>December</b></span></label>
+<p class="tonight"></p><p class="fine2">Planning a beach walk? Check the <a href="https://tides.gc.ca/">official tide tables</a> first.</p></div>
+<div class="scene" role="img" aria-label="Drawing of the coast that changes with the month"><svg viewBox="0 0 500 380" preserveAspectRatio="xMidYMid slice"><rect class="sky" width="500" height="380"/><circle class="sun3" cx="330" r="62" fill="#8f2f38"/><circle class="sun2" cx="330" r="48" fill="#e8803a"/><circle class="sun1" cx="330" r="34" fill="#f6b24f"/>
+<path fill="#0d2c2c" d="M0 236c30-30 60-20 84-44 20 14 44 4 60 26 24 0 40 16 58 26H0z"/><g class="rain" stroke="#f7faf6" stroke-width="2.5" stroke-linecap="round">{''.join(f'<path d="M{(i*67)%500} {(i*113)%230}l-10 26"/>' for i in range(34))}</g>
+<path class="w1" fill="#1c5f5c"/><path class="w2" fill="#174b49"/><path class="w3" fill="#123b3a"/><path fill="#efdcb4" d="M0 356c120-22 300 14 500-10v40H0z"/><g class="folk" fill="#8f2f38"></g></svg>
+<dl><div><dt>Surf</dt><dd class="v0"></dd></div><div><dt>Rain</dt><dd class="v1"></dd></div><div><dt>Beaches</dt><dd class="v2"></dd></div><div><dt>Daylight</dt><dd class="v3"></dd></div></dl></div></div>
+<script type="application/json" id="months">{json.dumps(MONTHS, ensure_ascii=False)}</script></section>'''
+QUIZ = '''<section class="quiz" id="quiz"><div class="wrap"><h2>What’s your tide?</h2><p class="lead">Five quick picks and we’ll match you with a trip.</p><div class="qbox" tabindex="-1"><button type="button" class="btn go">Start the quiz</button><noscript><p>The quiz needs JavaScript. You can still send us a trip request below.</p></noscript></div></div></section>'''
+
 def checks(name, opts, kind='checkbox'):
     return ''.join(f'<label class="chip"><input type="{kind}" name="{name}" value="{o}"><span>{o}</span></label>' for o in opts)
 FORM = f'''<section id="request" class="request"><div class="wrap"><div class="req-intro"><h2>Tell us about your trip</h2>
 <p>Fill in what you know and leave the rest. We’ll read it, then call or write to talk it through and start shaping it.</p>
 <p>Rather just talk? Call <a href="tel:{TEL}">{PHONE}</a>.</p></div>
-<form id="trip-form" novalidate>
+<form id="trip-form" novalidate><input type="hidden" name="Starting from"><input type="hidden" name="Quiz result">
 <div class="row"><label>Days you have<input name="Days" type="number" min="1" max="60" inputmode="numeric" placeholder="5"></label><label>When<input name="When" placeholder="Mid July, or flexible"></label><label>People<input name="People" placeholder="2 adults, 1 kid"></label></div>
 <fieldset><legend>What sounds good?</legend>{checks('Interests',['Surfing','Hiking','Mountain biking','First Nations culture','Whales and bears','Beach camping','Storm watching','Doing very little'])}</fieldset>
 <fieldset><legend>Where to?</legend>{checks('Places',['West coast','North Island','Both','Surprise me'])}</fieldset>
@@ -116,18 +173,19 @@ FORM = f'''<section id="request" class="request"><div class="wrap"><div class="r
 </form></div></section>'''
 
 home = f'''<section class="hero"><picture><source media="(max-width:699px)" srcset="img/sunset-driftwood-tall.webp"><img src="img/sunset-driftwood.webp" width="1399" height="786" alt="Sunset behind a forested headland, with driftwood scattered over an empty beach" fetchpriority="high"></picture>
-<div class="hero-in"><img class="badge" src="img/logo-light.webp" width="595" height="596" alt="Wild Tide Vancouver Island Adventures"><div><h1>Your friend on the wild side of the island</h1><p>Surf, forest and empty beaches on Vancouver Island’s west coast and north end. You bring the days. We put the whole experience together, and you explore it at your own pace.</p><a class="btn" href="#trips">Pick your days</a></div></div>{SWELL}</section>
+<div class="hero-in"><img class="badge" src="img/logo-light.webp" width="595" height="596" alt="Wild Tide Vancouver Island Adventures"><div><h1>Your friend on the wild side of the island</h1><p>Surf, forest and empty beaches on Vancouver Island’s west coast and north end. You bring the days. We put the whole experience together, and you explore it at your own pace.</p><div class="hero-act"><a class="btn" href="#trips">Pick your days</a><button type="button" class="sound" aria-pressed="false" hidden>Play the ocean</button></div></div></div>{SWELL}</section>
 <section class="how wrap"><h2>Your trip, your pace, our island</h2><div class="how-grid"><p class="lead">Nobody marches you down a trail. We’re your local liaison: we listen, build the experience around you, and set you up to enjoy it on your own terms.</p>
 <ol class="steps"><li><h3>You tell us the rough idea</h3><p>Days, people, what you love, what you’d rather skip.</p></li><li><h3>We talk and shape it</h3><p>By phone or email. We work out the tides, roads, seasons and stops.</p></li><li><h3>You go, with us behind you</h3><p>You head out with a plan made for you, and local support from people who know the place.</p></li></ol></div></section>
 <section id="trips" class="trips"><div class="wrap"><h2>How long have you got?</h2><p class="lead">The longer the board, the longer the trip. Pick one as a starting point, then change anything you like.</p></div>
-<div class="sand"><div class="rack" role="tablist" aria-label="Trip length">{rack}</div></div><div class="wrap panels">{panels}</div></section>
+<div class="sand"><div class="rack" role="tablist" aria-label="Trip length">{rack}</div></div>{MAP}<div class="wrap panels">{panels}</div></section>
+{SEASON}{QUIZ}
 {FORM}
 <section class="nations"><div class="wrap split"><div><h2>Go as a guest</h2><p>These beaches and forests are the territories of First Nations who have lived here for thousands of years and still do. The best way to know the place is through them.</p><p>So First Nations culture is part of how we plan every trip, and we’ll share the protocols that go with visiting.</p><a class="btn" href="first-nations/">How to visit well</a></div><figure>{pic('','beach-through-trees','Low sun over a wide beach, seen through spruce branches and driftwood',1399,786)}</figure></div></section>
 <section class="ways wrap"><h2>Ways to spend the days</h2><div class="way-grid">
 <a href="surfing/" class="way w1">{pic('','sunbeams','Sunbeams breaking through cloud over rolling surf',1399,786)}<span>Surfing</span></a>
 <a href="hiking/" class="way w2">{pic('','boardwalk','Boardwalk curving through rainforest in Cape Scott Park',1000,667)}<span>Hiking</span></a>
 <a href="mountain-biking/" class="way w3">{pic('','cumberland','Sunlight through mossy trees near Cumberland',1000,667)}<span>Mountain biking</span></a></div>
-<p class="credit">Photos: {CREDIT['boardwalk']}. {CREDIT['cumberland']}.</p></section>'''
+<p class="credit">Photos: {CREDIT['boardwalk']}. {CREDIT['cumberland']}. {CREDIT['san-josef']}. {CREDIT['cathedral-grove']}.</p></section>'''
 page('', 'Wild Tide | Custom Vancouver Island trips, Tofino to Cape Scott', 'Custom surf, hiking and culture trips on Vancouver Island’s west coast and north end. Pick 3, 5, 7 or 10 days and we’ll shape it around you.', home, True)
 
 def inner(path, title, desc, h1, lead, photo, body):
