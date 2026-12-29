@@ -102,7 +102,7 @@ GEO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'm
 def xy(lon, lat): return ((lon+128.7)*180-20, (51.1-lat)*280-30)
 # key: name, lon, lat, label side, trips, text, photo
 STOPS = [
- ('nanaimo','Nanaimo',-123.98,49.166,'l',(3,5,7,10),'Where most trips begin. Ferries arrive here from the Vancouver side.',''),
+ ('nanaimo','Nanaimo',-123.98,49.166,'b',(3,5,7,10),'Where most trips begin. Ferries arrive here from the Vancouver side.',''),
  ('grove','Cathedral Grove',-124.665,49.288,'t',(3,),'Giant Douglas firs right beside the highway. Stop, walk slowly, look up.','cathedral-grove'),
  ('ucluelet','Ucluelet',-125.547,48.942,'l',(3,),'A working harbour town with the Wild Pacific Trail along its cliffs.',''),
  ('tofino','Tofino',-125.905,49.153,'l',(3,7,10),'Long sandy beaches and the easiest place on the island to catch a first wave.','sunbeams'),
