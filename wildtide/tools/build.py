@@ -39,7 +39,7 @@ def page(path, title, desc, body, hero_img=False):
 <link rel="canonical" href="{SITE}{path}"><link rel="icon" href="{root}img/icon.png"><meta name="theme-color" content="#123b3a">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{SITE}img/share.jpg"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{path}">
 <link rel="preload" href="{root}fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>{pre}
-<link rel="stylesheet" href="{root}site.css?v=5"><script type="application/ld+json">{ld}</script></head>
+<link rel="stylesheet" href="{root}site.css?v=6"><script type="application/ld+json">{ld}</script></head>
 <body class="{'home' if not path else 'inner'}"><a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="mark" href="{root or './'}"><img src="{root}img/logo-light.webp" width="595" height="596" alt="Wild Tide, home"></a>
 <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main">{nav}<a class="btn" href="{root or './'}#request">Plan my trip</a></nav></header>
@@ -48,7 +48,7 @@ def page(path, title, desc, body, hero_img=False):
 <div><p class="big">Vancouver Island. Wild. Yours.</p><p><a href="tel:{TEL}">{PHONE}</a><br><a href="mailto:{MAIL}">{MAIL}</a></p></div>
 <div><p>Wild Tide designs self-guided Vancouver Island experiences. If part of your trip needs a licensed operator, such as a boat trip or a surf lesson, we’ll tell you who runs it before you commit.</p>
 <p>Vancouver Island is the home of the Kwakwa̱ka̱ʼwakw, Nuu-chah-nulth and Coast Salish peoples.</p><p>© 2026 Wild Tide</p></div></div></footer>
-<script src="{root}site.js?v=3" defer></script>{"" if path else "<script src=play.js?v=2 defer></script>"}</body></html>'''
+<script src="{root}site.js?v=3" defer></script>{"" if path else "<script src=play.js?v=3 defer></script>"}</body></html>'''
     d = os.path.join(OUT, path); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w').write(doc)
 
@@ -112,11 +112,24 @@ STOPS = [
  ('alert','Alert Bay',-126.93,50.585,'r',(5,),'A short ferry ride to Cormorant Island and the U’mista Cultural Centre.',''),
  ('hardy','Port Hardy',-127.488,50.71,'t',(5,7,10),'The end of the island highway and the start of the wild part.',''),
  ('sanjo','San Josef Bay',-128.27,50.675,'b',(5,7,10),'About two hours of gravel, an easy walk through rainforest, then white sand.','san-josef'),
+ # north end extras: shown in the close-up
+ ('capescott','Cape Scott',-128.42,50.775,'t',(),'The far tip of the island. It’s 23.6 km each way on foot from the trailhead, so plan on several days and plenty of mud.','boardwalk'),
+ ('raft','Raft Cove',-128.235,50.585,'l',(),'A wild surf beach at the mouth of the Macjack River, reached by a short, rough forest trail. No lifeguards, no services.',''),
+ ('grant','Grant Bay',-128.09,50.475,'l',(),'A long, remote sandy beach near the mouth of Quatsino Sound. Few people make it this far.',''),
+ ('winter','Winter Harbour',-128.03,50.515,'r',(),'A tiny boardwalk fishing village at the end of the road. Bring what you need with you.',''),
+ ('holberg','Holberg',-128.01,50.656,'r',(),'The last stop before Cape Scott. Watch for the Shoe Tree on the gravel road in.',''),
+ ('coal','Coal Harbour',-127.58,50.60,'r',(),'A quiet harbour on Quatsino Sound, a short drive from Port Hardy. It was once a whaling station.',''),
+ ('alice','Port Alice',-127.49,50.43,'r',(),'A small town on a long inlet, with mountains, sea caves and rough roads to the outer coast nearby.',''),
+ ('mcneill','Port McNeill',-127.085,50.59,'l',(),'The ferry town for Alert Bay and Sointula, and a handy base for whale and bear trips.',''),
+ ('sointula','Sointula',-127.02,50.63,'t',(),'A Finnish settlement on Malcolm Island, founded as a utopia. Orcas sometimes rub on the pebbles at Bere Point.',''),
+ ('telegraph','Telegraph Cove',-126.83,50.547,'b',(),'A boardwalk village on stilts, rebuilt after the 2024 fire. The new Whale Interpretive Centre opened in 2026. Open in season.',''),
+ ('huson','Little Huson Caves',-126.94,50.27,'r',(),'Limestone arches and clear green pools down a short trail, about 9 km of gravel off the highway.',''),
 ]
+NORTH = {'alert','hardy','sanjo','capescott','raft','grant','winter','holberg','coal','alice','mcneill','sointula','telegraph','huson'}
 pins = ''
 for k,n,lon,lat,side,trips,t,ph in STOPS:
     x,y = xy(lon,lat)
-    pins += f'<button type="button" class="pin {side}" data-trips="{",".join(map(str,trips))}" data-text="{t}" data-photo="{ph}" style="left:{x/9.6:.2f}%;top:{y/7.9:.2f}%"><i></i><span>{n}</span></button>'
+    pins += f'<button type="button" class="pin {side}{" east" if x > 230 else ""}" data-trips="{",".join(map(str,trips)) or 0}" data-text="{t}" data-photo="{ph}"{" data-north" if k in NORTH else ""}{"" if trips else " hidden"} data-x="{x+20:.1f}" data-y="{y+30:.1f}" style="left:{x/9.6:.2f}%;top:{y/7.9:.2f}%"><i></i><span>{n}</span></button>'
 trees = ''.join(f'<use href="#tr" x="{x}" y="{y}"/>' for x,y in ((365,215),(395,240),(700,570),(740,595),(675,600),(610,455),(560,500),(800,650),(845,690)))
 peaks = ''.join(f'<use href="#pk" x="{x}" y="{y}"/>' for x,y in ((455,300),(500,330),(585,365),(430,255)))
 routes = ''.join(f'<g class="route" data-d="{d}">' + ''.join(f'<path class="case" d="{p}"/><path class="line" pathLength="1" d="{p}"/>' for p in ps) + '</g>' for d,ps in GEO['routes'].items())
@@ -126,8 +139,9 @@ MAP = f'''<div class="mapband"><div class="wrap"><div class="map" id="map"><svg 
 <g fill="none" stroke-linejoin="round"><path stroke="#8f2f38" stroke-width="54" d="{GEO['land']}"/><path stroke="#e8803a" stroke-width="37" d="{GEO['land']}"/><path stroke="#f6b24f" stroke-width="20" d="{GEO['land']}"/></g>
 <path fill="#dce8e1" d="{GEO['isles']}"/><path fill="#dce8e1" d="{GEO['land']}"/>{peaks}{trees}{routes}
 <g class="whale" fill="#dce8e1"><path d="M560 96c18-30 66-32 92-6 8 8 20 6 26-6 4 18-8 30-26 28-28 14-68 12-92-16z"/><path fill="none" stroke="#dce8e1" stroke-width="4" stroke-linecap="round" d="M590 66c-2-14-14-16-18-8M594 66c2-14 14-16 18-8"/></g></svg>
-<div class="pins">{pins}</div><div class="stop" aria-live="polite"><h3></h3><p></p></div></div>
-<p class="credit">Tap a stop to see what’s there. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. The gravel and ferry legs are drawn by hand.</p></div></div>'''
+<div class="pins">{pins}</div><div class="stop"><div aria-live="polite"><h3></h3><p></p></div><button type="button" class="add">Add to my trip</button></div></div>
+<div class="mapbar"><button type="button" class="btn zoom" aria-pressed="false">Explore the North Island</button><div class="chips" hidden></div></div>
+<p class="credit">Tap a stop to see what’s there. Many north end roads are active gravel logging roads. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. The gravel and ferry legs are drawn by hand.</p></div></div>'''
 
 # surf 1-5, rain 1-5, people 1-5
 MONTHS = [
@@ -159,7 +173,7 @@ def checks(name, opts, kind='checkbox'):
 FORM = f'''<section id="request" class="request"><div class="wrap"><div class="req-intro"><h2>Tell us about your trip</h2>
 <p>Fill in what you know and leave the rest. We’ll read it, then call or write to talk it through and start shaping it.</p>
 <p>Rather just talk? Call <a href="tel:{TEL}">{PHONE}</a>.</p></div>
-<form id="trip-form" novalidate><input type="hidden" name="Starting from"><input type="hidden" name="Quiz result">
+<form id="trip-form" novalidate><input type="hidden" name="Starting from"><input type="hidden" name="Quiz result"><input type="hidden" name="Stops to include"><p class="mystops" hidden></p>
 <div class="row"><label>Days you have<input name="Days" type="number" min="1" max="60" inputmode="numeric" placeholder="5"></label><label>When<input name="When" placeholder="Mid July, or flexible"></label><label>People<input name="People" placeholder="2 adults, 1 kid"></label></div>
 <fieldset><legend>What sounds good?</legend>{checks('Interests',['Surfing','Hiking','Mountain biking','First Nations culture','Whales and bears','Beach camping','Storm watching','Doing very little'])}</fieldset>
 <fieldset><legend>Where to?</legend>{checks('Places',['West coast','North Island','Both','Surprise me'])}</fieldset>
