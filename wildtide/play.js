@@ -3,7 +3,7 @@ var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){retu
 var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ---- map ---- */
 var map=$('#map'),card=$('.stop'),seen=false,now='3',anims=[];
-var pins=$$('.pin'),svg=$('svg',map),FULL=[20,30,960,790],NEAR=[30,62,345,284],box0=FULL,north=false,sel=null,mine=[],raf;
+var pins=$$('.pin'),svg=$('svg',map),FULL=[20,30,960,790],VIEW={north:[20,62,365,300],west:[355,330,470,387]},box0=FULL,near='',sel=null,mine=[],raf;
 function nm(p){return $('span',p).textContent}
 function stop(p){sel=p;pins.forEach(function(x){x.setAttribute('aria-pressed',x===p)});$('h3',card).textContent=nm(p);$('p',card).textContent=p.dataset.text;
  var im=$('img',card);if(im)im.remove();if(p.dataset.photo){im=new Image();im.alt='';im.width=760;im.height=507;im.src='img/'+p.dataset.photo+'-760.webp';card.prepend(im)}
@@ -13,20 +13,21 @@ function mark(){var on=mine.indexOf(nm(sel))>=0,b=$('.add');b.textContent=on?'Ad
  var f=$('#trip-form'),m=$('.mystops',f);f.elements['Stops to include'].value=mine.join(', ');m.hidden=!mine.length;m.textContent='Stops you picked: '+mine.join(', ')}
 $('.add').onclick=function(){var n=nm(sel),i=mine.indexOf(n);i<0?mine.push(n):mine.splice(i,1);mark()};
 function frame(v){box0=v;svg.setAttribute('viewBox',v.join(' '));pins.forEach(function(p){p.style.left=(p.dataset.x-v[0])/v[2]*100+'%';p.style.top=(p.dataset.y-v[1])/v[3]*100+'%'})}
-function show(){pins.forEach(function(p){p.hidden=north?!('north' in p.dataset):p.dataset.trips.split(',').indexOf(now)<0})}
-function zoom(on){north=on;map.classList.toggle('near',on);var b=$('.zoom');b.setAttribute('aria-pressed',on);b.textContent=on?'Back to the whole island':'Explore the North Island';$('.chips').hidden=!on;show();
- var from=box0,to=on?NEAR:FULL,t0;cancelAnimationFrame(raf);if(calm){frame(to);return}
+function trip(p){return p.dataset.trips.split(',').indexOf(now)>=0}
+function show(){pins.forEach(function(p){p.hidden=near?!(near in p.dataset):false;p.classList.toggle('x',!near&&!trip(p))});
+ var c=$('.chips');c.textContent='';pins.filter(function(p){return near?!p.hidden:trip(p)}).sort(function(a,b){return near?(nm(a)<nm(b)?-1:1):0}).forEach(function(p){var b=document.createElement('button');b.type='button';b.textContent=nm(p);b.setAttribute('aria-pressed',p===sel);b.onclick=function(){stop(p)};c.appendChild(b)})}
+function zoom(z){near=z;map.classList.toggle('near',!!z);$$('.zooms button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.z===z)});show();
+ var from=box0,to=z?VIEW[z]:FULL,t0;cancelAnimationFrame(raf);if(calm){frame(to);return}
  raf=requestAnimationFrame(function go(t){t0=t0||t;var k=Math.min(1,(t-t0)/800),e=k<.5?2*k*k:1-Math.pow(2-2*k,2)/2;frame(from.map(function(n,i){return n+(to[i]-n)*e}));if(k<1)raf=requestAnimationFrame(go)})}
-$('.zoom').onclick=function(){zoom(!north);if(north)stop(pins.filter(function(p){return nm(p)==='Telegraph Cove'})[0]);else draw()};
-pins.filter(function(p){return 'north' in p.dataset}).sort(function(a,b){return nm(a)<nm(b)?-1:1}).forEach(function(p){var c=document.createElement('button');c.type='button';c.textContent=nm(p);c.onclick=function(){stop(p)};$('.chips').appendChild(c)});
+$$('.zooms button').forEach(function(b){b.onclick=function(){var z=b.dataset.z;zoom(z);if(z){var n={north:'Telegraph Cove',west:'Tofino'}[z];if(!(z in sel.dataset))stop(pins.filter(function(p){return nm(p)===n})[0])}}});
 function draw(){anims.forEach(function(a){a.cancel()});anims=[];var t=0;
  $$('.route').forEach(function(g){g.style.display=g.dataset.d===now?'':'none'});
  show();
- stop(pins.filter(function(p){return !p.hidden}).pop());
+ stop(pins.filter(trip).pop());
  if(calm||!seen)return;
  $$('.route[data-d="'+now+'"] .line').forEach(function(l){var d=Math.max(300,Math.min(1300,l.getTotalLength()*2.2));
   anims.push(l.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:d,delay:t,fill:'backwards',easing:'ease-in-out'}));t+=d})}
-document.addEventListener('trip',function(e){now=e.detail;if(north)zoom(false);draw()});
+document.addEventListener('trip',function(e){now=e.detail;if(near)zoom('');draw()});
 $$('.pin').forEach(function(p){p.onclick=function(){stop(p)}});
 var on=$('.rack [aria-selected=true]');if(on)now=on.dataset.d;draw();
 if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){seen=true;o.disconnect();draw()}},{threshold:.35}).observe(map);

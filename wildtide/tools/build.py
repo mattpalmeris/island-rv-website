@@ -39,7 +39,7 @@ def page(path, title, desc, body, hero_img=False):
 <link rel="canonical" href="{SITE}{path}"><link rel="icon" href="{root}img/icon.png"><meta name="theme-color" content="#123b3a">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{SITE}img/share.jpg"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{path}">
 <link rel="preload" href="{root}fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>{pre}
-<link rel="stylesheet" href="{root}site.css?v=6"><script type="application/ld+json">{ld}</script></head>
+<link rel="stylesheet" href="{root}site.css?v=8"><script type="application/ld+json">{ld}</script></head>
 <body class="{'home' if not path else 'inner'}"><a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="mark" href="{root or './'}"><img src="{root}img/logo-light.webp" width="595" height="596" alt="Wild Tide, home"></a>
 <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main">{nav}<a class="btn" href="{root or './'}#request">Plan my trip</a></nav></header>
@@ -48,7 +48,7 @@ def page(path, title, desc, body, hero_img=False):
 <div><p class="big">Vancouver Island. Wild. Yours.</p><p><a href="tel:{TEL}">{PHONE}</a><br><a href="mailto:{MAIL}">{MAIL}</a></p></div>
 <div><p>Wild Tide designs self-guided Vancouver Island experiences. If part of your trip needs a licensed operator, such as a boat trip or a surf lesson, we’ll tell you who runs it before you commit.</p>
 <p>Vancouver Island is the home of the Kwakwa̱ka̱ʼwakw, Nuu-chah-nulth and Coast Salish peoples.</p><p>© 2026 Wild Tide</p></div></div></footer>
-<script src="{root}site.js?v=3" defer></script>{"" if path else "<script src=play.js?v=3 defer></script>"}</body></html>'''
+<script src="{root}site.js?v=3" defer></script>{"" if path else "<script src=play.js?v=5 defer></script>"}</body></html>'''
     d = os.path.join(OUT, path); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w').write(doc)
 
@@ -124,24 +124,44 @@ STOPS = [
  ('sointula','Sointula',-127.02,50.63,'t',(),'A Finnish settlement on Malcolm Island, founded as a utopia. Orcas sometimes rub on the pebbles at Bere Point.',''),
  ('telegraph','Telegraph Cove',-126.83,50.547,'b',(),'A boardwalk village on stilts, rebuilt after the 2024 fire. The new Whale Interpretive Centre opened in 2026. Open in season.',''),
  ('huson','Little Huson Caves',-126.94,50.27,'r',(),'Limestone arches and clear green pools down a short trail, about 9 km of gravel off the highway.',''),
+ ('zeballos','Zeballos',-126.845,49.98,'l',(),'An old gold mining village at the head of a steep inlet. Gravel road in, bears often seen along it in spring.',''),
+ ('kyuquot','Kyuquot',-127.37,50.03,'l',(),'A remote community reached only by boat or floatplane, usually from Fair Harbour past Zeballos. Sea otter country.',''),
+ ('tahsis','Tahsis',-126.66,49.92,'t',(),'A small village deep in Nootka Sound, at the end of a winding gravel road from Gold River.',''),
+ # up island
+ ('sayward','Sayward',-125.96,50.385,'t',(),'A quiet valley by Johnstone Strait, and a good place to break the long drive north.',''),
+ ('campbell','Campbell River',-125.245,50.025,'r',(),'The last big town going north. Stock up, stroll the pier, then head for the wild end.',''),
+ ('quadra','Quadra Island',-125.22,50.16,'t',(),'A ten minute ferry from Campbell River for beaches, lakes and easy forest trails.',''),
+ ('strathcona','Strathcona Park',-125.6,49.78,'l',(),'BC’s oldest provincial park. Alpine lakes, big peaks and summer wildflower meadows.',''),
+ ('hornby','Hornby Island',-124.65,49.53,'r',(),'Two short ferries to pale sand, carved sandstone and some of the warmest swimming around.',''),
+ # west coast
+ ('yuquot','Yuquot (Friendly Cove)',-126.615,49.595,'r',(),'Ancestral home of the Mowachaht/Muchalaht on Nootka Island. Reached by boat or floatplane, and the Nation charges a landing fee.',''),
+ ('hotsprings','Hot Springs Cove',-126.26,49.365,'l',(),'Natural hot pools in Nism̓aakqin Park, by boat or plane from Tofino. The Ahousaht help manage it, and visitor numbers are limited.',''),
+ ('meares','Meares Island',-125.84,49.185,'r',(),'A Tla-o-qui-aht Tribal Park a short boat ride from Tofino, with a boardwalk among enormous old cedars.',''),
+ ('longbeach','Long Beach',-125.73,49.06,'l',(),'Kilometres of open sand and surf in Pacific Rim National Park Reserve. You need a park pass.','beach-through-trees'),
+ ('brokengroup','Broken Group Islands',-125.33,48.9,'b',(),'More than a hundred small islands in Barkley Sound, loved by experienced kayakers. Boat access only.',''),
+ ('bamfield','Bamfield',-125.14,48.83,'l',(),'A village split by an inlet, in Huu-ay-aht territory. The road from Port Alberni was resurfaced in 2023. Check it before you go.',''),
+ ('sproat','Sproat Lake',-125.0,49.29,'t',(),'A warm summer lake on the way to Tofino, with ancient petroglyphs near the shore. Look, don’t touch.',''),
+ ('alberni','Port Alberni',-124.805,49.235,'r',(),'The last full-size town before the west coast. Fuel up here, then take the mountain road slowly.',''),
+ ('renfrew','Port Renfrew',-124.42,48.555,'l',(),'Tide pools at Botanical Beach, giant trees nearby, and the south end of the West Coast Trail.',''),
 ]
-NORTH = {'alert','hardy','sanjo','capescott','raft','grant','winter','holberg','coal','alice','mcneill','sointula','telegraph','huson'}
+NORTH = {'alert','hardy','sanjo','capescott','raft','grant','winter','holberg','coal','alice','mcneill','sointula','telegraph','huson','zeballos','kyuquot','tahsis'}
+WEST = {'tofino','ucluelet','gold','grove','yuquot','hotsprings','meares','longbeach','brokengroup','bamfield','alberni','renfrew','sproat'}
 pins = ''
 for k,n,lon,lat,side,trips,t,ph in STOPS:
     x,y = xy(lon,lat)
-    pins += f'<button type="button" class="pin {side}{" east" if x > 230 else ""}" data-trips="{",".join(map(str,trips)) or 0}" data-text="{t}" data-photo="{ph}"{" data-north" if k in NORTH else ""}{"" if trips else " hidden"} data-x="{x+20:.1f}" data-y="{y+30:.1f}" style="left:{x/9.6:.2f}%;top:{y/7.9:.2f}%"><i></i><span>{n}</span></button>'
+    pins += f'<button type="button" class="pin {side}{" east" if (x > 230 if k in NORTH else x > 560) else ""}" data-trips="{",".join(map(str,trips)) or 0}" data-text="{t}" data-photo="{ph}"{" data-north" if k in NORTH else ""}{" data-west" if k in WEST else ""} data-x="{x+20:.1f}" data-y="{y+30:.1f}" style="left:{x/9.6:.2f}%;top:{y/7.9:.2f}%"><i></i><span>{n}</span></button>'
 trees = ''.join(f'<use href="#tr" x="{x}" y="{y}"/>' for x,y in ((365,215),(395,240),(700,570),(740,595),(675,600),(610,455),(560,500),(800,650),(845,690)))
 peaks = ''.join(f'<use href="#pk" x="{x}" y="{y}"/>' for x,y in ((455,300),(500,330),(585,365),(430,255)))
 routes = ''.join(f'<g class="route" data-d="{d}">' + ''.join(f'<path class="case" d="{p}"/><path class="line" pathLength="1" d="{p}"/>' for p in ps) + '</g>' for d,ps in GEO['routes'].items())
-MAP = f'''<div class="mapband"><div class="wrap"><div class="map" id="map"><svg viewBox="20 30 960 790" role="img" aria-label="Illustrated map of Vancouver Island showing the route of the trip you picked">
+MAP = f'''<div class="mapband"><div class="wrap"><div class="zooms" role="group" aria-label="Map view"><button type="button" data-z="" aria-pressed="true">Whole island</button><button type="button" data-z="north" aria-pressed="false">North Island</button><button type="button" data-z="west" aria-pressed="false">West coast</button></div><div class="map" id="map"><svg viewBox="20 30 960 790" role="img" aria-label="Illustrated map of Vancouver Island showing the route of the trip you picked">
 <defs><g id="tr"><path fill="#123b3a" d="M0-20 9-4H5L12 9H-12L-5-4H-9z"/><path stroke="#123b3a" stroke-width="3" d="M0 8v7"/></g><g id="pk"><path fill="#b5c7bc" stroke="#123b3a" stroke-width="3" stroke-linejoin="round" d="M-30 18 0-24 30 18z"/><path fill="#f7faf6" d="M0-22 10-8 4-10 0-4-5-9-10-8z"/></g></defs>
 <g class="rays"><circle cx="862" cy="150" r="104" fill="#8f2f38"/><circle cx="862" cy="150" r="80" fill="#e8803a"/><circle cx="862" cy="150" r="56" fill="#f6b24f"/></g>
 <g fill="none" stroke-linejoin="round"><path stroke="#8f2f38" stroke-width="54" d="{GEO['land']}"/><path stroke="#e8803a" stroke-width="37" d="{GEO['land']}"/><path stroke="#f6b24f" stroke-width="20" d="{GEO['land']}"/></g>
 <path fill="#dce8e1" d="{GEO['isles']}"/><path fill="#dce8e1" d="{GEO['land']}"/>{peaks}{trees}{routes}
 <g class="whale" fill="#dce8e1"><path d="M560 96c18-30 66-32 92-6 8 8 20 6 26-6 4 18-8 30-26 28-28 14-68 12-92-16z"/><path fill="none" stroke="#dce8e1" stroke-width="4" stroke-linecap="round" d="M590 66c-2-14-14-16-18-8M594 66c2-14 14-16 18-8"/></g></svg>
 <div class="pins">{pins}</div><div class="stop"><div aria-live="polite"><h3></h3><p></p></div><button type="button" class="add">Add to my trip</button></div></div>
-<div class="mapbar"><button type="button" class="btn zoom" aria-pressed="false">Explore the North Island</button><div class="chips" hidden></div></div>
-<p class="credit">Tap a stop to see what’s there. Many north end roads are active gravel logging roads. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. The gravel and ferry legs are drawn by hand.</p></div></div>'''
+<div class="mapbar"><div class="chips"></div></div>
+<p class="credit">{len(STOPS)} places to explore. Tap a dot to see what’s there, or zoom in. Many remote roads are active gravel logging roads. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. The gravel and ferry legs are drawn by hand.</p></div></div>'''
 
 # surf 1-5, rain 1-5, people 1-5
 MONTHS = [
