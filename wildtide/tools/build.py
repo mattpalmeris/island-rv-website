@@ -138,7 +138,7 @@ STOPS = [
  ('hotsprings','Hot Springs Cove',-126.26,49.365,'l',(),'Natural hot pools in Nism̓aakqin Park, by boat or plane from Tofino. The Ahousaht help manage it, and visitor numbers are limited.',''),
  ('meares','Meares Island',-125.84,49.185,'r',(),'A Tla-o-qui-aht Tribal Park a short boat ride from Tofino, with a boardwalk among enormous old cedars.',''),
  ('longbeach','Long Beach',-125.73,49.06,'l',(),'Kilometres of open sand and surf in Pacific Rim National Park Reserve. You need a park pass.','beach-through-trees'),
- ('brokengroup','Broken Group Islands',-125.33,48.9,'b',(),'More than a hundred small islands in Barkley Sound, loved by experienced kayakers. Boat access only.',''),
+ ('brokengroup','Broken Group Islands',-125.33,48.9,'t',(),'More than a hundred small islands in Barkley Sound, loved by experienced kayakers. Boat access only.',''),
  ('bamfield','Bamfield',-125.14,48.83,'r',(),'A village split by an inlet, in Huu-ay-aht territory. The road from Port Alberni was resurfaced in 2023. Check it before you go.',''),
  ('sproat','Sproat Lake',-125.0,49.29,'t',(),'A warm summer lake on the way to Tofino, with ancient petroglyphs near the shore. Look, don’t touch.',''),
  ('alberni','Port Alberni',-124.805,49.235,'r',(),'The last full-size town before the west coast. Fuel up here, then take the mountain road slowly.',''),
