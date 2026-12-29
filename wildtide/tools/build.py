@@ -9,9 +9,9 @@ PHONE, TEL, MAIL = '(250) 465-8530', '+12504658530', 'adventure@wildtide.ca'
 
 NAV = [('', 'Trips', '#trips'), ('surfing/', 'Surfing', ''), ('hiking/', 'Hiking', ''), ('mountain-biking/', 'Biking', ''), ('first-nations/', 'First Nations', ''), ('about/', 'About', '')]
 
-SWELL = '''<svg class="swell" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true">
-<path fill="#f6b24f" d="M0 70C200 10 420 10 700 62s520 70 740 6v110H0z"/><path fill="#e8803a" d="M0 92C200 32 420 32 700 84s520 70 740 6v90H0z"/>
-<path fill="#8f2f38" d="M0 114C200 54 420 54 700 106s520 70 740 6v70H0z"/><path fill="#dce8e1" d="M0 136C200 76 420 76 700 128s520 70 740 6v50H0z"/></svg>'''
+SWELL = '''<svg class="swell" viewBox="0 0 1440 206" preserveAspectRatio="none" aria-hidden="true">
+<path fill="#f6b24f" d="M0 70C200 10 420 10 700 62s520 70 740 6V206H0z"/><path fill="#e8803a" d="M0 92C200 32 420 32 700 84s520 70 740 6V206H0z"/>
+<path fill="#8f2f38" d="M0 114C200 54 420 54 700 106s520 70 740 6V206H0z"/><path fill="#dce8e1" d="M0 136C200 76 420 76 700 128s520 70 740 6V206H0z"/></svg>'''
 
 def pic(root, name, alt, w, h, cls='', lazy=True):
     big = 1000 if name in ('san-josef','boardwalk','cumberland','cathedral-grove') else w
@@ -39,7 +39,7 @@ def page(path, title, desc, body, hero_img=False):
 <link rel="canonical" href="{SITE}{path}"><link rel="icon" href="{root}img/icon.png"><meta name="theme-color" content="#123b3a">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{SITE}img/share.jpg"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{path}">
 <link rel="preload" href="{root}fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>{pre}
-<link rel="stylesheet" href="{root}site.css"><script type="application/ld+json">{ld}</script></head>
+<link rel="stylesheet" href="{root}site.css?v=2"><script type="application/ld+json">{ld}</script></head>
 <body class="{'home' if not path else 'inner'}"><a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="mark" href="{root or './'}"><img src="{root}img/logo-light.webp" width="595" height="596" alt="Wild Tide, home"></a>
 <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main">{nav}<a class="btn" href="{root or './'}#request">Plan my trip</a></nav></header>
