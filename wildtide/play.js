@@ -28,7 +28,11 @@ function draw(){anims.forEach(function(a){a.cancel()});anims=[];var t=0;
  $$('.route[data-d="'+now+'"] .line').forEach(function(l){var d=Math.max(300,Math.min(1300,l.getTotalLength()*2.2));
   anims.push(l.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:d,delay:t,fill:'backwards',easing:'ease-in-out'}));t+=d})}
 document.addEventListener('trip',function(e){now=e.detail;if(near)zoom('');draw()});
-$$('.pin').forEach(function(p){p.onclick=function(){stop(p)}});
+/* a tap picks the nearest dot, so crowded spots still work; keyboard presses use the focused dot */
+$('.pins').onclick=function(e){var own=e.target.closest('.pin'),best=null,m=34;
+ if(own&&!e.detail){stop(own);return}
+ pins.forEach(function(p){if(p.hidden)return;var r=$('i',p).getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-e.clientX,r.top+r.height/2-e.clientY);if(d<m){m=d;best=p}});
+ if(own&&e.target.tagName==='SPAN'&&m>12)best=own;if(best)stop(best)};
 var on=$('.rack [aria-selected=true]');if(on)now=on.dataset.d;draw();
 if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){seen=true;o.disconnect();draw()}},{threshold:.35}).observe(map);
 /* ---- seasons ---- */

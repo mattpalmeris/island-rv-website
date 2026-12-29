@@ -48,7 +48,7 @@ def page(path, title, desc, body, hero_img=False):
 <div><p class="big">Vancouver Island. Wild. Yours.</p><p><a href="tel:{TEL}">{PHONE}</a><br><a href="mailto:{MAIL}">{MAIL}</a></p></div>
 <div><p>Wild Tide designs self-guided Vancouver Island experiences. If part of your trip needs a licensed operator, such as a boat trip or a surf lesson, we’ll tell you who runs it before you commit.</p>
 <p>Vancouver Island is the home of the Kwakwa̱ka̱ʼwakw, Nuu-chah-nulth and Coast Salish peoples.</p><p>© 2026 Wild Tide</p></div></div></footer>
-<script src="{root}site.js?v=3" defer></script>{"" if path else "<script src=play.js?v=5 defer></script>"}</body></html>'''
+<script src="{root}site.js?v=3" defer></script>{"" if path else "<script src=play.js?v=6 defer></script>"}</body></html>'''
     d = os.path.join(OUT, path); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w').write(doc)
 
@@ -139,7 +139,7 @@ STOPS = [
  ('meares','Meares Island',-125.84,49.185,'r',(),'A Tla-o-qui-aht Tribal Park a short boat ride from Tofino, with a boardwalk among enormous old cedars.',''),
  ('longbeach','Long Beach',-125.73,49.06,'l',(),'Kilometres of open sand and surf in Pacific Rim National Park Reserve. You need a park pass.','beach-through-trees'),
  ('brokengroup','Broken Group Islands',-125.33,48.9,'b',(),'More than a hundred small islands in Barkley Sound, loved by experienced kayakers. Boat access only.',''),
- ('bamfield','Bamfield',-125.14,48.83,'l',(),'A village split by an inlet, in Huu-ay-aht territory. The road from Port Alberni was resurfaced in 2023. Check it before you go.',''),
+ ('bamfield','Bamfield',-125.14,48.83,'r',(),'A village split by an inlet, in Huu-ay-aht territory. The road from Port Alberni was resurfaced in 2023. Check it before you go.',''),
  ('sproat','Sproat Lake',-125.0,49.29,'t',(),'A warm summer lake on the way to Tofino, with ancient petroglyphs near the shore. Look, don’t touch.',''),
  ('alberni','Port Alberni',-124.805,49.235,'r',(),'The last full-size town before the west coast. Fuel up here, then take the mountain road slowly.',''),
  ('renfrew','Port Renfrew',-124.42,48.555,'l',(),'Tide pools at Botanical Beach, giant trees nearby, and the south end of the West Coast Trail.',''),
@@ -149,7 +149,7 @@ WEST = {'tofino','ucluelet','gold','grove','yuquot','hotsprings','meares','longb
 pins = ''
 for k,n,lon,lat,side,trips,t,ph in STOPS:
     x,y = xy(lon,lat)
-    pins += f'<button type="button" class="pin {side}{" east" if (x > 230 if k in NORTH else x > 560) else ""}" data-trips="{",".join(map(str,trips)) or 0}" data-text="{t}" data-photo="{ph}"{" data-north" if k in NORTH else ""}{" data-west" if k in WEST else ""} data-x="{x+20:.1f}" data-y="{y+30:.1f}" style="left:{x/9.6:.2f}%;top:{y/7.9:.2f}%"><i></i><span>{n}</span></button>'
+    pins += f'<button type="button" aria-label="{n}" class="pin {side}{" east" if (x > 230 if k in NORTH else x > 560) else ""}" data-trips="{",".join(map(str,trips)) or 0}" data-text="{t}" data-photo="{ph}"{" data-north" if k in NORTH else ""}{" data-west" if k in WEST else ""} data-x="{x+20:.1f}" data-y="{y+30:.1f}" style="left:{x/9.6:.2f}%;top:{y/7.9:.2f}%"><i></i><span>{n}</span></button>'
 trees = ''.join(f'<use href="#tr" x="{x}" y="{y}"/>' for x,y in ((365,215),(395,240),(700,570),(740,595),(675,600),(610,455),(560,500),(800,650),(845,690)))
 peaks = ''.join(f'<use href="#pk" x="{x}" y="{y}"/>' for x,y in ((455,300),(500,330),(585,365),(430,255)))
 routes = ''.join(f'<g class="route" data-d="{d}">' + ''.join(f'<path class="case" d="{p}"/><path class="line" pathLength="1" d="{p}"/>' for p in ps) + '</g>' for d,ps in GEO['routes'].items())
